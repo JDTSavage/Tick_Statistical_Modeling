@@ -1,0 +1,733 @@
+State_Name,County,Year,Nymphs_Ha
+New York,Chemung,2018,38
+New York,Schuyler,2018,84
+New York,Washington,2018,42
+New York,Hamilton,2018,2
+New York,Saratoga,2018,85
+New York,Tompkins,2018,210
+New York,Westchester,2018,1786
+New York,Schoharie,2018,180
+New York,Steuben,2018,12
+New York,Onondaga,2018,149
+New York,Essex,2018,15
+New York,Dutchess,2018,389
+New York,Wyoming,2018,45
+New York,Montgomery,2018,103
+New York,Greene,2018,291
+New York,Allegany,2018,32
+New York,Franklin,2018,48
+New York,Sullivan,2018,128
+New York,Monroe,2018,195
+New York,Chautauqua,2018,20
+New York,Erie,2018,5
+New York,Ulster,2018,43
+New York,Albany,2018,554
+New York,St. Lawrence,2018,0
+New York,Tioga,2018,63
+New York,Orange,2018,550
+New York,Delaware,2018,138
+New York,Schenectady,2018,307
+New York,Warren,2018,16
+New York,Cattaraugus,2018,131
+New York,Fulton,2018,9
+New York,Livingston,2018,7
+New York,Lewis,2018,0
+New York,Oswego,2018,70
+New York,Rensselaer,2018,38
+New York,Columbia,2018,189
+New York,Suffolk,2018,746
+New York,Clinton,2018,23
+New York,Otsego,2018,144
+New York,Niagara,2018,5
+New York,Orleans,2018,14
+New York,Rockland,2018,190
+New York,Albany,2019,554
+New York,Chenango,2019,18
+New York,Dutchess,2019,1670
+New York,Ulster,2019,253.5
+New York,Niagara,2019,365
+New York,St. Lawrence,2019,355
+New York,Onondaga,2019,133.3
+New York,Fulton,2019,99
+New York,Livingston,2019,472
+New York,Westchester,2019,1000
+New York,Oswego,2019,87.3
+New York,Allegany,2019,147.5
+New York,Clinton,2019,87.6
+New York,Orleans,2019,45
+New York,Steuben,2019,26.3
+New York,Madison,2019,10
+New York,Saratoga,2019,206.6
+New York,Delaware,2019,655.2
+New York,Franklin,2019,204
+New York,Tompkins,2019,324
+New York,Cattaraugus,2019,416.8
+New York,Rockland,2019,1027
+New York,Schenectady,2019,182.6
+New York,Wayne,2019,0
+New York,Hamilton,2019,0
+New York,Monroe,2019,907.5
+New York,Washington,2019,206.8
+New York,Orange,2019,516.5
+New York,Essex,2019,176.5
+New York,Columbia,2019,310.1
+New York,Suffolk,2019,385
+New York,Chautauqua,2019,63.8
+New York,Schoharie,2019,249.4
+New York,Jefferson,2019,193.7
+New York,Greene,2019,280.9
+New York,Rensselaer,2019,165.5
+New York,Erie,2019,75.4
+New York,Warren,2019,64.2
+New York,Sullivan,2019,748
+New York,Ontario,2019,640
+New York,Montgomery,2019,316.3
+New York,Cortland,2019,177
+New York,Schuyler,2019,235
+New York,Otsego,2019,166.6
+New York,Lewis,2019,155
+New York,Chemung,2019,70
+New York,Wyoming,2019,204
+New York,Genesee,2019,80
+New York,Cortland,2016,0
+New York,Madison,2016,0
+New York,Fulton,2009,0
+New York,Seneca,2011,353
+New York,Schoharie,2014,24
+New York,Albany,2008,1100
+New York,Erie,2016,110
+New York,Ontario,2014,0
+New York,Greene,2016,113
+New York,Saratoga,2010,165
+New York,Sullivan,2015,340
+New York,Washington,2017,144
+New York,Albany,2013,843
+New York,Hamilton,2016,0
+New York,Seneca,2009,99
+New York,Sullivan,2008,150
+New York,Rensselaer,2015,200
+New York,Allegany,2010,0
+New York,Columbia,2008,1635
+New York,Monroe,2012,376
+New York,Nassau,2015,17
+New York,Orange,2010,806
+New York,Oswego,2008,108
+New York,Chemung,2013,886
+New York,Cattaraugus,2013,476
+New York,Ulster,2011,288
+New York,Warren,2017,23
+New York,Westchester,2016,419
+New York,Chautauqua,2017,4
+New York,Cattaraugus,2014,71
+New York,St. Lawrence,2015,11
+New York,Clinton,2014,0
+New York,Allegany,2016,25
+New York,Orleans,2017,60
+New York,Genesee,2017,29
+New York,Herkimer,2017,42
+New York,Otsego,2013,33
+New York,Niagara,2017,90
+New York,Oswego,2012,39
+New York,Cattaraugus,2009,21
+New York,Chemung,2017,353
+New York,Essex,2015,15
+New York,Tompkins,2017,47
+New York,Yates,2014,10
+New York,Montgomery,2017,319
+New York,Schenectady,2015,40
+New York,Ulster,2012,147
+New York,Columbia,2009,2345
+New York,Westchester,2012,90
+New York,Dutchess,2010,281
+New York,Steuben,2015,10
+New York,Cayuga,2015,58
+New York,Saratoga,2009,710
+New York,Onondaga,2012,40
+New York,Orange,2015,1725
+New York,Westchester,2017,1776
+New York,Rockland,2014,530
+New York,Seneca,2015,325
+New York,Fulton,2017,27
+New York,Schuyler,2009,101
+New York,Hamilton,2017,0
+New York,Dutchess,2016,170
+New York,Monroe,2017,186
+New York,Tioga,2016,0
+New York,Columbia,2013,658
+New York,Saratoga,2014,140
+New York,Ulster,2016,66
+New York,Livingston,2014,10
+New York,Erie,2017,30
+New York,Livingston,2015,40
+New York,Greene,2017,488
+New York,Schuyler,2014,119
+New York,Albany,2009,445
+New York,Suffolk,2014,214
+New York,Westchester,2008,700
+New York,Delaware,2016,112
+New York,Rockland,2009,761
+New York,Washington,2016,190
+New York,Ulster,2015,234
+New York,Schoharie,2013,147
+New York,Albany,2014,220
+New York,Seneca,2010,309
+New York,Columbia,2012,142
+New York,Hamilton,2013,0
+New York,Sullivan,2009,483
+New York,Dutchess,2017,350
+New York,Rensselaer,2014,41
+New York,Saratoga,2013,206
+New York,Fulton,2013,24
+New York,Washington,2008,104
+New York,Steuben,2014,2
+New York,Cattaraugus,2017,60
+New York,Chemung,2009,206
+New York,Onondaga,2008,NA
+New York,Warren,2013,29
+New York,Cortland,2017,93
+New York,Oswego,2015,163
+New York,Sullivan,2014,279
+New York,Cattaraugus,2010,71
+New York,Madison,2014,0
+New York,Onondaga,2013,1182
+New York,Chautauqua,2012,0
+New York,Essex,2014,14
+New York,Schenectady,2016,86
+New York,Seneca,2014,182
+New York,Otsego,2014,0
+New York,Columbia,2017,741
+New York,Franklin,2014,0
+New York,Wyoming,2016,81
+New York,Ulster,2008,850
+New York,Saratoga,2017,102
+New York,Westchester,2013,1205
+New York,Niagara,2016,10
+New York,Albany,2017,501
+New York,Oswego,2011,248
+New York,Clinton,2015,10
+New York,Onondaga,2017,208
+New York,Monroe,2011,149
+New York,Genesee,2016,0
+New York,St. Lawrence,2014,0
+New York,Herkimer,2016,0
+New York,Schenectady,2010,39
+New York,Dutchess,2009,324
+New York,Oswego,2016,30
+New York,Rockland,2015,486
+New York,Franklin,2013,23
+New York,Orange,2009,1815
+New York,Allegany,2015,6
+New York,Jefferson,2017,121
+New York,Chemung,2012,218
+New York,Livingston,2016,0
+New York,Delaware,2015,155
+New York,Jefferson,2016,3
+New York,Schoharie,2017,241
+New York,Fulton,2016,31
+New York,Schuyler,2015,157
+New York,Albany,2010,373
+New York,Suffolk,2015,78
+New York,Rockland,2008,500
+New York,Wayne,2017,0
+New York,Warren,2014,270
+New York,Onondaga,2014,16
+New York,Chautauqua,2010,4
+New York,Chautauqua,2014,0
+New York,Montgomery,2013,217
+New York,Suffolk,2013,132
+New York,Chemung,2016,313
+New York,Onondaga,2009,129
+New York,Tioga,2015,29
+New York,Columbia,2016,92
+New York,Orange,2016,2596
+New York,Warren,2012,98
+New York,Broome,2015,0
+New York,Montgomery,2014,57
+New York,Orange,2012,949
+New York,Oswego,2014,85
+New York,Cattaraugus,2011,119
+New York,Chemung,2015,186
+New York,Ulster,2009,178
+New York,Ulster,2014,241
+New York,Columbia,2011,555
+New York,Hamilton,2014,0
+New York,Tompkins,2014,50
+New York,Rensselaer,2017,91
+New York,St. Lawrence,2017,170
+New York,Cattaraugus,2016,59
+New York,Wyoming,2017,240
+New York,Allegany,2014,0
+New York,Clinton,2016,0
+New York,Westchester,2009,1277
+New York,Monroe,2014,650
+New York,Chenango,2017,0
+New York,Schoharie,2016,79
+New York,Orange,2017,1222
+New York,Erie,2014,290
+New York,Oneida,2017,80
+New York,Oswego,2010,364
+New York,Orange,2008,1200
+New York,Greene,2014,150
+New York,Saratoga,2012,393
+New York,Sullivan,2013,543
+New York,Dutchess,2013,1267
+New York,Schenectady,2017,286
+New York,Dutchess,2008,200
+New York,Albany,2015,207
+New York,Schuyler,2016,240
+New York,Westchester,2014,925
+New York,Chemung,2010,84
+New York,Franklin,2015,3
+New York,Washington,2010,61
+New York,Sullivan,2010,223
+New York,Rockland,2011,759
+New York,Fulton,2014,6
+New York,Wyoming,2015,342
+New York,Monroe,2009,7
+New York,Rockland,2016,261
+New York,Essex,2013,4
+New York,Cortland,2013,39
+New York,Schuyler,2011,112
+New York,Seneca,2013,473
+New York,Niagara,2015,0
+New York,Otsego,2015,119
+New York,Genesee,2015,40
+New York,Lewis,2014,0
+New York,Sullivan,2017,978
+New York,Saratoga,2016,197
+New York,Washington,2015,162
+New York,Livingston,2017,56
+New York,Warren,2015,6
+New York,Schenectady,2013,177
+New York,Albany,2011,378
+New York,Suffolk,2016,524
+New York,Schuyler,2012,82
+New York,Dutchess,2012,200
+New York,Onondaga,2015,90
+New York,Chautauqua,2015,11
+New York,Onondaga,2010,249
+New York,Seneca,2017,87
+New York,Rockland,2012,91
+New York,Greene,2013,534
+New York,Herkimer,2014,30
+New York,Oswego,2017,148
+New York,Monroe,2015,2460
+New York,Chenango,2016,33
+New York,Columbia,2015,245
+New York,Warren,2009,73
+New York,Broome,2016,40
+New York,Tompkins,2015,70
+New York,Montgomery,2015,108
+New York,Essex,2017,645
+New York,Steuben,2017,21
+New York,Wayne,2015,60
+New York,Clinton,2008,20
+New York,Cortland,2014,0
+New York,Otsego,2016,200
+New York,Orange,2013,1829
+New York,Orleans,2014,0
+New York,Broome,2014,0
+New York,Jefferson,2014,0
+New York,Cayuga,2017,86
+New York,Niagara,2014,10
+New York,Allegany,2012,2
+New York,Delaware,2014,0
+New York,Orange,2011,3760
+New York,Westchester,2010,245
+New York,Monroe,2013,1233
+New York,Chemung,2014,667
+New York,Seneca,2012,188
+New York,Schoharie,2008,68
+New York,Franklin,2016,4
+New York,Erie,2015,300
+New York,Rensselaer,2016,87
+New York,Saratoga,2011,207
+New York,Fulton,2015,10
+New York,Westchester,2015,557
+New York,Chemung,2011,238
+New York,Washington,2013,742
+New York,Cattaraugus,2015,115
+New York,St. Lawrence,2016,30
+New York,Oneida,2016,0
+New York,Oswego,2009,67
+New York,Clinton,2017,183
+New York,Greene,2015,303
+New York,Ontario,2017,304
+New York,Madison,2017,0
+New York,Cattaraugus,2012,82
+New York,Albany,2016,240
+New York,Delaware,2017,145
+New York,Ulster,2013,367
+New York,Hamilton,2015,0
+New York,Columbia,2010,617
+New York,Schoharie,2015,191
+New York,Schuyler,2017,349
+New York,Rockland,2010,275
+New York,Sullivan,2011,580
+New York,Dutchess,2014,330
+New York,Rockland,2017,813
+New York,Ulster,2010,156
+New York,Montgomery,2016,110
+New York,Warren,2016,69
+New York,Westchester,2011,1004
+New York,Chautauqua,2016,12
+New York,Onondaga,2016,135
+New York,Steuben,2016,0
+New York,Monroe,2016,635
+New York,Cayuga,2016,13
+New York,Clinton,2012,45
+New York,Oswego,2013,567
+New York,Orleans,2015,20
+New York,Broome,2017,67
+New York,Sullivan,2012,127
+New York,Washington,2014,167
+New York,Rockland,2013,1201
+New York,Yates,2017,119
+New York,Genesee,2014,0
+New York,Schuyler,2010,15
+New York,Schuyler,2013,369
+New York,Albany,2012,666
+New York,Ulster,2017,218
+New York,Jefferson,2008,20
+New York,Madison,2013,0
+New York,Suffolk,2017,354
+New York,Dutchess,2011,404
+New York,Otsego,2009,8
+New York,Essex,2016,12
+New York,Tompkins,2016,10
+New York,Lewis,2016,0
+New York,Chenango,2014,20
+New York,Allegany,2017,20
+New York,Onondaga,2011,193
+New York,Otsego,2017,208
+New York,Cortland,2015,0
+New York,Columbia,2014,118
+New York,Orange,2014,1276
+New York,Sullivan,2016,305
+New York,Essex,2012,0
+New York,Greene,2009,540
+New York,Seneca,2016,63
+New York,Schenectady,2014,66
+New York,Wyoming,2014,40
+New York,Herkimer,2008,150
+New York,Dutchess,2015,342
+New York,Wayne,2014,0
+New York,Saratoga,2008,148
+New York,Saratoga,2015,299
+New York,Schoharie,2011,117
+New York,Franklin,2017,183
+New York,Albany,2020,144.1
+New York,Clinton,2020,33.6
+New York,Essex,2020,58.3
+New York,Schenectady,2020,89.3
+New York,Schoharie,2020,86.7
+New York,Greene,2020,76.6
+New York,Otsego,2020,150.3
+New York,Tompkins,2020,210.5
+New York,Allegany,2020,69
+New York,Columbia,2020,106.8
+New York,Suffolk,2020,274.8
+New York,Rensselaer,2020,297.8
+New York,Westchester,2020,713
+New York,Erie,2020,86
+New York,Genesee,2020,8
+New York,Cattaraugus,2020,245.1
+New York,Washington,2020,72.2
+New York,Niagara,2020,0
+New York,Rockland,2020,439.5
+New York,Steuben,2020,11
+New York,Fulton,2020,22.9
+New York,Delaware,2020,128.7
+New York,Cayuga,2020,11.5
+New York,Onondaga,2020,231
+New York,Montgomery,2020,143.8
+New York,Warren,2020,22
+New York,Franklin,2020,87
+New York,St. Lawrence,2020,60
+New York,Saratoga,2020,54.2
+New York,Dutchess,2020,265.7
+New York,Ulster,2020,28.3
+New York,Oswego,2020,7.3
+New York,Chautauqua,2020,99.8
+New York,Hamilton,2020,2.3
+New York,Albany,2021,310.8
+New York,Clinton,2021,232
+New York,Essex,2021,168
+New York,Westchester,2021,1092
+New York,Orange,2021,12200
+New York,Tompkins,2021,673
+New York,Orleans,2021,390
+New York,Greene,2021,404.6
+New York,Niagara,2021,85
+New York,Rockland,2021,1000
+New York,Allegany,2021,630
+New York,Columbia,2021,1063.3
+New York,Rensselaer,2021,859.7
+New York,Ulster,2021,1311
+New York,Oneida,2021,311
+New York,Schuyler,2021,68
+New York,Erie,2021,468.3
+New York,Genesee,2021,55.6
+New York,Wayne,2021,597
+New York,Cattaraugus,2021,500.1
+New York,Schoharie,2021,356.7
+New York,St. Lawrence,2021,531
+New York,Madison,2021,25
+New York,Onondaga,2021,325
+New York,Yates,2021,108
+New York,Otsego,2021,268.8
+New York,Fulton,2021,96.7
+New York,Delaware,2021,434
+New York,Warren,2021,61
+New York,Chautauqua,2021,9
+New York,Suffolk,2021,539.6
+New York,Monroe,2021,502
+New York,Livingston,2021,147
+New York,Schenectady,2021,216.7
+New York,Franklin,2021,360
+New York,Wyoming,2021,200
+New York,Washington,2021,230.8
+New York,Oswego,2021,229.5
+New York,Ontario,2021,1107
+New York,Dutchess,2021,975
+New York,Sullivan,2021,940
+New York,Saratoga,2021,204.2
+New York,Montgomery,2021,198.7
+New York,Chemung,2021,314
+New York,Hamilton,2021,5.6
+Vermont,Addison,2016,16.66666667
+Vermont,Addison,2017,93.75
+Vermont,Addison,2018,0
+Vermont,Bennington,2015,41.66666667
+Vermont,Bennington,2016,0
+Vermont,Bennington,2017,0
+Vermont,Bennington,2018,0
+Vermont,Caledonia,2016,0
+Vermont,Caledonia,2017,0
+Vermont,Caledonia,2018,0
+Vermont,Chittenden,2016,0
+Vermont,Chittenden,2017,25
+Vermont,Essex,2016,0
+Vermont,Essex,2017,0
+Vermont,Franklin,2016,0
+Vermont,Franklin,2017,0
+Vermont,Franklin,2018,0
+Vermont,Grand Isle,2016,0
+Vermont,Lamoille,2016,0
+Vermont,Lamoille,2017,0
+Vermont,Orange,2016,0
+Vermont,Orange,2017,0
+Vermont,Orange,2018,0
+Vermont,Orleans,2016,0
+Vermont,Orleans,2017,0
+Vermont,Orleans,2018,0
+Vermont,Rutland,2016,6.25
+Vermont,Rutland,2017,0
+Vermont,Washington,2016,0
+Vermont,Washington,2017,0
+Vermont,Washington,2018,0
+Vermont,Windham,2016,0
+Vermont,Windham,2017,6.25
+Vermont,Windham,2018,0
+Vermont,Windsor,2016,0
+Vermont,Windsor,2017,0
+Vermont,Windsor,2018,0
+New Hampshire,Belknap,2010,0
+New Hampshire,Belknap,2011,0
+New Hampshire,Hillsborough,2009,5.082991387
+New Hampshire,Hillsborough,2010,3.737665703
+New Hampshire,Hillsborough,2011,12.48461199
+New Hampshire,Merrimack,2009,0
+New Hampshire,Merrimack,2010,4.252940605
+New Hampshire,Merrimack,2011,4.473872584
+New Hampshire,Rockingham,2009,0.841240999
+New Hampshire,Rockingham,2010,0
+New Hampshire,Rockingham,2011,15.8112766
+New Hampshire,Strafford,2009,2.982581723
+New Hampshire,Strafford,2010,0.911344415
+New Hampshire,Strafford,2011,29.9800887
+Connecticut,Fairfield,2019,40
+Connecticut,Fairfield,2020,15.23809524
+Connecticut,Fairfield,2021,95.75757576
+Connecticut,Hartford,2019,18.13333333
+Connecticut,Hartford,2020,29.33333333
+Connecticut,Hartford,2021,53.33333333
+Connecticut,Litchfield,2019,60.8
+Connecticut,Litchfield,2020,39.46666667
+Connecticut,Litchfield,2021,77.33333333
+Connecticut,Middlesex,2019,17.43589744
+Connecticut,Middlesex,2020,56.50793651
+Connecticut,Middlesex,2021,76.19047619
+Connecticut,New Haven,2019,31.9047619
+Connecticut,New Haven,2020,93.33333333
+Connecticut,New Haven,2021,207.1111111
+Connecticut,New London,2019,41.6
+Connecticut,New London,2020,124.8484848
+Connecticut,New London,2021,109.5238095
+Connecticut,Tolland,2019,106.6666667
+Connecticut,Tolland,2020,125.8666667
+Connecticut,Tolland,2021,127.4074074
+Connecticut,Windham,2019,110.9333333
+Connecticut,Windham,2020,135.4666667
+Connecticut,Windham,2021,115
+Maine,Androscoggin,2013,14.77435048
+Maine,Androscoggin,2019,37.03232436
+Maine,Androscoggin,2020,4.070369874
+Maine,Androscoggin,2021,21.30070322
+Maine,Aroostook,2011,0
+Maine,Aroostook,2012,0
+Maine,Aroostook,2017,0
+Maine,Aroostook,2019,0
+Maine,Cumberland,1994,0
+Maine,Cumberland,1995,3.331658767
+Maine,Cumberland,1996,3.089388326
+Maine,Cumberland,1997,3.73367262
+Maine,Cumberland,1999,11.89870019
+Maine,Cumberland,2001,173.0999421
+Maine,Cumberland,2002,141.7359599
+Maine,Cumberland,2003,193.6662718
+Maine,Cumberland,2007,0
+Maine,Cumberland,2008,94.28147248
+Maine,Cumberland,2009,97.64620977
+Maine,Cumberland,2010,10.21130112
+Maine,Cumberland,2011,6.481229007
+Maine,Cumberland,2012,35.16998872
+Maine,Cumberland,2013,41.88665654
+Maine,Cumberland,2014,135.0730169
+Maine,Cumberland,2015,42.44544379
+Maine,Cumberland,2016,43.88733568
+Maine,Cumberland,2017,0
+Maine,Cumberland,2018,21.42733994
+Maine,Cumberland,2019,104.15491
+Maine,Cumberland,2020,20.88133296
+Maine,Cumberland,2021,62.90869241
+Maine,Cumberland,2022,38.45623762
+Maine,Franklin,2019,0
+Maine,Franklin,2020,0
+Maine,Franklin,2021,5.713249797
+Maine,Hancock,1995,0
+Maine,Hancock,1997,0.832373378
+Maine,Hancock,2003,7.779514645
+Maine,Hancock,2005,12.3575533
+Maine,Hancock,2014,44.16760379
+Maine,Hancock,2015,0
+Maine,Hancock,2017,24.63475154
+Maine,Hancock,2018,27.14648527
+Maine,Hancock,2019,177.9816211
+Maine,Hancock,2020,11.1375556
+Maine,Hancock,2021,70.64245568
+Maine,Kennebec,1995,0
+Maine,Kennebec,2007,8.014111022
+Maine,Kennebec,2010,0.831500433
+Maine,Kennebec,2011,9.594068095
+Maine,Kennebec,2012,21.08107612
+Maine,Kennebec,2013,10.05486098
+Maine,Kennebec,2016,16.85121948
+Maine,Kennebec,2018,5.374282458
+Maine,Kennebec,2019,122.4419425
+Maine,Kennebec,2020,26.23149285
+Maine,Kennebec,2021,49.94892763
+Maine,Knox,1991,2.118884698
+Maine,Knox,1993,0
+Maine,Knox,1994,0
+Maine,Knox,1996,26.84320735
+Maine,Knox,2007,0
+Maine,Knox,2009,0
+Maine,Knox,2011,7.723470815
+Maine,Knox,2012,52.43422638
+Maine,Knox,2013,27.79886796
+Maine,Knox,2015,14.02469429
+Maine,Knox,2016,25.53015453
+Maine,Knox,2017,36.19602809
+Maine,Knox,2018,14.21821231
+Maine,Knox,2019,82.94720501
+Maine,Knox,2020,17.4439298
+Maine,Knox,2021,96.5947715
+Maine,Knox,2022,1.608748065
+Maine,Lincoln,1991,39.2506567
+Maine,Lincoln,1992,15.9693984
+Maine,Lincoln,1993,7.021010863
+Maine,Lincoln,1995,32.41464435
+Maine,Lincoln,1996,25.41544864
+Maine,Lincoln,1997,16.14989526
+Maine,Lincoln,1998,10.29487789
+Maine,Lincoln,1999,1.351116712
+Maine,Lincoln,2000,5.596033997
+Maine,Lincoln,2001,0
+Maine,Lincoln,2002,1.67534566
+Maine,Lincoln,2003,0
+Maine,Lincoln,2009,12.96585774
+Maine,Lincoln,2011,6.482928871
+Maine,Lincoln,2018,0
+Maine,Lincoln,2019,58.82513066
+Maine,Lincoln,2020,7.142446646
+Maine,Lincoln,2021,56.82071395
+Maine,Oxford,2007,0
+Maine,Oxford,2016,0
+Maine,Oxford,2019,15.68088767
+Maine,Oxford,2020,0
+Maine,Oxford,2021,6.872854636
+Maine,Penobscot,2011,0
+Maine,Penobscot,2019,2.386650741
+Maine,Penobscot,2020,0
+Maine,Penobscot,2021,105.6061754
+Maine,Piscataquis,2011,0
+Maine,Piscataquis,2019,0
+Maine,Piscataquis,2020,0
+Maine,Piscataquis,2021,0
+Maine,Sagadahoc,1993,0
+Maine,Sagadahoc,1994,0
+Maine,Sagadahoc,1997,0
+Maine,Sagadahoc,2005,6.61137365
+Maine,Sagadahoc,2006,19.44878661
+Maine,Sagadahoc,2019,144.1175325
+Maine,Sagadahoc,2020,27.8146477
+Maine,Sagadahoc,2021,78.06686718
+Maine,Somerset,2007,7.469857861
+Maine,Somerset,2019,4.84336273
+Maine,Somerset,2020,0
+Maine,Somerset,2021,18.43245535
+Maine,Waldo,1994,0
+Maine,Waldo,1997,2.337440423
+Maine,Waldo,2010,5.160264827
+Maine,Waldo,2011,55.69740495
+Maine,Waldo,2012,49.3288758
+Maine,Waldo,2013,101.8416584
+Maine,Waldo,2015,49.29712085
+Maine,Waldo,2016,54.30462254
+Maine,Waldo,2017,12.60657568
+Maine,Waldo,2018,100.6373303
+Maine,Waldo,2019,126.5686416
+Maine,Waldo,2020,12.76979796
+Maine,Waldo,2021,74.42629449
+Maine,Waldo,2022,6.242742913
+Maine,Washington,1997,1.837770871
+Maine,Washington,2011,1.865031248
+Maine,Washington,2019,102.0523424
+Maine,Washington,2020,4.591572844
+Maine,Washington,2021,28.89613409
+Maine,York,1991,7.926518481
+Maine,York,1992,15.14937627
+Maine,York,1993,0
+Maine,York,1994,110.1977483
+Maine,York,1996,73.53835816
+Maine,York,1997,136.1415063
+Maine,York,2000,130.8355223
+Maine,York,2001,275.8255752
+Maine,York,2002,209.3358564
+Maine,York,2003,195.3801326
+Maine,York,2004,293.8963983
+Maine,York,2007,90.17702229
+Maine,York,2009,4.591572844
+Maine,York,2010,48.97071254
+Maine,York,2011,23.31493634
+Maine,York,2012,63.13569166
+Maine,York,2013,32.61414106
+Maine,York,2014,0
+Maine,York,2015,30.51019605
+Maine,York,2016,126.8729517
+Maine,York,2018,125.2605088
+Maine,York,2019,158.6180573
+Maine,York,2020,33.76044639
+Maine,York,2021,24.30699403
+Maine,York,2022,71.11679879

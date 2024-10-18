@@ -1,0 +1,825 @@
+Year,State,County,Bburgdorferi,Aphagocytophilum,Bmicroti,Bmiyamotoi
+2018,New York,Warren,60.8,9.5,2.7,2.7
+2018,New York,Chenango,46,4,0,0
+2018,New York,Saratoga,57.8,20.6,14.7,3.9
+2018,New York,St. Lawrence,44,7,0,0
+2018,New York,Suffolk,46.7,13,11,4.5
+2018,New York,Cattaraugus,50.4,3.6,0,0
+2018,New York,Jefferson,72,0,0,0
+2018,New York,Dutchess,54,4,24,2
+2018,New York,Allegany,60,0,0,2
+2018,New York,Montgomery,59.8,8.4,0,0.9
+2018,New York,Rockland,64,22,10,4
+2018,New York,Rensselaer,53.6,14.3,10.7,1.8
+2018,New York,Erie,50,1.6,1.6,0
+2018,New York,Greene,57.1,20.2,6.7,0.8
+2018,New York,Yates,64,0,0,4
+2018,New York,Steuben,50,1.7,0,0.9
+2018,New York,Ontario,78,0,0,0
+2018,New York,Schuyler,72.9,1.4,0,2.9
+2018,New York,Columbia,59.8,17.2,9.5,3.6
+2018,New York,Sullivan,62,26,20,0
+2018,New York,Westchester,44.4,8.9,10,5.6
+2018,New York,Onondaga,60,4,0,0
+2018,New York,Livingston,71.7,1,0,1
+2018,New York,Niagara,58,4,0,2
+2018,New York,Clinton,57.1,3.1,0,2
+2018,New York,Orange,52,16,8,2
+2018,New York,Essex,60.6,9.1,11.1,1
+2018,New York,Tioga,58,18,8,4
+2018,New York,Seneca,62,6,2,4
+2018,New York,Tompkins,76.5,3.9,0,0
+2018,New York,Albany,64.2,14.8,8.6,1.2
+2018,New York,Ulster,56,6,8,2
+2018,New York,Schenectady,67,6,8,1
+2018,New York,Fulton,56,4,0,2
+2018,New York,Chautauqua,57,1,0,0
+2018,New York,Otsego,71.6,1.2,0,1.2
+2018,New York,Washington,65.8,11,11,5.5
+2018,New York,Franklin,56,10,0,0
+2018,New York,Monroe,60,4,0,2
+2018,New York,Chemung,62,28,0,0
+2018,New York,Delaware,53.8,7.7,0,0
+2018,New York,Oswego,70,0,0,0
+2018,New York,Schoharie,62,15.2,13.9,0
+2019,New York,Albany,61.7,13.9,13.9,0.9
+2019,New York,Chautauqua,57,0,0,0
+2019,New York,Erie,45.1,0,7.8,2
+2019,New York,Wyoming,36.7,10,0,0
+2019,New York,Ontario,60,4,0,0
+2019,New York,Tompkins,52,16,0,2
+2019,New York,Orange,44,26,6,0
+2019,New York,Genesee,75.9,0,0,0
+2019,New York,Montgomery,54.3,19.9,4,2
+2019,New York,Rensselaer,50,14.1,4.3,3
+2019,New York,Allegany,40,0,2,4
+2019,New York,Clinton,53.3,5.6,9.3,2.8
+2019,New York,Otsego,65,2.6,4.3,0
+2019,New York,Ulster,44,6,8,0
+2019,New York,Niagara,48,0,0,0
+2019,New York,Schoharie,48.2,14.3,0.9,0
+2019,New York,Dutchess,48,10,6,6
+2019,New York,Fulton,60.9,4.3,0.9,0.9
+2019,New York,Westchester,56,6,4,0
+2019,New York,Broome,47.4,10.5,0,0
+2019,New York,Schenectady,60.7,14.2,7.8,0.5
+2019,New York,St. Lawrence,42,2,0,2
+2019,New York,Jefferson,78,2,0,0
+2019,New York,Oneida,56,0,0,0
+2019,New York,Oswego,70,0,0,0
+2019,New York,Franklin,42.3,5.6,0,0
+2019,New York,Columbia,54.5,13.2,10.1,0.5
+2019,New York,Warren,55.4,16.1,0,0
+2019,New York,Cattaraugus,53.6,6,0,0
+2019,New York,Suffolk,42.5,11.7,4.2,2.6
+2019,New York,Livingston,70,0,0,0
+2019,New York,Hamilton,50,0,0,0
+2019,New York,Saratoga,53.3,10.4,11.6,0.7
+2019,New York,Essex,53.9,11.1,4.3,0.9
+2019,New York,Washington,38.3,8.1,11.4,0.7
+2019,New York,Orleans,56.3,0,0,0
+2019,New York,Onondaga,50,18,0,0
+2019,New York,Delaware,47.2,5.5,5.5,0
+2019,New York,Sullivan,52,16,0,2
+2019,New York,Rockland,76,12,26,0
+2019,New York,Monroe,43,14,0,0
+2019,New York,Cayuga,54,0,0,0
+2019,New York,Greene,61,12.6,3.8,1.1
+2012,New York,Columbia,54.8,10.6,0.8,NA
+2017,New York,Yates,50,4,0,0
+2008,New York,Jefferson,44,0,0,NA
+2017,New York,Erie,52,6,0,0
+2010,New York,Westchester,30,12,2,NA
+2016,New York,Warren,57.1,8.9,0,5.4
+2013,New York,Saratoga,71.2,16,0,NA
+2008,New York,Rockland,28,10,4,NA
+2008,New York,Albany,57.7,1.9,0,NA
+2013,New York,Dutchess,44.4,12.5,0.7,NA
+2015,New York,Westchester,52,14,10,10
+2013,New York,Montgomery,57.1,0,0,NA
+2014,New York,Fulton,63,0,0,NA
+2012,New York,Oswego,33.3,0,0,NA
+2016,New York,Schuyler,67.3,0,0,0
+2014,New York,Sullivan,50.5,4.2,4.2,NA
+2013,New York,Albany,58.6,9,4.5,NA
+2015,New York,Genesee,7.1,0,0,0
+2011,New York,Saratoga,30,4,0,NA
+2009,New York,Schuyler,16.1,0,0,NA
+2011,New York,Orange,34,12,0,NA
+2009,New York,Allegany,33.9,4.7,0,NA
+2014,New York,Chenango,0,0,0,NA
+2010,New York,Lewis,100,0,0,NA
+2016,New York,Washington,52,13.3,0.7,2
+2017,New York,Livingston,49,4,0,1
+2017,New York,Montgomery,46.3,3,0,0
+2009,New York,Onondaga,33.9,1.7,0,NA
+2015,New York,Chautauqua,3.6,0,0,0
+2009,New York,Cattaraugus,18,0,0,NA
+2016,New York,St. Lawrence,59,3,0,0
+2017,New York,Suffolk,60.6,14.9,18.1,1.9
+2008,New York,Ulster,32,8,0,NA
+2009,New York,Chautauqua,0,0,0,NA
+2010,New York,Cattaraugus,39.5,2.6,0,NA
+2015,New York,Schenectady,54.7,3.2,0,1.1
+2015,New York,Chemung,42.4,0,0,0
+2013,New York,Allegany,9.3,0,0,NA
+2008,New York,Onondaga,44,0,0,NA
+2015,New York,Franklin,38.5,0,0,0
+2014,New York,Greene,56.3,13.1,2.3,NA
+2017,New York,Wayne,NA,NA,NA,NA
+2014,New York,Wyoming,54,4,0,NA
+2015,New York,Ontario,51.9,1.9,0,0
+2016,New York,Madison,41.4,0,0,0
+2013,New York,Onondaga,53.8,3.8,0,NA
+2014,New York,Broome,52.3,0,0,NA
+2009,New York,Chemung,42.9,1.4,0,NA
+2008,New York,Erie,0,0,0,NA
+2014,New York,Seneca,50,5.6,0,NA
+2013,New York,Ulster,56,6,0,NA
+2016,New York,Livingston,46.4,0.9,1.8,0
+2009,New York,Rensselaer,32.4,13.5,2.7,NA
+2017,New York,St. Lawrence,50.9,13.2,1.9,0
+2015,New York,Chenango,NA,NA,NA,NA
+2014,New York,Tompkins,61.1,5.6,0,NA
+2013,New York,Delaware,0,0,0,NA
+2011,New York,Schoharie,11.8,0,0,NA
+2014,New York,Cattaraugus,27.1,0.9,0,NA
+2011,New York,Oswego,55.8,0,0,NA
+2013,New York,Monroe,54.2,2.8,0,NA
+2013,New York,Oneida,NA,NA,NA,NA
+2009,New York,Ulster,36,12,0,NA
+2016,New York,Orleans,50,0,0,0
+2017,New York,Saratoga,58,14.5,15.5,1
+2016,New York,Essex,58,4,12,0
+2012,New York,Rockland,68,12,2,NA
+2016,New York,Genesee,0,0,0,0
+2011,New York,Westchester,10,16,0,NA
+2009,New York,Dutchess,24,8,2,NA
+2016,New York,Westchester,56,2,32,4
+2011,New York,Livingston,0,0,0,NA
+2010,New York,Seneca,36.7,0,0,NA
+2014,New York,Clinton,27.3,0,0,NA
+2016,New York,Oswego,50,0,0,1.9
+2013,New York,Steuben,9.1,0,0,NA
+2016,New York,Hamilton,0,0,0,0
+2014,New York,Dutchess,51.4,5.7,7.1,NA
+2017,New York,Hamilton,100,0,0,0
+2015,New York,Fulton,65.2,2.2,3.4,0
+2017,New York,Rockland,58,18,24,0
+2009,New York,Albany,38,4,4,NA
+2015,New York,Schoharie,58.5,0,3.2,1.1
+2015,New York,Tioga,0,0,0,0
+2017,New York,Columbia,45.3,10.7,2.7,4.7
+2015,New York,Orange,50,10,0,0
+2013,New York,Sullivan,37.7,8.2,1.6,NA
+2012,New York,Steuben,37.5,0,0,NA
+2017,New York,Rensselaer,42.3,16.2,9.9,3.6
+2014,New York,Albany,47.9,9.2,1.4,NA
+2012,New York,Saratoga,64,18,0,NA
+2012,New York,Clinton,44.8,0,0,NA
+2016,New York,Fulton,58.8,0,0,2.9
+2010,New York,Schuyler,5.9,0,0,NA
+2010,New York,Dutchess,36,10,2,NA
+2010,New York,Orange,58,18,0,NA
+2015,New York,Oswego,50,44.1,0,0
+2012,New York,Essex,25,0,0,NA
+2017,New York,Warren,61.5,13.5,1.9,0
+2008,New York,Sullivan,6,0,0,NA
+2008,New York,Schoharie,4,0,0,NA
+2012,New York,Westchester,40,10,6,NA
+2013,New York,Cattaraugus,38,0,0,NA
+2010,New York,Chautauqua,NA,NA,NA,NA
+2009,New York,Monroe,1.9,0,0,NA
+2017,New York,Steuben,57.9,1.9,0,0
+2013,New York,Columbia,68,2,10,NA
+2016,New York,Onondaga,48.8,0.7,0,0.4
+2015,New York,Schuyler,56.9,1,0,1
+2016,New York,Broome,78,0,0,0
+2017,New York,Herkimer,55.1,10.2,0,0
+2014,New York,Monroe,69.5,5.7,0,NA
+2009,New York,Cayuga,NA,NA,NA,NA
+2017,New York,Dutchess,32,8,2,4
+2013,New York,Rensselaer,42.5,2.5,0,NA
+2016,New York,Saratoga,57.4,15.5,6.1,1.4
+2016,New York,Ontario,66.7,1.5,0,0
+2009,New York,Yates,0,0,0,NA
+2008,New York,Columbia,30.8,3.8,0,NA
+2013,New York,Erie,60.8,0,0,NA
+2012,New York,Warren,58,2,0,NA
+2012,New York,Ulster,42,6,4,NA
+2015,New York,Seneca,55.8,9.6,0,3.8
+2014,New York,Otsego,44.2,0,0,NA
+2015,New York,Tompkins,NA,NA,NA,NA
+2015,New York,Madison,0,0,0,0
+2017,New York,Albany,64,15.1,11.5,1.4
+2012,New York,Onondaga,55.6,0,0,NA
+2016,New York,Chemung,54,6,0,2
+2013,New York,Wyoming,NA,NA,NA,NA
+2012,New York,Montgomery,43.4,0,0,NA
+2015,New York,Jefferson,53.2,3.2,0,3.2
+2014,New York,Franklin,NA,NA,NA,NA
+2009,New York,Warren,37.3,0,0,NA
+2014,New York,Schenectady,61,0,0,NA
+2013,New York,Greene,51.9,12.3,0,NA
+2015,New York,Otsego,56.9,1.5,3.1,0
+2015,New York,Washington,62.7,8.5,5.2,0.7
+2016,New York,Cortland,70.6,0,0,0
+2017,New York,Onondaga,46.2,5.8,0,3.8
+2017,New York,Orleans,58,0,0,0
+2012,New York,Erie,32.1,1.8,0,NA
+2016,New York,Montgomery,58,6.3,0.9,0
+2012,New York,Allegany,17,0,0,NA
+2013,New York,Hamilton,100,0,0,NA
+2014,New York,Chautauqua,0,0,0,NA
+2008,New York,Herkimer,27.5,0,0,NA
+2016,New York,Columbia,61.3,15.3,12.4,3.6
+2017,New York,Greene,57.4,14.9,19.1,6.4
+2015,New York,Wayne,7.7,0,0,0
+2009,New York,Wyoming,NA,NA,NA,NA
+2011,New York,Rockland,16,20,6,NA
+2015,New York,Essex,29,1.4,0,0
+2008,New York,Saratoga,59.6,0,0,NA
+2010,New York,Albany,56,6,12,NA
+2016,New York,Schoharie,77.3,2.1,3.1,0
+2017,New York,Wyoming,22,4,0,0
+2014,New York,Orange,72,10,0,NA
+2017,New York,Sullivan,56.3,9.4,7,0
+2014,New York,Suffolk,55,18,22.5,NA
+2015,New York,Monroe,70.4,2.8,0.9,1.9
+2017,New York,Cattaraugus,42.6,2.5,0,0
+2015,New York,Cayuga,NA,NA,NA,NA
+2012,New York,Livingston,2,0,0,NA
+2014,New York,Schoharie,55.7,1,0,NA
+2008,New York,Chemung,15.9,0,0,NA
+2010,New York,Monroe,1.3,0,0,NA
+2009,New York,Seneca,36.7,6.7,0,NA
+2017,New York,Clinton,37.3,3.9,1,0
+2015,New York,Ulster,60,9.4,4.7,0
+2016,New York,Steuben,35.9,1.1,1.1,0
+2016,New York,Allegany,55.4,1.8,0,0
+2013,New York,Livingston,7.7,0,0,NA
+2015,New York,Niagara,0,0,0,0
+2015,New York,Onondaga,42.7,0.3,0,0.6
+2017,New York,Broome,NA,NA,NA,NA
+2017,New York,Chautauqua,42.6,1,0,0
+2017,New York,Seneca,52.9,7.8,0,3.9
+2009,New York,Steuben,21.4,0,0,NA
+2008,New York,Clinton,NA,NA,NA,NA
+2017,New York,Fulton,41.9,0,0,1.6
+2011,New York,Seneca,42.3,0,0,NA
+2013,New York,Orange,46,8,0,NA
+2017,New York,Schenectady,49.4,8.9,6.3,0
+2012,New York,Cattaraugus,24.7,0,0,NA
+2014,New York,Columbia,45.8,10,4.8,NA
+2011,New York,Allegany,33.3,0,0,NA
+2017,New York,Chemung,46,10,0,2
+2017,New York,Tioga,0,0,0,0
+2014,New York,Lewis,100,0,0,NA
+2012,New York,Chemung,54,2,0,NA
+2008,New York,Washington,6,4,0,NA
+2010,New York,Rockland,46,6,8,NA
+2014,New York,Oneida,NA,NA,NA,NA
+2013,New York,Westchester,20,6,2,NA
+2011,New York,Dutchess,20,16,4,NA
+2008,New York,Monroe,15.7,0,0,NA
+2011,New York,Onondaga,66,0,0,NA
+2015,New York,Montgomery,52.6,2.6,0,0.6
+2012,New York,Fulton,0,0,0,NA
+2014,New York,Oswego,43.1,0,0,NA
+2014,New York,Schuyler,63.5,3.8,0,NA
+2016,New York,Delaware,62.5,3.1,0,1.6
+2014,New York,Rensselaer,74.4,12.2,6.1,NA
+2013,New York,Yates,16.7,0,0,NA
+2014,New York,Cortland,NA,NA,NA,NA
+2015,New York,Albany,66.1,11.6,7.4,0
+2009,New York,Saratoga,30,2,0,NA
+2016,New York,Tompkins,58.7,0,0,0
+2012,New York,Chautauqua,20.8,1.9,0,NA
+2014,New York,Erie,35.7,1.8,0,NA
+2009,New York,Sullivan,44,0,0,NA
+2011,New York,Schuyler,20,0,0,NA
+2017,New York,Orange,82,16,24,2
+2008,New York,Westchester,16,20,2,NA
+2013,New York,Essex,NA,NA,NA,NA
+2011,New York,Ulster,32,4,0,NA
+2014,New York,Jefferson,48,3.3,0,NA
+2008,New York,Oswego,52,4,0,NA
+2016,New York,Dutchess,63.6,14.6,17.7,0.5
+2009,New York,Columbia,26,14,0,NA
+2014,New York,Rockland,56,8,8,NA
+2015,New York,Saratoga,66,16,1.3,0.7
+2014,New York,Madison,NA,NA,NA,NA
+2017,New York,Ontario,62,0,0,0
+2013,New York,Franklin,37.5,0,0,NA
+2013,New York,Warren,48.3,0,0,NA
+2014,New York,Hamilton,NA,NA,NA,NA
+2008,New York,Seneca,13.5,0,0,NA
+2013,New York,Otsego,25,0,0,NA
+2012,New York,Sullivan,66,18,0,NA
+2014,New York,Herkimer,NA,NA,NA,NA
+2015,New York,Suffolk,70,20,20,5
+2016,New York,Otsego,66.7,1.4,1.4,0
+2011,New York,Albany,48,20,4,NA
+2017,New York,Schoharie,58.9,11,9.6,1.4
+2015,New York,Rockland,64,18,10,4
+2015,New York,Delaware,45.2,0,0,1.4
+2016,New York,Monroe,56.8,3.2,0.2,1.4
+2016,New York,Cayuga,46.4,1.8,0,1.8
+2011,New York,Monroe,32.4,8.8,0,NA
+2013,New York,Schenectady,62.2,0,0,NA
+2014,New York,Orleans,NA,NA,NA,NA
+2017,New York,Franklin,42.6,5.6,1.9,0
+2014,New York,Wayne,50,0,0,NA
+2009,New York,Greene,48,10,0,NA
+2009,New York,Ontario,NA,NA,NA,NA
+2016,New York,Lewis,60.7,3.6,0,0
+2011,New York,Chemung,46,0,0,NA
+2016,New York,Clinton,49.1,0.9,1.9,0.9
+2015,New York,Steuben,14.3,0,0,0
+2017,New York,Allegany,45.5,0,0,0
+2012,New York,Seneca,54.1,0,0,NA
+2014,New York,Livingston,18.2,9.1,0,NA
+2010,New York,Erie,0,0,0,NA
+2017,New York,Ulster,42.2,3,11.1,2.2
+2013,New York,Schoharie,48.3,0,0,NA
+2016,New York,Sullivan,61.3,15.7,10.5,0.5
+2013,New York,Chemung,45.5,0,0,NA
+2010,New York,Columbia,54,8,0,NA
+2008,New York,Orange,40,22,0,NA
+2016,New York,Niagara,0,0,0,0
+2015,New York,Oneida,100,0,0,0
+2014,New York,Warren,57,0,0,NA
+2015,New York,Allegany,26.8,0,0,0
+2016,New York,Greene,46,10,24,2
+2014,New York,Washington,76,5.4,1.6,NA
+2016,New York,Wyoming,36.5,0,0,0
+2016,New York,Cattaraugus,49.3,1.8,0.5,0.5
+2010,New York,Washington,21.3,2.1,2.1,NA
+2013,New York,Madison,0,0,0,NA
+2010,New York,Allegany,NA,NA,NA,NA
+2015,New York,Columbia,56.9,13.8,9.2,2.3
+2014,New York,Niagara,NA,NA,NA,NA
+2008,New York,Tompkins,18,8,0,NA
+2013,New York,Lewis,NA,NA,NA,NA
+2016,New York,Chautauqua,24,2,0,2
+2014,New York,Saratoga,72,6,3,NA
+2015,New York,Rensselaer,64.2,9.5,7.4,2.1
+2015,New York,Erie,35.1,5.2,0,1.3
+2014,New York,Yates,33.3,0,0,NA
+2012,New York,Dutchess,82,10,8,NA
+2012,New York,Orange,54,14,0,NA
+2013,New York,Oswego,32.7,0,0,NA
+2014,New York,Essex,10.3,0,0,NA
+2017,New York,Tompkins,49.5,8.4,0,2.1
+2013,New York,Chautauqua,28.3,0,0,NA
+2010,New York,Sullivan,NA,NA,NA,NA
+2011,New York,Cattaraugus,29,1.9,0,NA
+2016,New York,Schenectady,52.6,1.8,8.8,0
+2017,New York,Madison,52.9,0,0,2
+2014,New York,Westchester,32,6,12,NA
+2010,New York,Onondaga,38.5,0,0,NA
+2013,New York,Chenango,0,0,0,NA
+2013,New York,Fulton,0,0,0,NA
+2014,New York,Montgomery,63.5,3.6,0,NA
+2013,New York,Jefferson,NA,NA,NA,NA
+2008,New York,Cattaraugus,1.8,0,0,NA
+2016,New York,Albany,65.8,20.2,12.3,2.6
+2013,New York,Cortland,NA,NA,NA,NA
+2016,New York,Ulster,64.1,23.3,14.6,0
+2014,New York,Genesee,0,0,0,NA
+2016,New York,Chenango,54.9,3.9,0,0
+2009,New York,Rockland,36,2,0,NA
+2010,New York,Saratoga,69.4,0,0,NA
+2016,New York,Orange,64,22,8,4
+2012,New York,Schuyler,46.5,0,0,NA
+2009,New York,Westchester,50,12,2,NA
+2017,New York,Delaware,58.5,1.2,0,0
+2009,New York,Oswego,29.9,0,0,NA
+2015,New York,St. Lawrence,52.4,1.4,0,1.7
+2015,New York,Livingston,20.7,0,0,0
+2016,New York,Suffolk,58.9,21,10.3,2.6
+2013,New York,Tompkins,9.1,0,0,NA
+2008,New York,Chautauqua,0,0,0,NA
+2017,New York,Monroe,50,3,1,0
+2012,New York,Schoharie,49.2,0,0,NA
+2009,New York,Livingston,NA,NA,NA,NA
+2015,New York,Cattaraugus,39.9,2.9,0,0
+2014,New York,Chemung,43.6,0,0,NA
+2014,New York,Onondaga,51.7,0,0,NA
+2016,New York,Oneida,52,0,0,0
+2009,New York,Broome,29.9,0,0,NA
+2013,New York,Schuyler,48.7,0,0,NA
+2011,New York,Sullivan,32,10,0,NA
+2015,New York,Orleans,16.7,0,0,0
+2014,New York,Ulster,55.9,4.4,4.4,NA
+2017,New York,Essex,50.3,1.7,4.5,0.6
+2013,New York,Rockland,32.7,1.9,0,NA
+2016,New York,Rockland,76,28,22,4
+2012,New York,Albany,57.3,17.3,6,NA
+2014,New York,Steuben,1.4,0,0,NA
+2015,New York,Greene,62.8,14,11.6,2.3
+2015,New York,Herkimer,12.5,0,0,0
+2017,New York,Washington,43.3,3.8,9.6,0
+2008,New York,Schuyler,12.1,1.1,0,NA
+2015,New York,Wyoming,39.3,5.4,0,0
+2014,New York,Delaware,37.5,0,0,NA
+2014,New York,Ontario,50,0,0,NA
+2009,New York,Erie,0,0,0,NA
+2013,New York,Seneca,58,0,0,NA
+2015,New York,Warren,49.4,2.5,3.8,1.3
+2015,New York,Hamilton,0,0,0,0
+2010,New York,Chemung,32.6,2.2,0,NA
+2014,New York,Allegany,18.5,0,0,NA
+2012,New York,Monroe,39.1,0,0,NA
+2009,New York,Orange,34,12,0,NA
+2011,New York,Columbia,34,4,0,NA
+2015,New York,Clinton,44,1.2,0,0
+2017,New York,Niagara,50,1.7,8.3,0
+2017,New York,Schuyler,56.4,0,0,2
+2015,New York,Dutchess,73.4,14.9,18.1,2.1
+2016,New York,Franklin,46,0,0,0
+2010,New York,Schenectady,48.8,0,0,NA
+2017,New York,Otsego,41.4,1.7,0,3.4
+2010,New York,Ulster,44,2,0,NA
+2013,New York,Washington,41.2,4.6,0,NA
+2017,New York,Genesee,25,0,0,0
+2017,New York,Westchester,34,6,6,2
+2008,New York,Dutchess,20,4,2,NA
+2015,New York,Sullivan,53.7,14,11.8,3.7
+2010,New York,Oswego,76,0,0,NA
+2017,New York,Oswego,41.2,0,0,3.9
+2015,New York,Yates,38.2,1.5,0,8.8
+2016,New York,Rensselaer,51.9,15.6,3.9,2.6
+2016,New York,Erie,30,0,0,0
+2020,New York,Albany,71.8,13.6,8.7,0
+2020,New York,Chemung,56,16,0,2
+2020,New York,Delaware,68.1,10.1,0,1.4
+2020,New York,Tompkins,59.1,36.4,0,2.3
+2020,New York,Oneida,48,0,0,0
+2020,New York,Seneca,46,6,0,0
+2020,New York,Onondaga,48,24,0,0
+2020,New York,Franklin,60,8,0,0
+2020,New York,Livingston,50,4,0,0
+2020,New York,Wayne,60,4,0,0
+2020,New York,Oswego,50,0,0,0
+2020,New York,Allegany,66,22,0,4
+2020,New York,Chenango,80,0,0,0
+2020,New York,Orleans,25,0,0,0
+2020,New York,St. Lawrence,48,12,0,2
+2020,New York,Monroe,53,16,0,1
+2020,New York,Saratoga,61.4,14.2,7.4,1.1
+2020,New York,Cortland,52.9,0,3.9,2
+2020,New York,Essex,63.9,20.4,14.8,0.9
+2020,New York,Sullivan,50,22,10,0
+2020,New York,Cattaraugus,56.5,7.7,0,0
+2020,New York,Rockland,34,22,18,4
+2020,New York,Schenectady,55.8,12.8,7,1.2
+2020,New York,Washington,67.6,17.6,7.4,1.4
+2020,New York,Greene,59.8,13.4,16.1,0.9
+2020,New York,Montgomery,62.1,20.5,4.5,0.8
+2020,New York,Warren,51.3,10,5,1.3
+2020,New York,Orange,60,8,10,2
+2020,New York,Erie,54.9,4.4,0,0
+2020,New York,Yates,20,0,0,0
+2020,New York,Clinton,58.8,8.8,6.9,0
+2020,New York,Steuben,62,2,0,1
+2020,New York,Cayuga,60,0,0,0
+2020,New York,Schoharie,63.6,20.2,9.3,0
+2020,New York,Wyoming,46,4,0,0
+2020,New York,Hamilton,0,0,0,0
+2020,New York,Genesee,32,0,0,0
+2020,New York,Rensselaer,57.8,15.6,6.3,1.6
+2020,New York,Dutchess,80,30,28,2
+2020,New York,Ulster,62,8,10,2
+2020,New York,Suffolk,51.4,16,9.9,2.6
+2020,New York,Ontario,66,2,0,2
+2020,New York,Niagara,45.5,0,0,0
+2020,New York,Columbia,61.5,10,10.5,1.5
+2020,New York,Schuyler,66,0,0,0
+2020,New York,Otsego,63.6,6.1,7.6,1.5
+2020,New York,Jefferson,76.7,3.3,0,3.3
+2020,New York,Chautauqua,65,0,0,0
+2020,New York,Westchester,62,14,12,4
+2020,New York,Fulton,55,12,5,2
+2021,New York,Albany,53.6,12.5,9.5,2.4
+2021,New York,Chautauqua,56.1,0,0,0
+2021,New York,Dutchess,47.1,11.8,11.8,5.9
+2021,New York,Warren,41.4,6.9,9.2,2.3
+2021,New York,Ontario,64.3,11.9,0,0
+2021,New York,Steuben,66,0,0,0
+2021,New York,Orange,42,22,10,4
+2021,New York,Genesee,43.8,6.3,0,0
+2021,New York,Monroe,55.9,15.8,0,1.7
+2021,New York,Rensselaer,61,13.9,10.7,1.1
+2021,New York,Allegany,60,26,0,0
+2021,New York,Chenango,53.9,1.3,0,0
+2021,New York,Otsego,56.7,15.6,4.4,0
+2021,New York,Suffolk,58.4,12.6,11.6,4
+2021,New York,Montgomery,48,19.3,6.7,2
+2021,New York,Schoharie,52.4,15.1,11.9,1.6
+2021,New York,Delaware,51.4,12.3,2.7,0.7
+2021,New York,Fulton,55.8,11.6,2.3,3.5
+2021,New York,Ulster,64.7,11.8,3.9,2
+2021,New York,Broome,66.7,8.3,0,0
+2021,New York,Schenectady,51.2,21.5,12.4,0.8
+2021,New York,Schuyler,56,12,14,0
+2021,New York,Herkimer,38,26,4,2
+2021,New York,Oneida,54,19.6,13.7,3.9
+2021,New York,Westchester,26,12,6,2
+2021,New York,Oswego,49.5,3,5.1,3
+2021,New York,Franklin,38,0,2,0
+2021,New York,Clinton,69.2,14.4,15.4,0
+2021,New York,Sullivan,54,16,4,0
+2021,New York,Cattaraugus,53.2,10.8,0.4,0.8
+2021,New York,Seneca,56,6,0,0
+2021,New York,Jefferson,78,2,0,2
+2021,New York,Hamilton,25,0,0,0
+2021,New York,Saratoga,65.5,21.3,16.1,0
+2021,New York,Erie,40,0,0,0
+2021,New York,Washington,59,14.1,8.3,2
+2021,New York,Tompkins,46,14,0,0
+2021,New York,Orleans,42.1,0,0,0
+2021,New York,Onondaga,41.6,5.9,1,2
+2021,New York,Columbia,53.8,13.5,7.2,2.9
+2021,New York,St. Lawrence,46,16,0,0
+2021,New York,Rockland,28,2,2,2
+2021,New York,Madison,50,2,0,0
+2021,New York,Cayuga,56,6,0,0
+2021,New York,Greene,56,13.5,9.2,1
+2016,Vermont,Addison,70,10,0,0
+2017,Vermont,Addison,57.14285714,0,0,0
+2018,Vermont,Addison,50,0,0,0
+2019,Vermont,Addison,59.3220339,11.86440678,15.25423729,0
+2015,Vermont,Bennington,55.859375,18.359375,1.953125,NA
+2016,Vermont,Bennington,0,0,0,0
+2017,Vermont,Bennington,20,13.33333333,0,0
+2016,Vermont,Caledonia,NA,NA,NA,NA
+2017,Vermont,Caledonia,47.36842105,5.263157895,0,0
+2019,Vermont,Caledonia,NA,NA,NA,NA
+2015,Vermont,Chittenden,55.2,0,0,NA
+2016,Vermont,Chittenden,52.38095238,0,0,0
+2017,Vermont,Chittenden,100,0,0,0
+2019,Vermont,Chittenden,65.2173913,2.173913043,0,0
+2016,Vermont,Essex,0,0,0,0
+2017,Vermont,Essex,0,0,0,0
+2018,Vermont,Essex,NA,NA,NA,NA
+2019,Vermont,Essex,NA,NA,NA,NA
+2015,Vermont,Franklin,66.66666667,0,0,NA
+2016,Vermont,Franklin,0,0,0,0
+2017,Vermont,Franklin,60,0,0,0
+2019,Vermont,Franklin,NA,NA,NA,NA
+2015,Vermont,Grand Isle,66.66666667,0,0,NA
+2016,Vermont,Grand Isle,0,0,0,0
+2016,Vermont,Lamoille,NA,NA,NA,NA
+2017,Vermont,Lamoille,33.33333333,0,0,0
+2016,Vermont,Orange,0,0,0,0
+2017,Vermont,Orange,33.33333333,0,0,0
+2016,Vermont,Orleans,NA,NA,NA,NA
+2017,Vermont,Orleans,NA,NA,NA,NA
+2019,Vermont,Orleans,0,0,0,0
+2016,Vermont,Rutland,50,19.44444444,5.555555556,0
+2017,Vermont,Rutland,43,6,4,2
+2018,Vermont,Rutland,60,14,0,2
+2019,Vermont,Rutland,50,6.25,12.5,6.25
+2015,Vermont,Washington,NA,NA,NA,NA
+2016,Vermont,Washington,0,0,0,0
+2017,Vermont,Washington,0,0,0,0
+2019,Vermont,Washington,55.55555556,0,0,0
+2015,Vermont,Windham,46.66666667,6.666666667,0,NA
+2016,Vermont,Windham,38.46153846,0,7.692307692,0
+2017,Vermont,Windham,52.94117647,17.64705882,5.882352941,0
+2018,Vermont,Windham,100,0,0,0
+2015,Vermont,Windsor,64.56692913,8.661417323,0,NA
+2016,Vermont,Windsor,75,12.5,0,0
+2017,Vermont,Windsor,47.36842105,15.78947368,5.263157895,0
+2018,Vermont,Windsor,100,0,0,0
+2019,Vermont,Windsor,NA,NA,NA,NA
+2010,New Hampshire,Belknap,NA,NA,NA,NA
+2009,New Hampshire,Hillsborough,40,NA,NA,NA
+2010,New Hampshire,Hillsborough,81.25,NA,NA,NA
+2011,New Hampshire,Hillsborough,61.71875,NA,NA,NA
+2009,New Hampshire,Merrimack,100,NA,NA,NA
+2010,New Hampshire,Merrimack,81.81818182,NA,NA,NA
+2011,New Hampshire,Merrimack,50,NA,NA,NA
+2009,New Hampshire,Rockingham,33.33333333,NA,NA,NA
+2010,New Hampshire,Rockingham,62.5,NA,NA,NA
+2011,New Hampshire,Rockingham,50,NA,NA,NA
+2009,New Hampshire,Strafford,58.33333333,NA,NA,NA
+2010,New Hampshire,Strafford,50,NA,NA,NA
+2011,New Hampshire,Strafford,54.05405405,NA,NA,NA
+2011,Maine,Androscoggin,100,NA,NA,NA
+2019,Maine,Androscoggin,NA,NA,NA,NA
+2020,Maine,Androscoggin,NA,NA,NA,NA
+2021,Maine,Androscoggin,NA,NA,NA,NA
+2010,Maine,Aroostook,NA,NA,NA,NA
+2018,Maine,Aroostook,NA,NA,NA,NA
+2020,Maine,Aroostook,NA,NA,NA,NA
+2021,Maine,Aroostook,NA,NA,NA,NA
+1992,Maine,Cumberland,8.333333333,NA,NA,NA
+1995,Maine,Cumberland,31.42857143,NA,NA,NA
+1996,Maine,Cumberland,38.4057971,NA,NA,NA
+1997,Maine,Cumberland,NA,NA,NA,NA
+1999,Maine,Cumberland,51.38662316,NA,NA,NA
+2000,Maine,Cumberland,61.41078838,NA,NA,NA
+2001,Maine,Cumberland,NA,NA,NA,NA
+2002,Maine,Cumberland,60.69730586,NA,NA,NA
+2003,Maine,Cumberland,64.34262948,NA,NA,NA
+2004,Maine,Cumberland,58.92018779,NA,NA,NA
+2005,Maine,Cumberland,44.70588235,NA,NA,NA
+2006,Maine,Cumberland,81.17647059,NA,NA,NA
+2007,Maine,Cumberland,55.75959933,NA,NA,NA
+2008,Maine,Cumberland,51.04166667,NA,NA,NA
+2009,Maine,Cumberland,65.7480315,NA,NA,NA
+2010,Maine,Cumberland,69.09090909,NA,NA,NA
+2011,Maine,Cumberland,52.98804781,NA,NA,NA
+2012,Maine,Cumberland,26.37795276,NA,NA,NA
+2013,Maine,Cumberland,50.79365079,NA,NA,NA
+2014,Maine,Cumberland,40.93567251,NA,NA,NA
+2015,Maine,Cumberland,NA,NA,NA,NA
+2016,Maine,Cumberland,NA,NA,NA,NA
+2017,Maine,Cumberland,NA,NA,NA,NA
+2018,Maine,Cumberland,NA,NA,NA,NA
+2019,Maine,Cumberland,NA,NA,NA,NA
+2020,Maine,Cumberland,NA,NA,NA,NA
+2021,Maine,Cumberland,NA,NA,NA,NA
+2020,Maine,Franklin,NA,NA,NA,NA
+2021,Maine,Franklin,NA,NA,NA,NA
+1990,Maine,Hancock,NA,NA,NA,NA
+1994,Maine,Hancock,0,NA,NA,NA
+1996,Maine,Hancock,NA,NA,NA,NA
+1997,Maine,Hancock,0,NA,NA,NA
+2000,Maine,Hancock,4.166666667,NA,NA,NA
+2001,Maine,Hancock,NA,NA,NA,NA
+2005,Maine,Hancock,NA,NA,NA,NA
+2007,Maine,Hancock,43.72469636,NA,NA,NA
+2012,Maine,Hancock,46.66666667,NA,NA,NA
+2013,Maine,Hancock,25.58139535,NA,NA,NA
+2014,Maine,Hancock,25.75376884,NA,NA,NA
+2015,Maine,Hancock,NA,NA,NA,NA
+2016,Maine,Hancock,NA,NA,NA,NA
+2017,Maine,Hancock,NA,NA,NA,NA
+2018,Maine,Hancock,NA,NA,NA,NA
+2019,Maine,Hancock,NA,NA,NA,NA
+2020,Maine,Hancock,NA,NA,NA,NA
+2021,Maine,Hancock,NA,NA,NA,NA
+1995,Maine,Kennebec,0,NA,NA,NA
+2007,Maine,Kennebec,50.88757396,NA,NA,NA
+2015,Maine,Kennebec,NA,NA,NA,NA
+2016,Maine,Kennebec,NA,NA,NA,NA
+2018,Maine,Kennebec,NA,NA,NA,NA
+2019,Maine,Kennebec,NA,NA,NA,NA
+2020,Maine,Kennebec,NA,NA,NA,NA
+2021,Maine,Kennebec,NA,NA,NA,NA
+1991,Maine,Knox,32.53012048,NA,NA,NA
+1992,Maine,Knox,35.44303797,NA,NA,NA
+1993,Maine,Knox,14.73684211,NA,NA,NA
+1994,Maine,Knox,26.4957265,NA,NA,NA
+1996,Maine,Knox,NA,NA,NA,NA
+1997,Maine,Knox,16.62707838,NA,NA,NA
+1998,Maine,Knox,7.558139535,NA,NA,NA
+1999,Maine,Knox,19.9017199,NA,NA,NA
+2000,Maine,Knox,19.58333333,NA,NA,NA
+2001,Maine,Knox,NA,NA,NA,NA
+2002,Maine,Knox,21.97802198,NA,NA,NA
+2003,Maine,Knox,25.42372881,NA,NA,NA
+2004,Maine,Knox,21.60493827,NA,NA,NA
+2008,Maine,Knox,NA,NA,NA,NA
+2011,Maine,Knox,25,NA,NA,NA
+2012,Maine,Knox,NA,NA,NA,NA
+2013,Maine,Knox,NA,NA,NA,NA
+2016,Maine,Knox,NA,NA,NA,NA
+2017,Maine,Knox,NA,NA,NA,NA
+2018,Maine,Knox,NA,NA,NA,NA
+2019,Maine,Knox,NA,NA,NA,NA
+2020,Maine,Knox,NA,NA,NA,NA
+2021,Maine,Knox,NA,NA,NA,NA
+1990,Maine,Lincoln,41.66666667,NA,NA,NA
+1991,Maine,Lincoln,39.81900452,NA,NA,NA
+1992,Maine,Lincoln,35.51769332,NA,NA,NA
+1993,Maine,Lincoln,23.828125,NA,NA,NA
+1994,Maine,Lincoln,19.85815603,NA,NA,NA
+1995,Maine,Lincoln,32.3024055,NA,NA,NA
+1996,Maine,Lincoln,28.57142857,NA,NA,NA
+1997,Maine,Lincoln,39.0080429,NA,NA,NA
+1998,Maine,Lincoln,61.20805369,NA,NA,NA
+1999,Maine,Lincoln,77.18120805,NA,NA,NA
+2000,Maine,Lincoln,57.06648847,NA,NA,NA
+2001,Maine,Lincoln,NA,NA,NA,NA
+2002,Maine,Lincoln,30.90507726,NA,NA,NA
+2003,Maine,Lincoln,25.86206897,NA,NA,NA
+2004,Maine,Lincoln,12.13235294,NA,NA,NA
+2005,Maine,Lincoln,NA,NA,NA,NA
+2006,Maine,Lincoln,34.04255319,NA,NA,NA
+2007,Maine,Lincoln,31.91489362,NA,NA,NA
+2008,Maine,Lincoln,31.57894737,NA,NA,NA
+2010,Maine,Lincoln,NA,NA,NA,NA
+2016,Maine,Lincoln,NA,NA,NA,NA
+2017,Maine,Lincoln,NA,NA,NA,NA
+2018,Maine,Lincoln,NA,NA,NA,NA
+2019,Maine,Lincoln,NA,NA,NA,NA
+2020,Maine,Lincoln,NA,NA,NA,NA
+2021,Maine,Lincoln,NA,NA,NA,NA
+2007,Maine,Oxford,NA,NA,NA,NA
+2016,Maine,Oxford,NA,NA,NA,NA
+2019,Maine,Oxford,NA,NA,NA,NA
+2020,Maine,Oxford,NA,NA,NA,NA
+2021,Maine,Oxford,NA,NA,NA,NA
+2015,Maine,Penobscot,NA,NA,NA,NA
+2016,Maine,Penobscot,NA,NA,NA,NA
+2019,Maine,Penobscot,NA,NA,NA,NA
+2021,Maine,Penobscot,NA,NA,NA,NA
+2016,Maine,Piscataquis,NA,NA,NA,NA
+2019,Maine,Piscataquis,NA,NA,NA,NA
+2020,Maine,Piscataquis,NA,NA,NA,NA
+2021,Maine,Piscataquis,NA,NA,NA,NA
+1997,Maine,Sagadahoc,44.26229508,NA,NA,NA
+2003,Maine,Sagadahoc,38.67924528,NA,NA,NA
+2005,Maine,Sagadahoc,50,NA,NA,NA
+2018,Maine,Sagadahoc,NA,NA,NA,NA
+2019,Maine,Sagadahoc,NA,NA,NA,NA
+2020,Maine,Sagadahoc,NA,NA,NA,NA
+2021,Maine,Sagadahoc,NA,NA,NA,NA
+1995,Maine,Somerset,NA,NA,NA,NA
+2016,Maine,Somerset,NA,NA,NA,NA
+2018,Maine,Somerset,NA,NA,NA,NA
+2019,Maine,Somerset,NA,NA,NA,NA
+2021,Maine,Somerset,NA,NA,NA,NA
+1995,Maine,Waldo,NA,NA,NA,NA
+1996,Maine,Waldo,NA,NA,NA,NA
+1997,Maine,Waldo,0,NA,NA,NA
+2006,Maine,Waldo,24.24242424,NA,NA,NA
+2009,Maine,Waldo,51.72413793,NA,NA,NA
+2010,Maine,Waldo,47.43589744,NA,NA,NA
+2011,Maine,Waldo,56.17977528,NA,NA,NA
+2012,Maine,Waldo,51.28205128,NA,NA,NA
+2013,Maine,Waldo,36.98630137,NA,NA,NA
+2015,Maine,Waldo,NA,NA,NA,NA
+2016,Maine,Waldo,NA,NA,NA,NA
+2017,Maine,Waldo,NA,NA,NA,NA
+2018,Maine,Waldo,NA,NA,NA,NA
+2019,Maine,Waldo,NA,NA,NA,NA
+2020,Maine,Waldo,NA,NA,NA,NA
+2021,Maine,Waldo,NA,NA,NA,NA
+1997,Maine,Washington,NA,NA,NA,NA
+1999,Maine,Washington,NA,NA,NA,NA
+2016,Maine,Washington,NA,NA,NA,NA
+2017,Maine,Washington,NA,NA,NA,NA
+2020,Maine,Washington,NA,NA,NA,NA
+2021,Maine,Washington,NA,NA,NA,NA
+1989,Maine,York,NA,NA,NA,NA
+1990,Maine,York,NA,NA,NA,NA
+1991,Maine,York,67.88321168,NA,NA,NA
+1992,Maine,York,35.38461538,NA,NA,NA
+1993,Maine,York,37.5,NA,NA,NA
+1994,Maine,York,55.95238095,NA,NA,NA
+1995,Maine,York,52.17391304,NA,NA,NA
+1996,Maine,York,NA,NA,NA,NA
+1997,Maine,York,59.25925926,NA,NA,NA
+1998,Maine,York,49.66442953,NA,NA,NA
+1999,Maine,York,58.29787234,NA,NA,NA
+2000,Maine,York,62.36786469,NA,NA,NA
+2001,Maine,York,NA,NA,NA,NA
+2002,Maine,York,57.85036881,NA,NA,NA
+2003,Maine,York,58.68603917,NA,NA,NA
+2004,Maine,York,57.75623269,NA,NA,NA
+2005,Maine,York,50.2276176,NA,NA,NA
+2006,Maine,York,68.46153846,NA,NA,NA
+2007,Maine,York,58.87850467,NA,NA,NA
+2008,Maine,York,59.22330097,NA,NA,NA
+2009,Maine,York,65.81196581,NA,NA,NA
+2010,Maine,York,59.88700565,NA,NA,NA
+2011,Maine,York,66.66666667,NA,NA,NA
+2012,Maine,York,NA,NA,NA,NA
+2013,Maine,York,53.42465753,NA,NA,NA
+2014,Maine,York,45.54455446,NA,NA,NA
+2015,Maine,York,NA,NA,NA,NA
+2016,Maine,York,NA,NA,NA,NA
+2017,Maine,York,NA,NA,NA,NA
+2018,Maine,York,NA,NA,NA,NA
+2019,Maine,York,NA,NA,NA,NA
+2020,Maine,York,NA,NA,NA,NA
+2021,Maine,York,NA,NA,NA,NA
+2019,Connecticut,Fairfield,61.01694915,14.40677966,19.49152542,3.389830508
+2019,Connecticut,Hartford,40,4.444444444,6.666666667,0
+2019,Connecticut,Litchfield,41.02564103,10.25641026,17.09401709,0
+2019,Connecticut,Middlesex,52.17391304,0,21.73913043,8.695652174
+2019,Connecticut,New Haven,35.18518519,10.18518519,11.11111111,3.703703704
+2019,Connecticut,New London,54.71698113,10.37735849,12.26415094,0.943396226
+2019,Connecticut,Tolland,47.05882353,4.411764706,7.352941176,1.470588235
+2019,Connecticut,Windham,33.33333333,3.50877193,5.263157895,0
+2020,Connecticut,Fairfield,60.71428571,10.71428571,7.142857143,3.571428571
+2020,Connecticut,Hartford,48.21428571,8.928571429,10.71428571,5.357142857
+2020,Connecticut,Litchfield,52.63157895,7.894736842,7.894736842,2.631578947
+2020,Connecticut,Middlesex,55,5,10,0
+2020,Connecticut,New Haven,55,15,10,5
+2020,Connecticut,New London,40.57971014,5.797101449,7.246376812,0
+2020,Connecticut,Tolland,37.73584906,11.32075472,5.660377358,0
+2020,Connecticut,Windham,50.47619048,3.80952381,9.523809524,2.857142857
+2021,Connecticut,Fairfield,50,9.523809524,16.66666667,4.761904762
+2021,Connecticut,Hartford,69.81132075,20.75471698,15.09433962,0
+2021,Connecticut,Litchfield,45.28301887,7.547169811,20.75471698,0
+2021,Connecticut,Middlesex,43.75,6.25,28.125,6.25
+2021,Connecticut,New Haven,45.45454545,6.060606061,18.18181818,0
+2021,Connecticut,New London,55.06329114,15.82278481,25.3164557,2.53164557
+2021,Connecticut,Tolland,60.37735849,9.433962264,3.773584906,0
+2021,Connecticut,Windham,45.34883721,15.11627907,5.813953488,1.162790698

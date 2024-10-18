@@ -1,0 +1,142 @@
+---
+title: "Tick_Data_Analysis"
+author: "Joseph Savage"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, include=FALSE,echo=FALSE}
+# Packages
+library(dplyr)
+library(cdlTools) # FIPS code converter
+```
+
+
+### Load data
+
+```{r}
+adults_density <- na.omit(read.csv(file = "All_A.csv"))
+adults_pathogens <- na.omit(read.csv(file = "All_AP.csv"))
+nymphs_density <- na.omit(read.csv(file = "All_N.csv"))
+nymphs_pathogens <- na.omit(read.csv(file = "All_NP.csv"))
+```
+
+### Calculate Growth Rates for each county/year
+
+```{r}
+# Starting with nymphs
+# Group by year and county? Need to get Nt and Nt-1s lined up
+# lag function from dplyr comes into play here, new function for the arsenal
+
+nymphs_rt <- nymphs_density %>%
+  arrange(State_Name, County, Year) %>%
+  group_by(County) %>% 
+  mutate( Rt = (log(Nymphs_Ha + 1) - log(lag(Nymphs_Ha) + 1)) )
+  
+
+# nymphs_rt <- nymphs_rt[nymphs_rt$Year >= 2002, ] # Removes only 37 observations out of 731
+```
+
+### Now we have growth rate, what next?
+
+Predictor variables
+
+### Load in test Daymet average spring temp data
+
+```{r}
+spring_temp <- read.csv(file = "spring_temp_avg.csv")
+```
+
+```{r}
+# merge with nymphs_rt
+
+# convert to common column names
+spring_temp$STATEFP <- fips(spring_temp$STATEFP, to = "Name")
+names(spring_temp)[names(spring_temp) == "STATEFP"] <- "State_Name"
+names(spring_temp)[names(spring_temp) == "NAME"] <- "County"
+
+## Test spring temps for previous year's temps. 
+spring_temps_lagged <- spring_temp %>%
+  arrange(State_Name, County, Year) %>%
+  group_by(County) %>% 
+  mutate(spring_temp_lag = lag(spring_temp_avg))
+
+# I think we need a left join, we don't want counties that don't appear in the tick data but do in the daymet, and we want a complete match of daymet data for years and counties otherwise. (though what about years of climate data that we do want??)
+
+ticks_env <- merge(x = nymphs_rt, y = spring_temp, all.x = TRUE) 
+# ticks_env <- merge(x = nymphs_rt, y = spring_temp, all.y = TRUE) # This merges in all years of environmental data. 
+
+# merge the lagged dataset in
+ticks_env_lagged <- merge(x = nymphs_rt, y = spring_temps_lagged, all.x = TRUE) 
+
+## Test growth rate in t+1 to nymph density
+tick_growth_dens <- ticks_env %>%
+  arrange(State_Name, County, Year) %>%
+  group_by(County) %>% 
+  mutate(nymphs_t = lag(Nymphs_Ha))
+
+
+```
+
+### Model dataframe
+
+```{r}
+growth_env <- na.omit(subset(ticks_env, select = -c(State_Name, County, Year, Nymphs_Ha, COUNTYFP)))
+growth_env_lagged <- na.omit(subset(ticks_env_lagged, select = -c(State_Name, County, Year, Nymphs_Ha, COUNTYFP)))
+growth_ticks_lagged <- na.omit(subset(tick_growth_dens, select = -c(State_Name, County, Year, COUNTYFP)))
+
+```
+
+
+### Test LM
+
+```{r}
+formula <- Rt ~ spring_temp_avg
+model <- lm(formula = formula, growth_env)
+
+summary.lm(model)
+```
+```{r}
+## Lagged lm
+
+formula <- Rt ~ spring_temp_avg + spring_temp_lag
+model <- lm(formula = formula, growth_env_lagged)
+
+summary.lm(model)
+
+```
+```{r}
+plot(Rt ~ spring_temp_lag, data = growth_env_lagged)
+```
+
+```{r}
+### Plot growth rate vs abundance. 
+
+plot(Rt ~ jitter(log(nymphs_t + 1), factor = 0), data = tick_growth_dens, ylab = "Growth Rate", xlab = "Nymph Density",
+     col = as.factor(State_Name))
+
+dens_dependence <- lm(Rt ~ log(nymphs_t + 1), data = growth_ticks_lagged)
+summary.lm(dens_dependence)
+
+abline(dens_dependence)
+```
+
+
+```{r}
+plot(Rt ~ jitter(log(nymphs_t + 1), factor = 0), data = tick_growth_dens, ylab = "Growth Rate", xlab = "Nymph Density",
+     col = as.factor(State_Name))
+
+dens_dependence <- lm(Rt ~ log(nymphs_t + 1), data = growth_ticks_lagged)
+summary.lm(dens_dependence)
+
+abline(dens_dependence)
+```
+
+```{r}
+plot(nymphs_rt$Rt ~ (nymphs_rt$Nymphs_Ha))
+```
+
