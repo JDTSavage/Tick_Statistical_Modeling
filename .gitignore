@@ -1,3 +1,9 @@
+# Temp-Data not associated with project
+temp_data/
+
+# Land cover shapefile
+/Annual_NLCD_LndCov_2000_CU_C1V0.tif
+
 # History files
 .Rhistory
 .Rapp.history
