@@ -78,6 +78,7 @@ counties <- read_sf("cb_2016_us_county_20m_WithCDLArea.shp")
 # Starting with nymphs
 # Group by year and county? Need to get Nt and Nt-1s lined up
 # lag function from dplyr comes into play here, new function for the arsenal
+
 # Growth rate depends on prior nymph generation. Rt = log(Nt+2/Nt)
 
 nymph_stats <- nymphs_density %>%
@@ -263,7 +264,6 @@ pacf_lags <- pacf(grouped_model$Nymphs_Ha, lag.max = 19,
             main = "Partial Autocorrelation by lag (years)")
 
 ```
-
 
 ## - Running Models
 
