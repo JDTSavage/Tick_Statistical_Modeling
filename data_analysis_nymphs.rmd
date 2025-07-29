@@ -99,12 +99,10 @@ colnames(VPD)[colnames(VPD) == 'VPD_larvae'] <- 'VPD_days'
 counties <- read_sf("cb_2016_us_county_20m_WithCDLArea.shp")
 ```
 
-## Start with Nymphs
-
 ### Merge environmental data and extract lagged variables by county
 
 ```{r}
-# Starting with nymphs
+# With nymphs
 # Group by year and county? Need to get Nt and Nt-1s lined up
 # lag function from dplyr comes into play here, new function for the arsenal
 # Growth rate depends on prior nymph generation. Rt = log(Nt+2/Nt)
@@ -174,7 +172,7 @@ for (i in 1:length(model_data[, 1])) {
 
 model_data$county_lats <- lats
 
-#   pad() # Pad missing collection years to prevent calculation issues with the growth rates
+# pad() # Pad missing collection years to prevent calculation issues with the growth rates
 
 # I don't believe the NY data of 12k ticks per hectare for Orange county 2021. 
 # model_data[model_data$County == "Orange" & model_data$Year == 2021, ]$Nymphs_Ha <- NA
@@ -185,44 +183,9 @@ model_data$pct_deciduous <- model_data$pct_deciduous * 100
 
 ```
 
-Testing that degree days year to year are NOT correlated in one county, even thought they are in the region. 
-```{r}
-cumberland <- model_data[model_data$County == "Knox", ]
-
-test_dat <- cumberland %>%
-  drop_na()
-
-observed_nymphs <- test_dat$Nymphs_Ha
-nymphs_2 <- test_dat$nymphs_lag_2
-nymphs_1 <- test_dat$nymphs_lag_1
-DD_this_yr <- test_dat$Cumulative_DD # Could crop to end of sampling season
-DD_1 <- test_dat$CDD_1
-DD_2 <- test_dat$CDD_2
-DD_3 <- (test_dat$CDD_1 + test_dat$CDD_2)
-DD_pre_collection <- test_dat$CDD_Spring # pre-season current calendar year
-min_temps <- test_dat$tmin_winter
-ed <- test_dat$edge_density
-pc <- test_dat$pct_deciduous
-VPD_lag <- test_dat$VPD_1 # lagged calculation
-VPD_this_yr <- test_dat$VPD_days
-VPD_gen <- test_dat$VPD_2
-VPD_l <- test_dat$VPD_larv              # VPD for larval period t-1
-VPD_n <- test_dat$VPD_nymph             # VPD for nymphal ticks at t-2
-
-plot(cumberland$CDD_1 ~ cumberland$CDD_2)
-
-full_model <- lm(observed_nymphs ~
-                   nymphs_2 + nymphs_1 + DD_1 + DD_2 + DD_this_yr + DD_pre_collection +
-                   min_temps + VPD_lag + VPD_gen + VPD_this_yr + VPD_l + VPD_n + 
-                   ed + pc, na.action = "na.fail", data = test_dat)
-summary.lm(full_model)
-
-```
-
 ### plot data maps
 
 ```{r}
-
 nymphs_zero <- model_data$Nymphs_Ha
 nymphs_1_zero <- model_data$nymphs_lag_1
 
@@ -352,29 +315,36 @@ colnames(test_dat)[colnames(test_dat) == "VPD_2"] <- "VPDef_2"
 ### Fitting distributions
 
 ```{r}
+# estimated distribution parameters
 med.gam <- mean(test_dat$observed_nymphs) ## sample mean
 var.gam <- var(test_dat$observed_nymphs) ## sample variance
 l.est <- med.gam/var.gam ## lambda estimate (corresponds to rate)
 a.est <- ((med.gam)^2)/var.gam ## alfa estimate
 
+meanlog <- 4.83
+sdlog <- 1.4
+
 # Fit parameters for gamma
-# a.est <- 0.7459154660
-# l.est <- 0.0026493714
+a.est <- 0.7459154660
+l.est <- 0.0026493714
 
 # Fit parameters for lnorm
-# meanlog <- 4.83756960
-# sdlog <- 1.40148838
+meanlog <- 4.83756960
+sdlog <- 1.40148838
 
-x.lnorm_teo<-rlnorm(n=length(test_dat$observed_nymphs),meanlog = 4.83, sdlog = 1.4) 
-x.gamma_teo<-rgamma(n=length(test_dat$observed_nymphs),shape = a.est, rate = l.est)
+# length * 100 to ensure consistent theoretical quantiles.
+x.lnorm_teo<-rlnorm(n=length(test_dat$observed_nymphs)*100,meanlog = meanlog, sdlog = sdlog) 
+x.gamma_teo<-rgamma(n=length(test_dat$observed_nymphs)*100,shape = a.est, rate = l.est)
 
 ## QQ Plots show that the gamma distribution fits better using estimated parameters or fit parameters
 qqplot(x.lnorm_teo,test_dat$observed_nymphs,main="QQ-plot distr. lnorm",
-       xlim = c(0, 5000), ylim = c(0, 5000)) ## QQ-plot
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
 abline(0,1) ## a 45-degree reference line is plotted
 
 qqplot(x.gamma_teo,test_dat$observed_nymphs,main="QQ-plot distr. gamma",
-       xlim = c(0, 5000), ylim = c(0, 5000)) ## QQ-plot
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
 abline(0,1)
 
 
@@ -850,74 +820,71 @@ AIC_c <- aictab(cand.set = models, modnames = mod.names)
 AIC_c
 ```
 
-##### Linear regression
+##### Linear regression (Original Method)
 ```{r}
-model_1 <- lm(observed_nymphs ~ 1) # Null model of the (regional) mean
+model_1 <- lm(observed_nymphs ~ 1, data = test_dat) # Null model of the (regional) mean
 
-model_1.1 <- lm(observed_nymphs ~ mean_nymphs)
+model_1.1 <- lm(observed_nymphs ~ mean_nymphs, data = test_dat)
 
-model_2 <- lm(observed_nymphs ~ nymphs_2) # Generational density dependence
+model_2 <- lm(observed_nymphs ~ nymphs_2, data = test_dat) # Generational density dependence
 
-model_3 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2) # Density dependence from prev. year and generation
+model_3 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2, data = test_dat) # Density dependence from prev. year and generation
 
 model_4 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density depe. + degree days all years
-                DD + DD_1 + DD_2)
+                DD + DD_1 + DD_2, data = test_dat)
 
-model_5 <- lm(observed_nymphs ~ 1 + ed + pc)   # Just **regional**  mean and landscape variables
+model_5 <- lm(observed_nymphs ~ 1 + ed + pc, data = test_dat)   # Just **regional**  mean and landscape variables
 
 model_6 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 1 variables
-                DD_1 + VPDef_1 + min_temps)
+                DD_1 + VPDef_1 + min_temps, data = test_dat)
 
 model_7 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 0 variables
-                DD + VPDef)
+                DD + VPDef, data = test_dat)
   
 model_8 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
                 DD + DD_1 + DD_2 +
-                VPDef + VPDef_1 + VPDef_2)
+                VPDef + VPDef_1 + VPDef_2, data = test_dat)
 
 # maybe cut current VPD from these? and current DD
 model_9 <- lm(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # density dep. and all climate variables.
-                    min_temps + VPDef + VPDef_1 + VPDef_2)
+                    min_temps + VPDef + VPDef_1 + VPDef_2, data = test_dat)
 
 model_10 <- lm(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape. 
-                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc)
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, data = test_dat)
 
-model_11 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
-                DD_1 + VPDef_1 + min_temps)
-
-model_12 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + percent coverage.
-                DD_1 + VPDef_1 + min_temps + ed + pc)
+model_12 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # 6 + percent coverage.
+                DD_1 + VPDef_1 + min_temps + ed + pc, data = test_dat)
 
 model_13 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + interactions with landscape and vp/dd
-                DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1)
+                DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1, data = test_dat)
 
-model_14 <- lm(observed_nymphs ~ 1 + ed + pc + ed:pc)        # landscape + interactions
+model_14 <- lm(observed_nymphs ~ 1 + ed + pc + ed:pc, data = test_dat)        # landscape + interactions
 
 model_15 <- lm(observed_nymphs ~
                  nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +   # All variables, interactions with vpd/dd and land
                  min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
-                 ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2)
+                 ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, data = test_dat)
 
 model_16 <- lm(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # all variables minus landscape. Interactions
                     min_temps + VPDef + VPDef_1 + VPDef_2 +
-                    VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2)
+                    VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, data = test_dat)
 
 model_17 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variables
-                DD_2 + VPDef_2) # Lag two variables
+                DD_2 + VPDef_2, data = test_dat) # Lag two variables
 
 # could do lag 2 variables
 
 #define list of models
 models <- list(model_1, model_1.1, model_2, model_3, model_4, model_5, model_6,
-               model_7, model_8, model_9, model_10, model_11,
+               model_7, model_8, model_9, model_10,
                model_12, model_13, model_14, model_15, model_16, model_17)
 
 #specify model names
 mod.names <- c("model_1", "model_1.1", "model_2", "model_3", "model_4", "model_5", "model_6",
-               "model_7", "model_8", "model_9", "model_10", "model_11",
+               "model_7", "model_8", "model_9", "model_10",
                "model_12", "model_13", "model_14", "model_15", "model_16", "model_17")
 
 #calculate AIC of each model
@@ -945,102 +912,102 @@ Adjust y for effects of all but one independent variable of interest (using Matt
 ind_10 <- as.numeric(names(residuals(model_10g)))
 
 # for DD_1
-B <- fixef(model_10g)$cond["DD_1"] # named numeric
-x <- test_dat$DD_1[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["DD_1"]) # named numeric
+x <- test_dat$DD_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_DD_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for DD
-B <- fixef(model_10g)$cond["DD"] # named numeric
-x <- test_dat$DD[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["DD"]) # named numeric
+x <- test_dat$DD        # variable of interest 
 x_bar <- mean(x)
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_DD <- (B*(x - x_bar) - e) + y_bar
 
 # for DD_2
-B <- fixef(model_10g)$cond["DD_2"] # named numeric
-x <- test_dat$DD_2[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["DD_2"]) # named numeric
+x <- test_dat$DD_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_DD_2 <- (B*(x - x_bar) - e) + y_bar
 
 # for nymphs_1
-B <- fixef(model_10g)$cond["nymphs_1"] # named numeric
-x <- test_dat$nymphs_1[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["nymphs_1"]) # named numeric
+x <- test_dat$nymphs_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_nymphs_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for nymphs_2
-B <- fixef(model_10g)$cond["nymphs_2"] # named numeric
-x <- test_dat$nymphs_2[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["nymphs_2"]) # named numeric
+x <- test_dat$nymphs_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_nymphs_2 <- (B*(x - x_bar) - e) + y_bar
 
 ### Model 10
 # for min_temps
-B <- fixef(model_10g)$cond["min_temps"] # named numeric
-x <- test_dat$min_temps[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["min_temps"]) # named numeric
+x <- test_dat$min_temps        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_min_temps <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef
-B <- fixef(model_10g)$cond["VPDef"] # named numeric
-x <- test_dat$VPDef[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["VPDef"]) # named numeric
+x <- test_dat$VPDef        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_VPDef <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef_1
-B <- fixef(model_10g)$cond["VPDef_1"] # named numeric
-x <- test_dat$VPDef_1[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["VPDef_1"]) # named numeric
+x <- test_dat$VPDef_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_VPDef_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef_2
-B <- fixef(model_10g)$cond["VPDef_2"] # named numeric
-x <- test_dat$VPDef_2[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["VPDef_2"]) # named numeric
+x <- test_dat$VPDef_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_VPDef_2 <- (B*(x - x_bar) - e) + y_bar
 
 # for ed
-B <- fixef(model_10g)$cond["ed"] # named numeric
-x <- test_dat$ed[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["ed"]) # named numeric
+x <- test_dat$ed        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_ed <- (B*(x - x_bar) - e) + y_bar
 
 # for pc
-B <- fixef(model_10g)$cond["pc"] # named numeric
-x <- test_dat$pc[ind_10]        # variable of interest 
+B <- as.numeric(fixef(model_10g)$cond["pc"]) # named numeric
+x <- test_dat$pc        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
-y_bar <- test_dat$observed_nymphs[ind_10] # response variable
+y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_pc <- (B*(x - x_bar) - e) + y_bar
 
@@ -1587,10 +1554,12 @@ wnuse <- western_zone_data$upper_se
 ```
 
 ```{r}
-
 palette = palette.colors()
 
-plot(mx, my, type = "o", ylim = c(0, 800),
+png(filename = "Figures/nymph_regional_ts.png", bg = "white",  res = 300, width = 300*8, height = 300*5)
+
+
+plot(mx, my, type = "o", ylim = c(0, 1000),
      col = palette[8], lwd = 2,
      xlab = "Year", ylab = "Nymphs per hectare",
      pch = 16)
@@ -1607,7 +1576,7 @@ lines(wx, wy, col = palette[7], lwd = 2, pch = 16, type = "o")
 arrows(mx,
        mnlse,
        mx,
-       mnuse, code=3, length=0.02, angle = 90, col = palette[1])
+       mnuse, code=3, length=0.02, angle = 90, col = palette[8])
 
 # error bars for nymphs/ha in New York
 # arrows(nx,
@@ -1619,45 +1588,46 @@ arrows(mx,
 arrows(cx,
        cnlse,
        cx,
-       cnuse, code=3, length=0.02, angle = 90, col = palette[1])
+       cnuse, code=3, length=0.02, angle = 90, col = palette[2])
 
 # error bars for nymphs/ha in New Hampshire
 arrows(nhx,
        nhnlse,
        nhx,
-       nhnuse, code=3, length=0.02, angle = 90, col = palette[1])
+       nhnuse, code=3, length=0.02, angle = 90, col = palette[3])
 
 # error bars for nymphs/ha in Vermont
 arrows(vx,
        vnlse,
        vx,
-       vnuse, code=3, length=0.02, angle = 90, col = palette[1])
+       vnuse, code=3, length=0.02, angle = 90, col = palette[4])
 
 # error bars for nymphs/ha in upstate
 arrows(ux,
        unlse,
        ux,
-       unuse, code=3, length=0.02, angle = 90, col = palette[1])
+       unuse, code=3, length=0.02, angle = 90, col = palette[5])
 
 # error bars for nymphs/ha in downstate
 arrows(dx,
        dnlse,
        dx,
-       dnuse, code=3, length=0.02, angle = 90, col = palette[1])
+       dnuse, code=3, length=0.02, angle = 90, col = palette[6])
 
 # error bars for nymphs/ha in western
 arrows(wx,
        wnlse,
        wx,
-       wnuse, code=3, length=0.02, angle = 90, col = palette[1])
+       wnuse, code=3, length=0.02, angle = 90, col = palette[7])
 
-legend(x = 2001, y = 800, 
+legend(x = 2001, y = 1000, 
        legend = c("Connecticut", "Maine", "New Hampshire", "Vermont", "Western NY", "Upstate NY", "Hudson Valley"),
        lty = c(1, 1, 1, 1, 1, 1, 1), 
        col = c(palette[2], palette[8], palette[3], palette[4], palette[7], palette[5], palette[6]),
        lwd = 2,
        cex = 0.75 # legend scaling
        )
+dev.off()
 ```
 
 
