@@ -912,7 +912,7 @@ Adjust y for effects of all but one independent variable of interest (using Matt
 ind_10 <- as.numeric(names(residuals(model_10g)))
 
 # for DD_1
-B <- as.numeric(fixef(model_10g)$cond["DD_1"]) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10g)$cond["DD_1"]))) # named numeric
 x <- test_dat$DD_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -921,7 +921,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_DD_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for DD
-B <- as.numeric(fixef(model_10g)$cond["DD"]) # named numeric
+B <- -exp(abs(as.numeric(fixef(model_10g)$cond["DD"]))) # named numeric
 x <- test_dat$DD        # variable of interest 
 x_bar <- mean(x)
 e <- resid(model_10g)               # named numeric
@@ -930,7 +930,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_DD <- (B*(x - x_bar) - e) + y_bar
 
 # for DD_2
-B <- as.numeric(fixef(model_10g)$cond["DD_2"]) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10g)$cond["DD_2"]))) # named numeric
 x <- test_dat$DD_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -939,7 +939,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_DD_2 <- (B*(x - x_bar) - e) + y_bar
 
 # for nymphs_1
-B <- as.numeric(fixef(model_10g)$cond["nymphs_1"]) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10g)$cond["nymphs_1"]))) # named numeric
 x <- test_dat$nymphs_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -948,7 +948,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_nymphs_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for nymphs_2
-B <- as.numeric(fixef(model_10g)$cond["nymphs_2"]) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10g)$cond["nymphs_2"]))) # named numeric
 x <- test_dat$nymphs_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -958,7 +958,7 @@ y_adj_nymphs_2 <- (B*(x - x_bar) - e) + y_bar
 
 ### Model 10
 # for min_temps
-B <- as.numeric(fixef(model_10g)$cond["min_temps"]) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10g)$cond["min_temps"]))) # named numeric
 x <- test_dat$min_temps        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -967,7 +967,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_min_temps <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef
-B <- as.numeric(fixef(model_10g)$cond["VPDef"]) # named numeric
+B <- -exp(abs(as.numeric(fixef(model_10g)$cond["VPDef"]))) # named numeric
 x <- test_dat$VPDef        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -976,7 +976,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_VPDef <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef_1
-B <- as.numeric(fixef(model_10g)$cond["VPDef_1"]) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10g)$cond["VPDef_1"]))) # named numeric
 x <- test_dat$VPDef_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -985,7 +985,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_VPDef_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef_2
-B <- as.numeric(fixef(model_10g)$cond["VPDef_2"]) # named numeric
+B <- -exp(abs(as.numeric(fixef(model_10g)$cond["VPDef_2"]))) # named numeric
 x <- test_dat$VPDef_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -994,7 +994,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_VPDef_2 <- (B*(x - x_bar) - e) + y_bar
 
 # for ed
-B <- as.numeric(fixef(model_10g)$cond["ed"]) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10g)$cond["ed"]))) # named numeric
 x <- test_dat$ed        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -1003,7 +1003,7 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_ed <- (B*(x - x_bar) - e) + y_bar
 
 # for pc
-B <- as.numeric(fixef(model_10g)$cond["pc"]) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10g)$cond["pc"]))) # named numeric
 x <- test_dat$pc        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10g)               # named numeric
@@ -1019,77 +1019,67 @@ y_adj_pc <- (B*(x - x_bar) - e) + y_bar
 # [-234] to get out the outlier
 
 # plot DD_1
-pdf(file = "Figures/adjusted_CDD1.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_CDD_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_DD_1 ~ test_dat$DD_1[ind_10],
      xlab = "cumulative degree days (year - 1)",
      ylab = "adjusted nymph abundance",
-     log = "y") #,
-     # xlim = c(500, 4000),
-     # ylim = c(-1600, 2500))
+     ylim = c(-1000, 7000),
+     xlim = c(1500, 5500))
 dev.off()
 ```
 
 ```{r}
 # plot DD
-pdf(file = "Figures/adjusted_CDD0.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_CDD0.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_DD ~ test_dat$DD[ind_10],
      xlab = "cumulative degree days (observation year)",
      ylab = "adjusted nymph abundance",
-     log = "y") #,
-     # xlim = c(500, 4000),
-     # ylim = c(-1600, 2500))
+     ylim = c(-1000, 7000),
+     xlim = c(1500, 5500))
 dev.off()
 ```
 
 ```{r}
 # plot DD_2
-pdf(file = "Figures/adjusted_CDD2.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_CDD2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_DD_2 ~ test_dat$DD_2[ind_10],
      xlab = "cumulative Degree days (year - 2)",
      ylab = "adjusted nymph abundance",
-     log = "y") #,
-     # xlim = c(500, 4000),
-     # ylim = c(-1600, 2500))
+     ylim = c(-1000, 7000),
+     xlim = c(1500, 5500))
 dev.off()
 ```
 
 ```{r}
 # plot nymphs_1
-pdf(file = "Figures/adjusted_nymph1.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_nymph1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_nymphs_1 ~ test_dat$nymphs_1[ind_10],
      xlab = "nymphs 1 years prior",
      ylab = "adjusted nymph abundance",
-     log = "xy"
-     )
+     ylim = c(-1000, 7000),
+     xlim = c(0, 4000))
 dev.off()
 # abline(a = 0, b = 1, col = "red")
 ```
 
 ```{r}
 # plot nymphs_2
-pdf(file = "Figures/adjusted_nymph2.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_nymph2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_nymphs_2 ~ test_dat$nymphs_2[ind_10],
      xlab = "nymphs 2 years prior",
      ylab = "adjusted nymph abundance",
-     # xlim = c(1, 5000),
-     # ylim = c(1, 5000),
-     log = "xy"
-     )
+     ylim = c(-1000, 7000),
+     xlim = c(0, 4000))
 dev.off()
-# abline(a = 0, b = 1, col = "red")
-
 ```
 
 ```{r}
 # plot min_temp
-pdf(file = "Figures/adjusted_min_temps.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_min_temps.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_min_temps ~ test_dat$min_temps[ind_10],
      xlab = "Minimum snow-exposed winter temperature",
      ylab = "adjusted nymph abundance",
-     log = "y"
-     # xlim = c(1, 5000),
-     # ylim = c(1, 5000),
-     )
+     ylim = c(-1000, 7000))
 dev.off()
 # abline(a = 0, b = 1, col = "red")
 
@@ -1097,28 +1087,24 @@ dev.off()
 
 ```{r}
 # plot VPDef
-pdf(file = "Figures/adjusted_VPDef.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_VPDef.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_VPDef ~ test_dat$VPDef[ind_10],
      xlab = "VPDef",
      ylab = "adjusted nymph abundance",
-     log = "y"
-     # xlim = c(1, 5000),
-     # ylim = c(1, 5000),
-     )
+     ylim = c(-1000, 7000),
+     xlim = c(40, 130))
 dev.off()
 # abline(a = 0, b = 1, col = "red")
 
 ```
 ```{r}
 # plot VPDef
-pdf(file = "Figures/adjusted_VPDef_1.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_VPDef_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_VPDef_1 ~ test_dat$VPDef_1[ind_10],
      xlab = "VPDef_1",
      ylab = "adjusted nymph abundance",
-     log = "y"
-     # xlim = c(1, 5000),
-     # ylim = c(1, 5000),
-     )
+     ylim = c(-1000, 7000),
+     xlim = c(40, 130))
 dev.off()
 # abline(a = 0, b = 1, col = "red")
 
@@ -1126,14 +1112,12 @@ dev.off()
 
 ```{r}
 # plot VPDef
-pdf(file = "Figures/adjusted_VPDef_2.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_VPDef_2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_VPDef_2 ~ test_dat$VPDef_2[ind_10],
      xlab = "VPDef_2",
      ylab = "adjusted nymph abundance",
-     log = "y"
-     # xlim = c(1, 5000),
-     # ylim = c(1, 5000),
-     )
+     ylim = c(-1000, 7000),
+     xlim = c(40, 130))
 dev.off()
 # abline(a = 0, b = 1, col = "red")
 
@@ -1141,14 +1125,11 @@ dev.off()
 
 ```{r}
 # plot ED
-pdf(file = "Figures/adjusted_ed.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_ed.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_ed ~ test_dat$ed[ind_10],
      xlab = "ED",
      ylab = "adjusted nymph abundance",
-     log = "y"
-     # xlim = c(1, 5000),
-     # ylim = c(1, 5000),
-     )
+     ylim = c(-1000, 7000))
 dev.off()
 # abline(a = 0, b = 1, col = "red")
 
@@ -1156,14 +1137,11 @@ dev.off()
 
 ```{r}
 # plot PC
-pdf(file = "Figures/adjusted_pc.pdf", width = 8, height = 5)
+png(filename = "Figures/adjusted_pc.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 plot(y_adj_pc ~ test_dat$pc[ind_10],
      xlab = "PC",
      ylab = "adjusted nymph abundance",
-     log = "y"
-     # xlim = c(1, 5000),
-     # ylim = c(1, 5000),
-     )
+     ylim = c(-1000, 7000))
 dev.off()
 # abline(a = 0, b = 1, col = "red")
 
