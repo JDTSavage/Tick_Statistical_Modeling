@@ -70,13 +70,13 @@ degree_days <- read.csv(file = "CDD_counties.csv")
 degree_obs <- read.csv(file = "CDD_obs_season_counties.csv") # trimmed to end of observation period to allign with data
 
 # landscape metrics
-percent_deciduous <- read.csv("pct_deciduous.csv")
+percent_deciduous <- read.csv("pct_deciduous_NE.csv")
 
-edge_density <- read.csv("edge_density.csv")
+edge_density <- read.csv("edge_density_NE.csv")
 
+# broader test variables for landscape. Not needed. 
 # decid_mean_patch_size <- read.csv("decid_mean_patch_size.csv") 
-
-# percent_forest <- read.csv("pct_forest.csv")
+# percent_forest <- read.csv("pct_forest_NE.csv")
 
 # percent_deciduous <- read.csv("/media/jdtsavage22/Research/Landscape_Metrics/pct_deciduous.csv")
 # 
@@ -179,6 +179,7 @@ model_data$county_lats <- lats
 # testing the impact on models of PC being in % rather than decimal:
 
 model_data$pct_deciduous <- model_data$pct_deciduous * 100
+# model_data$pct_forest <- model_data$pct_forest * 100
 
 ```
 
@@ -222,37 +223,7 @@ dev.off()
 #### Plot Climate/Environmental variables (maps)
 
 ```{r}
-# ### Use model_data for full env. accounting? 
-# # or pull in the raw env. data and cut to same time period.
-# cntys <- counties(c(unique(model_data$STATEFP), "Massachusetts", "Rhode Island", "Vermont", "New York", "Maine", "Connecticut", "New Hampshire"), cb = TRUE)
-# cntys$STATEFP <- as.integer(cntys$STATEFP)
-# cntys$COUNTYFP <- as.integer(cntys$COUNTYFP)
-# 
-# 
-# mean_data <- model_data %>%
-#   group_by(State_Name, County) %>%
-#   aggregate(tmin_winter ~ State_Name + County + STATEFP + COUNTYFP, FUN = mean)
-# 
-# mean_data <- merge(cntys, mean_data, by=c("STATEFP", "COUNTYFP"))
-# 
-# # plot average residuals
-# mean_nymphs <- ggplot(data = mean_data) +
-#   geom_sf(data = cntys, fill = "grey20")+
-#   geom_sf(aes(fill=tmin_winter))+
-#   scale_fill_continuous()+ #trans='log10' for log scale
-#   scale_fill_viridis_c(name = expression(Nymphs ~ Ha^{-1}), labels = comma, option = "D") +
-#   theme_tufte(base_size = 12) +
-#   theme(axis.ticks=element_blank(), axis.text=element_blank())
-# mean_nymphs
-# 
-# # ggsave(filename = "Figures/Nymphs_Ha.png", dpi = 400)
-
-######### 
-
-# colnames(percent_forest)[colnames(percent_forest) == "COUNTY_NAME"] <- "County"
-
-### Use model_data for full env. accounting?
-# or pull in the raw env. data and cut to same time period.
+### Plot Raw data (not the same as data into models)
 cntys <- counties(c(unique(model_data$STATEFP), "Massachusetts", "Rhode Island", "Vermont", "New York", "Maine", "Connecticut", "New Hampshire"), cb = TRUE, year = 2021)
 cntys$STATEFP <- as.integer(cntys$STATEFP)
 cntys$COUNTYFP <- as.integer(cntys$COUNTYFP)
@@ -260,23 +231,24 @@ cntys$COUNTYFP <- as.integer(cntys$COUNTYFP)
 colnames(cntys)[colnames(cntys) == "NAME"] <- "County"
 colnames(cntys)[colnames(cntys) == "STATE_NAME"] <- "State_Name"
 
-mean_data <- nymphs_density %>%
-  group_by(State_Name, County) %>%
-  aggregate(Nymphs_Ha ~ State_Name + County, FUN = mean)
 
-mean_data <- merge(cntys, mean_data, by=c("State_Name", "County"))
+mean_data <- edge_density %>%
+  group_by(STATEFP, COUNTYFP) %>%
+  aggregate(edge_density ~ STATEFP + COUNTYFP, FUN = mean)
+
+mean_data <- merge(cntys, mean_data, by=c("STATEFP", "COUNTYFP"))
 
 # plot average residuals
-mean_nymphs <- ggplot(data = mean_data) +
+mean_dat <- ggplot(data = mean_data) +
   geom_sf(data = cntys, fill = "white")+
-  geom_sf(aes(fill=Nymphs_Ha+1))+
+  geom_sf(aes(fill=edge_density))+
   scale_fill_continuous()+ #trans='log10' for log scale
-  scale_fill_viridis_c(name = expression(Nymphs ~ Ha^{-1}), labels = comma, option = "D", trans = "log10") +
+  scale_fill_viridis_c(name = expression(Nymphs ~ Ha^{-1}), labels = comma, option = "D") +
   theme_tufte(base_size = 12) +
   theme(axis.ticks=element_blank(), axis.text=element_blank())
-mean_nymphs
+mean_dat
 
-ggsave(filename = "Figures/Nymphs_Ha.png", dpi = 400)
+ggsave(filename = "Figures/edge_density.png", dpi = 400)
 
 ```
 
@@ -306,6 +278,7 @@ colnames(test_dat)[colnames(test_dat) == "CDD_2"] <- "DD_2"
 colnames(test_dat)[colnames(test_dat) == "tmin_winter"] <- "min_temps"
 colnames(test_dat)[colnames(test_dat) == "edge_density"] <- "ed"
 colnames(test_dat)[colnames(test_dat) == "pct_deciduous"] <- "pc"
+# colnames(test_dat)[colnames(test_dat) == "pct_forest"] <- "pf"
 colnames(test_dat)[colnames(test_dat) == "VPD_days"] <- "VPDef"
 colnames(test_dat)[colnames(test_dat) == "VPD_1"] <- "VPDef_1"
 colnames(test_dat)[colnames(test_dat) == "VPD_2"] <- "VPDef_2"
