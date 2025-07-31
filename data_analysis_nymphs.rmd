@@ -65,10 +65,9 @@ nymphs_density <- na.omit(read.csv(file = "All_N.csv")) ### TRUE NYMPHS
 
 ## Environmental data
 # degree days from daymet
-degree_days <- read.csv(file = "CDD_counties_Newest.csv")
+degree_days <- read.csv(file = "CDD_counties.csv")
 # degree_spring <- read.csv(file = "CDD_Spring.csv")
-degree_obs <- read.csv(file = "Cumulative_Degree_Days_obs_Newest.csv") # trimmed to end of observation period to allign with data
-colnames(degree_obs)[colnames(degree_obs) == "Cumulative_DD"] <- "CDD_obs"
+degree_obs <- read.csv(file = "CDD_obs_season_counties.csv") # trimmed to end of observation period to allign with data
 
 # landscape metrics
 percent_deciduous <- read.csv("pct_deciduous.csv")
@@ -88,8 +87,8 @@ min_snow_temps <- read.csv("tmins_counties.csv")
 # min_snow_temps <- read.csv("/media/jdtsavage22/Research/MODIS/tmins_counties.csv")
 
 # Vapor Pressure Deficit calculated from Daymet
-VPD <- read.csv("VPD_full_counties_Newest.csv")
-colnames(VPD)[colnames(VPD) == 'VPD_larvae'] <- 'VPD_days'
+VPD <- read.csv("VPD_days_counties.csv")
+# colnames(VPD)[colnames(VPD) == 'VPD_larvae'] <- 'VPD_days'
 
 # VPD_larvae <- read.csv("VPD_larvae_newest.csv")
 # VPD_nymphs <- read.csv("VPD_nymphs.csv")
@@ -355,8 +354,10 @@ fit.lnorm <- fitdistr(test_dat$observed_nymphs[test_dat$observed_nymphs > 0],"lo
 logLik(fit.gam)
 logLik(fit.lnorm)
 
-AIC(fit.gam)
-AIC(fit.lnorm)
+aic_g <- AIC(fit.gam)
+aic_l <- AIC(fit.lnorm)
+
+aic_g - aic_l
 
 ```
 
@@ -527,12 +528,13 @@ model_10g <- glmmTMB(observed_nymphs ~
                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, 
                     family=ziGamma(link="log"), ziformula=~1,
                     data = test_dat)
+
 # doesn't seem to work!
-model_10a <- glmmTMB(observed_nymphs ~
-                    nymphs_2 + nymphs_1 + # Density dep, climate, and landscape.
-                    nymphs12 + nymphs22, # quadratic effects 
-                    family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
+# model_10a <- glmmTMB(observed_nymphs ~
+#                     nymphs_2 + nymphs_1 + # Density dep, climate, and landscape.
+#                     nymphs12 + nymphs22, # quadratic effects 
+#                     family=ziGamma(link="log"), ziformula=~1,
+#                     data = test_dat)
 
 # model_11g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
 #                 DD_1 + VPDef_1 + min_temps, 
