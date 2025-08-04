@@ -28,7 +28,7 @@ library(AICcmodavg) # AIC table with different candidate models
 library(DHARMa) # For goodness of fit analysis of glmmTMB models. 
 library(spdep) # Polygon neighbors
 
-
+loadedNamespaces() # loaded packages
 
 # Packages Deprecated by finalized code (Delete before publication)
 # library(sandwich)
@@ -232,23 +232,23 @@ colnames(cntys)[colnames(cntys) == "NAME"] <- "County"
 colnames(cntys)[colnames(cntys) == "STATE_NAME"] <- "State_Name"
 
 
-mean_data <- edge_density %>%
+mean_data <- VPD %>%
   group_by(STATEFP, COUNTYFP) %>%
-  aggregate(edge_density ~ STATEFP + COUNTYFP, FUN = mean)
+  aggregate(VPD_days ~ STATEFP + COUNTYFP, FUN = mean)
 
 mean_data <- merge(cntys, mean_data, by=c("STATEFP", "COUNTYFP"))
 
 # plot average residuals
 mean_dat <- ggplot(data = mean_data) +
   geom_sf(data = cntys, fill = "white")+
-  geom_sf(aes(fill=edge_density))+
+  geom_sf(aes(fill=VPD_days))+
   scale_fill_continuous()+ #trans='log10' for log scale
   scale_fill_viridis_c(name = expression(Nymphs ~ Ha^{-1}), labels = comma, option = "D") +
   theme_tufte(base_size = 12) +
   theme(axis.ticks=element_blank(), axis.text=element_blank())
 mean_dat
 
-ggsave(filename = "Figures/edge_density.png", dpi = 400)
+ggsave(filename = "Figures/VPD_days.png", dpi = 400)
 
 ```
 
@@ -304,9 +304,15 @@ l.est <- 0.0026493714
 meanlog <- 4.83756960
 sdlog <- 1.40148838
 
+# fit parameters for negative binomial
+size.fit = 0.53928089
+mu.fit = 263.45544554
+
 # length * 100 to ensure consistent theoretical quantiles.
 x.lnorm_teo<-rlnorm(n=length(test_dat$observed_nymphs)*100,meanlog = meanlog, sdlog = sdlog) 
 x.gamma_teo<-rgamma(n=length(test_dat$observed_nymphs)*100,shape = a.est, rate = l.est)
+x.pois_teo <- rpois(n=length(test_dat$observed_nymphs)*100, lambda = 263.4554455)
+x.nb_teo <- rnbinom(n=length(test_dat$observed_nymphs), size = size.fit,  mu = mu.fit)
 
 ## QQ Plots show that the gamma distribution fits better using estimated parameters or fit parameters
 qqplot(x.lnorm_teo,test_dat$observed_nymphs,main="QQ-plot distr. lnorm",
@@ -319,22 +325,121 @@ qqplot(x.gamma_teo,test_dat$observed_nymphs,main="QQ-plot distr. gamma",
        xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
 abline(0,1)
 
+qqplot(x.pois_teo,test_dat$observed_nymphs,main="QQ-plot distr. poisson",
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
+abline(0,1)
+
+qqplot(x.nb_teo,test_dat$observed_nymphs,main="QQ-plot distr. Negative Binomial",
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
+abline(0,1)
 
 # Lnormal is the better distribution when fit by AIC and logLik
 fit.gam <- fitdistr(test_dat$observed_nymphs[test_dat$observed_nymphs > 0],"gamma")
 fit.lnorm <- fitdistr(test_dat$observed_nymphs[test_dat$observed_nymphs > 0],"lognormal")
+fit.pois <- fitdistr(round(test_dat$observed_nymphs),"poisson")
+fit.nb <- fitdistr(round(test_dat$observed_nymphs),"negative binomial")
 
 logLik(fit.gam)
 logLik(fit.lnorm)
+logLik(fit.pois)
+logLik(fit.nb)
 
-aic_g <- AIC(fit.gam)
-aic_l <- AIC(fit.lnorm)
+AIC(fit.gam)
+AIC(fit.lnorm)
+AIC(fit.pois)
+AIC(fit.nb)
 
-aic_g - aic_l
+
+# rounded <- log(test_dat$observed_nymphs[test_dat$observed_nymphs > 0])
+# 
+# # Table of observed frequencies
+# obs_freq <- table(rounded)
+# # Expected frequencies based on Poisson distribution
+# mean <- mean(rounded)
+# sd <- sd(rounded)
+# 
+# exp_freq <- dnorm(as.numeric(names(obs_freq)), mean = mean, sd = sd) * length(rounded)
+# 
+# # Chi-squared test
+# chisq_test <- chisq.test(obs_freq, p = exp_freq, rescale.p = TRUE)
+# print(chisq_test)
+# hist(rounded)
+# 
+# a <- 0
+# b <- 1
+# c <- 2
+# d <- 3
+# e <- 4
+# f <- 5
+# g <- 6
+# h <- 7
+# i <- 8
+# 
+# x.norm.cut<-cut(rounded,breaks = c(a, b, c, d, e, f, g, h, i)) ##binning data
+# table(x.norm.cut) ## binned data table
+# 
+# ## computing expected frequencies vector
+# x1 <- (pnorm(b,mean = mean, sd = sd)-pnorm(a,mean = mean, sd = sd))*length(rounded)
+# x2 <- (pnorm(c,mean = mean, sd = sd)-pnorm(b,mean = mean, sd = sd))*length(rounded)
+# x3 <- (pnorm(d,mean = mean, sd = sd)-pnorm(c,mean = mean, sd = sd))*length(rounded)
+# x4 <- (pnorm(e,mean = mean, sd = sd)-pnorm(d,mean = mean, sd = sd))*length(rounded)
+# x5 <- (pnorm(f,mean = mean, sd = sd)-pnorm(e,mean = mean, sd = sd))*length(rounded)
+# x6 <- (pnorm(g,mean = mean, sd = sd)-pnorm(f,mean = mean, sd = sd))*length(rounded)
+# x7 <- (pnorm(h,mean = mean, sd = sd)-pnorm(g,mean = mean, sd = sd))*length(rounded)
+# x8 <- (pnorm(i,mean = mean, sd = sd)-pnorm(h,mean = mean, sd = sd))*length(rounded)
+# 
+# f.ex <- c(x1, x2, x3, x4, x5, x6, x7, x8) ## expected frequencies vector
+# 
+# f.os <- vector()
+# for(i in 1:8) f.os[i]<- table(x.norm.cut)[[i]] ## empirical frequencies
+# 
+# X2<-sum(((f.os-f.ex)^2)/f.ex) ## chi-square statistic
+# 
+# gdl<-8-2-1 ## degrees of freedom
+# 
+# 1-pchisq(X2,gdl) ## p-value
+
+# gamma_test <- function(x, shape = 0.7459154660, rate = 0.0026493714 
+# , sim=TRUE) {
+#   if(sim) {
+#     tmp.x <- rgamma(length(x), shape, rate)
+#   } else {
+#     tmp.x <- x
+#   }
+#   med.gam <- mean(tmp.x) ## sample mean
+#   var.gam <- var(tmp.x) ## sample variance
+#   l.est <- med.gam/var.gam ## lambda estimate (corresponds to rate)
+#   a.est <- ((med.gam)^2)/var.gam ## alfa estimate
+#   ks.test(tmp.x, 'pgamma', shape = a.est, rate = l.est)$statistic
+# }
+# x <- test_dat$observed_nymphs
+# out <- replicate(1000, poisson_test(x))
+# hist(out)
+# abline(v=poisson_test(x, sim=FALSE))
+# mean(out >= poisson_test(x, sim=FALSE))
+# poisson_test(x, sim=FALSE)
+```
+
+```{r}
+
+dat <- vector(length = 1000)
+
+for (i in 1:1000) {
+  x.nb_teo <- rnbinom(n=length(test_dat$observed_nymphs), size = size.fit,  mu = mu.fit)
+  dat[i] <- length(x.nb_teo[x.nb_teo == 0])
+}
+
+hist(dat)
+
+length(dat[dat >= 26])/1000
 
 ```
 
-Chi Sq tests for distribution fits for lognormal and gamma (both pass)
+
+
+Chi Sq tests for distribution fits for lognormal and gamma (both fail)
 
 ```{r}
 a <- 0
@@ -415,6 +520,50 @@ gdl <- 8-2-1 ## degrees of freedom
 1-pchisq(X2,gdl) ## p-value
 ```
 
+```{r}
+a <- 0
+b <- 10
+c <- 50
+d <- 100
+e <- 250
+f <- 500
+g <- 1000
+h <- 2500
+i <- 4000
+
+x.pois.cut<-cut(round(test_dat$observed_nymphs),breaks = c(a, b, c, d, e, f, g, h, i)) ##binning data
+table(x.pois.cut) ## binned data table
+
+lambda <- mean(rounded)
+# a.est <- 0.7459154660
+# l.est <- 0.0026493714
+
+## computing expected frequencies vector
+x1 <- (ppois(b,lambda = lambda)-ppois(a,lambda = lambda))*length(test_dat$observed_nymphs)
+x2 <- (ppois(c,lambda = lambda)-ppois(b,lambda = lambda))*length(test_dat$observed_nymphs)
+x3 <- (ppois(d,lambda = lambda)-ppois(c,lambda = lambda))*length(test_dat$observed_nymphs)
+x4 <- (ppois(e,lambda = lambda)-ppois(d,lambda = lambda))*length(test_dat$observed_nymphs)
+x5 <- (ppois(f,lambda = lambda)-ppois(e,lambda = lambda))*length(test_dat$observed_nymphs)
+x6 <- (ppois(g,lambda = lambda)-ppois(f,lambda = lambda))*length(test_dat$observed_nymphs)
+x7 <- (ppois(h,lambda = lambda)-ppois(g,lambda = lambda))*length(test_dat$observed_nymphs)
+x8 <- (ppois(i,lambda = lambda)-ppois(h,lambda = lambda))*length(test_dat$observed_nymphs)
+
+f.ex <- c(x1, x2, x3, x4, x5, x6, x7, x8) ## expected frequencies vector
+
+f.os <- vector()
+for(i in 1:8) f.os[i]<- table(x.pois.cut)[[i]] ## empirical frequencies
+
+X2<-sum(((f.os-f.ex)^2)/f.ex) ## chi-square statistic
+
+gdl<-8-2-1 ## degrees of freedom
+
+1-pchisq(X2,gdl) ## p-value
+
+Definitely not a poisson. 
+
+```
+
+
 #### Histogram of distributions
 
 ```{r}
@@ -443,104 +592,104 @@ lines(xfit,yfit, col="red")
 ### AIC test 
 
 
-#### Zero-inflated Gamma model
+#### ZI Gamma model
 
 ```{r}
-# glmmTMB(observed_nymphs ~ mean_nymphs, family=ziGamma(link="log"), ziformula=~1)
+# glmmTMB(observed_nymphs ~ mean_nymphs, family=ziGamma(link="log"), ziformula=~1) ~1 is hurdle, ~. is zi model. 
 
 model_1g <- glmmTMB(observed_nymphs ~ 1, 
-                    family=ziGamma(link="log"), ziformula=~1,
+                    family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat) # Null model of the (regional) mean
 
 model_1.1g <- glmmTMB(observed_nymphs ~ mean_nymphs, 
-                      family=ziGamma(link="log"), ziformula=~1,
+                      family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_2g <- glmmTMB(observed_nymphs ~ nymphs_2, 
-                    family=ziGamma(link="log"), ziformula=~1,
+                    family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat) # Generational density dependence
 
 model_3g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2, 
-                    family=ziGamma(link="log"), ziformula=~1,
+                    family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat) # Density dependence from prev. year and generation
 
 model_4g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density depe. + degree days all years
                 DD + DD_1 + DD_2, 
-                family=ziGamma(link="log"), ziformula=~1,
+                family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_5g <- glmmTMB(observed_nymphs ~ 1 + ed + pc, 
-                    family=ziGamma(link="log"), ziformula=~1,
+                    family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)   # Just **regional**  mean and landscape variables
 
 model_6g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 1 variables
                 DD_1 + VPDef_1 + min_temps, 
-                family=ziGamma(link="log"), ziformula=~1,
+                family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_7g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 0 variables
                 DD + VPDef, 
-                family=ziGamma(link="log"), ziformula=~1,
+                family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
   
 model_8g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
                 DD + DD_1 + DD_2 +
                 VPDef + VPDef_1 + VPDef_2, 
-                family=ziGamma(link="log"), ziformula=~1,
+                family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
 # maybe cut current VPD from these? and current DD
 model_9g <- glmmTMB(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # density dep. and all climate variables.
                     min_temps + VPDef + VPDef_1 + VPDef_2, 
-                    family=ziGamma(link="log"), ziformula=~1,
+                    family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_10g <- glmmTMB(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape. 
                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, 
-                    family=ziGamma(link="log"), ziformula=~1,
+                    family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
 # doesn't seem to work!
 # model_10a <- glmmTMB(observed_nymphs ~
 #                     nymphs_2 + nymphs_1 + # Density dep, climate, and landscape.
 #                     nymphs12 + nymphs22, # quadratic effects 
-#                     family=ziGamma(link="log"), ziformula=~1,
+#                     family=ziGamma(link="log"), ziformula=~.,
 #                     data = test_dat)
 
 # model_11g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
 #                 DD_1 + VPDef_1 + min_temps, 
-#                 family=ziGamma(link="log"), ziformula=~1,
+#                 family=ziGamma(link="log"), ziformula=~.,
 #                     data = test_dat)
 
 model_12g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + percent coverage.
                 DD_1 + VPDef_1 + min_temps + ed + pc, 
-                family=ziGamma(link="log"), ziformula=~1,
+                family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_13g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + interactions with landscape and vp/dd
                 DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1, 
-                family=ziGamma(link="log"), ziformula=~1,
+                family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_14g <- glmmTMB(observed_nymphs ~ 1 + ed + pc + ed:pc, 
-                     family=ziGamma(link="log"), ziformula=~1,
+                     family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)        # landscape + interactions
 
 # model_15 <- glmmTMB(observed_nymphs ~
 #                  nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +   # All variables, interactions with vpd/dd and land
 #                  min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
-#                  ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1)
+#                  ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~.)
 # 
 # model_16 <- glmmTMB(observed_nymphs ~
 #                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # all variables minus landscape. Interactions
 #                     min_temps + VPDef + VPDef_1 + VPDef_2 +
-#                     VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1)
+#                     VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~.)
 
 model_17g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variables
                 DD_2 + VPDef_2, 
-                family=ziGamma(link="log"), ziformula=~1,
+                family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat) # Lag two variables
 
 # could do lag 2 variables
@@ -549,12 +698,12 @@ model_17g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 varia
 gam_models <- list(model_1g, model_1.1g, model_2g, model_3g, model_4g,
                model_5g, model_6g,
                model_7g, model_8g, model_9g, model_10g,
-               model_12g, model_13g, model_14g, model_17g)
+               model_12g, model_14g, model_17g)
 
 #specify model names
 gam_mod.names <- c("model_1g", "model_1.1g", "model_2g", "model_3g", "model_4g", "model_5g", "model_6g",
                "model_7g", "model_8g", "model_9g", "model_10g",
-               "model_12g", "model_13g", "model_14g", "model_17g")
+               "model_12g", "model_14g", "model_17g")
 
 
 # Log likelihood is consistently calculated, so we can compare between models
@@ -562,53 +711,56 @@ gam_mod.names <- c("model_1g", "model_1.1g", "model_2g", "model_3g", "model_4g",
 #calculate AIC of each model
 AIC_c <- aictab(cand.set = gam_models, modnames = gam_mod.names)
 AIC_c
+
+summary(model_10g)
+
 ```
 
 
 #### Zero-inflated Lognormal
 
 ```{r}
-# glmmTMB(observed_nymphs ~ mean_nymphs, family=ziGamma(link="log"), ziformula=~1)
+# glmmTMB(observed_nymphs ~ mean_nymphs, family=ziGamma(link="log"), ziformula=~.)
 
 model_1l <- glmmTMB(observed_nymphs ~ 1, 
-                    family=lognormal(link="log"), ziformula=~1,
+                    family=lognormal(link="log"), ziformula=~.,
                     data = test_dat) # Null model of the (regional) mean
 
 model_1.1l <- glmmTMB(observed_nymphs ~ mean_nymphs, 
-                      family=lognormal(link="log"), ziformula=~1,
+                      family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_2l <- glmmTMB(observed_nymphs ~ nymphs_2, 
-                    family=lognormal(link="log"), ziformula=~1,
+                    family=lognormal(link="log"), ziformula=~.,
                     data = test_dat) # Generational density dependence
 
 model_3l <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2, 
-                    family=lognormal(link="log"), ziformula=~1,
+                    family=lognormal(link="log"), ziformula=~.,
                     data = test_dat) # Density dependence from prev. year and generation
 
 model_4l <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density depe. + degree days all years
                 DD + DD_1 + DD_2, 
-                family=lognormal(link="log"), ziformula=~1,
+                family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_5l <- glmmTMB(observed_nymphs ~ 1 + ed + pc, 
-                    family=lognormal(link="log"), ziformula=~1,
+                    family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)   # Just **regional**  mean and landscape variables
 
 model_6l <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 1 variables
                 DD_1 + VPDef_1 + min_temps, 
-                family=lognormal(link="log"), ziformula=~1,
+                family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_7l <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 0 variables
                 DD + VPDef, 
-                family=lognormal(link="log"), ziformula=~1,
+                family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)
   
 model_8l <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
                 DD + DD_1 + DD_2 +
                 VPDef + VPDef_1 + VPDef_2, 
-                family=lognormal(link="log"), ziformula=~1,
+                family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)
 
 # maybe cut current VPD from these? and current DD
@@ -616,45 +768,45 @@ model_9l <- glmmTMB(observed_nymphs ~ nymphs_2 + nymphs_1 +
                       DD + DD_1 + DD_2 + # density dep. and all climate variables.
                       min_temps + 
                       VPDef + VPDef_1 + VPDef_2, 
-                    family=lognormal(link="log"), ziformula=~1,
+                    family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)
 
 model_10l <- glmmTMB(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape. 
                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, 
-                    family=lognormal(link="log"), ziformula=~1,
+                    family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)
 
 # model_11l <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
 #                 DD_1 + VPDef_1 + min_temps, 
-#                 family=lognormal(link="log"), ziformula=~1,
+#                 family=lognormal(link="log"), ziformula=~.,
 #                     data = test_dat)
 
 model_12l <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + percent coverage.
                 DD_1 + VPDef_1 + min_temps + ed + pc, 
-                family=lognormal(link="log"), ziformula=~1,
+                family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)
 
 # model_13 <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + interactions with landscape and vp/dd
-#                 DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1, family=lognormal(link="log"), ziformula=~1)
+#                 DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1, family=lognormal(link="log"), ziformula=~.)
 
 model_14l <- glmmTMB(observed_nymphs ~ 1 + ed + pc + ed:pc, 
-                     family=lognormal(link="log"), ziformula=~1,
+                     family=lognormal(link="log"), ziformula=~.,
                     data = test_dat)        # landscape + interactions
 
 # model_15 <- glmmTMB(observed_nymphs ~
 #                  nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +   # All variables, interactions with vpd/dd and land
 #                  min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
-#                  ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1)
+#                  ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~.)
 # 
 # model_16 <- glmmTMB(observed_nymphs ~
 #                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # all variables minus landscape. Interactions
 #                     min_temps + VPDef + VPDef_1 + VPDef_2 +
-#                     VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1)
+#                     VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~.)
 
 model_17l <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variables
                 DD_2 + VPDef_2, 
-                family=lognormal(link="log"), ziformula=~1,
+                family=lognormal(link="log"), ziformula=~.,
                     data = test_dat) # Lag two variables
 
 # could do lag 2 variables
@@ -679,22 +831,10 @@ AIC_c
 
 ```{r}
 #define list of models
-models <- list(model_1g, model_1.1g, model_2g, model_3g, model_4g,
-               model_5g, model_6g,
-               model_7g, model_8g, model_9g, model_10g,
-               model_12g, model_13g, model_14g, model_17g,
-               model_1l, model_1.1l, model_2l, model_3l, model_4l, 
-               model_5l, model_6l,
-               model_7l, model_8l, model_9l, model_10l,
-               model_12l, model_14l, model_17l)
+models <- c(gam_models, nb_models)
 
 #specify model names
-mod.names <- c("model_1g", "model_1.1g", "model_2g", "model_3g", "model_4g", "model_5g", "model_6g",
-               "model_7g", "model_8g", "model_9g", "model_10g",
-               "model_12g", "model_13g", "model_14g", "model_17g",
-               "model_1l", "model_1.1l", "model_2l", "model_3l", "model_4l", "model_5l", "model_6l",
-               "model_7l", "model_8l", "model_9l", "model_10l",
-               "model_12l", "model_14l", "model_17l")
+mod.names <- c(gam_mod.names, nb_mod.names)
 
 #calculate AIC of each model
 AIC_c <- aictab(cand.set = models, modnames = mod.names)
@@ -708,8 +848,371 @@ AIC_c
 ```
 
 
+#### Linear regression on log x + 1
+```{r}
+test_dat.l <- test_dat %>%
+  mutate(observed_nymphs = log(observed_nymphs+1)) %>%
+  mutate(nymphs_1 = log(nymphs_1+1)) %>%
+  mutate(nymphs_2 = log(nymphs_2+1)) %>%
+  mutate(mean_nymphs = log(mean_nymphs+1))
+  
+
+model_1 <- lm(observed_nymphs ~ 1, data = test_dat.l) # Null model of the (regional) mean
+
+model_1.1 <- lm(observed_nymphs ~ mean_nymphs, data = test_dat.l)
+
+model_2 <- lm(observed_nymphs ~ nymphs_2, data = test_dat.l) # Generational density dependence
+
+model_3 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2, data = test_dat.l) # Density dependence from prev. year and generation
+
+model_4 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density depe. + degree days all years
+                DD + DD_1 + DD_2, data = test_dat.l)
+
+model_5 <- lm(observed_nymphs ~ 1 + ed + pc, data = test_dat.l)   # Just **regional**  mean and landscape variables
+
+model_6 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 1 variables
+                DD_1 + VPDef_1 + min_temps, data = test_dat.l)
+
+model_7 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 0 variables
+                DD + VPDef, data = test_dat.l)
+  
+model_8 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
+                DD + DD_1 + DD_2 +
+                VPDef + VPDef_1 + VPDef_2, data = test_dat.l)
+
+# maybe cut current VPD from these? and current DD
+model_9 <- lm(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # density dep. and all climate variables.
+                    min_temps + VPDef + VPDef_1 + VPDef_2, data = test_dat.l)
+
+model_10 <- lm(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape. 
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, data = test_dat.l)
+
+model_12 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # 6 + percent coverage.
+                DD_1 + VPDef_1 + min_temps + ed + pc, data = test_dat.l)
+
+model_13 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + interactions with landscape and vp/dd
+                DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1, data = test_dat.l)
+
+model_14 <- lm(observed_nymphs ~ 1 + ed + pc + ed:pc, data = test_dat.l)        # landscape + interactions
+
+model_15 <- lm(observed_nymphs ~
+                 nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +   # All variables, interactions with vpd/dd and land
+                 min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
+                 ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, data = test_dat.l)
+
+model_16 <- lm(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # all variables minus landscape. Interactions
+                    min_temps + VPDef + VPDef_1 + VPDef_2 +
+                    VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, data = test_dat.l)
+
+model_17 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variables
+                DD_2 + VPDef_2, data = test_dat.l) # Lag two variables
+
+# could do lag 2 variables
+
+#define list of models
+models <- list(model_1, model_1.1, model_2, model_3, model_4, model_5, model_6,
+               model_7, model_8, model_9, model_10,
+               model_12, model_13, model_14, model_15, model_16, model_17)
+
+#specify model names
+mod.names <- c("model_1", "model_1.1", "model_2", "model_3", "model_4", "model_5", "model_6",
+               "model_7", "model_8", "model_9", "model_10",
+               "model_12", "model_13", "model_14", "model_15", "model_16", "model_17")
+
+#calculate AIC of each model
+AIC_c <- aictab(cand.set = models, modnames = mod.names)
+AIC_c
+```
+
+
+#### Negative Binomial regression (NOT ZERO INFLATED)
+
+```{r}
+test_dat.rounded <- test_dat %>%
+  mutate(observed_nymphs = round(observed_nymphs)) %>%
+  mutate(nymphs_1 = round(nymphs_1)) %>%
+  mutate(nymphs_2 = round(nymphs_2)) %>%
+  mutate(mean_nymphs = round(mean_nymphs))
+
+model_1n <- glm.nb(observed_nymphs ~ 1,
+                    
+                    data = test_dat.rounded) # Null model of the (regional) mean
+
+model_1.1n <- glm.nb(observed_nymphs ~ mean_nymphs,
+                     
+                    data = test_dat.rounded)
+
+model_2n <- glm.nb(observed_nymphs ~ nymphs_2,
+                   
+                    data = test_dat.rounded) # Generational density dependence
+
+model_3n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2,
+                   
+                    data = test_dat.rounded) # Density dependence from prev. year and generation
+
+model_4n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density depe. + degree days all years
+                DD + DD_1 + DD_2,
+                
+                    data = test_dat.rounded)
+
+model_5n <- glm.nb(observed_nymphs ~ 1 + ed + pc,
+                    
+                    data = test_dat.rounded)   # Just **regional**  mean and landscape variables
+
+model_6n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 1 variables
+                DD_1 + VPDef_1 + min_temps,
+                
+                    data = test_dat.rounded)
+
+model_7n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 0 variables
+                DD + VPDef,
+                
+                    data = test_dat.rounded)
+
+model_8n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure.
+                DD + DD_1 + DD_2 +
+                VPDef + VPDef_1 + VPDef_2,
+                
+                    data = test_dat.rounded)
+
+# maybe cut current VPD from these? and current DD
+model_9n <- glm.nb(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # density dep. and all climate variables.
+                    min_temps + VPDef + VPDef_1 + VPDef_2,
+                    
+                    data = test_dat.rounded)
+
+model_10n <- glm.nb(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape.
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc,
+                    
+                    data = test_dat.rounded)
+
+
+# model_11n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
+#                 DD_1 + VPDef_1 + min_temps,
+#                 data = test_dat.rounded)
+
+model_12n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # 6 + percent coverage.
+                DD_1 + VPDef_1 + min_temps + ed + pc,
+                
+                    data = test_dat.rounded)
+
+# model_13n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + interactions with landscape and vp/dd
+#                 DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1,
+#                 data = test_dat.rounded)
+
+# model_14n <- glm.nb(observed_nymphs ~ 1 + ed + pc + ed:pc,
+#                      
+#                     data = test_dat.rounded)        # landscape + interactions
+
+# model_15n <- glm.nb(observed_nymphs ~
+#                  nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +   # All variables, interactions with vpd/dd and land
+#                  min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
+#                  ed:pc + VPDef_1:DD_1 + DD:VPDef + VPDef_2:DD_2,
+#                 data = test_dat.rounded)
+
+# model_16n <- glm.nb(observed_nymphs ~
+#                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # all variables minus landscape. Interactions
+#                     min_temps + VPDef + VPDef_1 + VPDef_2 +
+#                     VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2,
+#                 data = test_dat.rounded)
+
+model_17n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variables
+                DD_2 + VPDef_2,
+                
+                    data = test_dat.rounded) # Lag two variables
+
+#define list of models
+nb_models <- list(model_1n, model_1.1n, model_2n, model_3n, model_4n,
+               model_5n, model_6n,
+               model_7n, model_8n, model_9n, model_10n,
+               model_12n, model_17n)
+
+#specify model names
+nb_mod.names <- c("model_1n", "model_1.1n", "model_2n", "model_3n", "model_4n", "model_5n", "model_6n",
+               "model_7n", "model_8n", "model_9n", "model_10n",
+               "model_12n", "model_17n")
+
+
+# Log likelihood is consistently calculated, so we can compare between models
+
+#calculate AIC of each model
+AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names)
+AIC_c
+```
+
+
+#### True zero inflated negative binomial regression
+
+```{r}
+
+# Test if the AICs can be compared, but I believe they can. 
+
+library(pscl)
+
+test_dat.rounded.scaled <- test_dat.rounded %>%
+  mutate(DD = DD/100) %>%
+  mutate(DD_1 = DD_1/100) %>%
+  mutate(DD_2 = DD_2/100) %>%
+  mutate(VPDef = VPDef/10) %>%
+  mutate(VPDef_1 = VPDef_1/10)
+AICc(ZEROED_MODEL)
+ZEROED_MODEL <- zeroinfl(observed_nymphs ~
+                           nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape.
+                           min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, 
+                         data = test_dat.rounded.scaled, dist = "negbin")
+
+ZEROED_MODEL.1 <- zeroinfl(observed_nymphs ~
+                           nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape.
+                           min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
+                             pc + ed:pc + VPDef_1:DD_1 + DD:VPDef + VPDef_2:DD_2, 
+                         data = test_dat.rounded.scaled, dist = "negbin")
+
+AICc(ZEROED_MODEL)
+AICc(ZEROED_MODEL.1)
+
+pchisq(2 * (logLik(ZEROED_MODEL) - logLik(model_10n)), df = 1, lower.tail = FALSE) # zero inflated model is much better. Need to confirm that pscl uses same log likelihood calculation as non-zero-inflated though. 
+```
+
 
 #### OLD MODELS
+
+##### glmmTMB package negative binomial (using glm.nb, which is same as family=nbinom2, since easier to produce partial residual plots. )
+```{r}
+# glmmTMB(observed_nymphs ~ mean_nymphs, family=ziGamma(link="log"), ziformula=~1)
+
+# model_1n <- glmmTMB(observed_nymphs ~ 1, 
+#                     family=nbinom2(link="log"), 
+#                     data = test_dat.rounded) # Null model of the (regional) mean
+
+# model_1.1n <- glmmTMB(observed_nymphs ~ mean_nymphs, 
+#                       family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)
+# 
+# model_2n <- glmmTMB(observed_nymphs ~ nymphs_2, 
+#                     family=nbinom2(link="log"), 
+#                     data = test_dat.rounded) # Generational density dependence
+# 
+# model_3n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2, 
+#                     family=nbinom2(link="log"), 
+#                     data = test_dat.rounded) # Density dependence from prev. year and generation
+# 
+# model_4n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density depe. + degree days all years
+#                 DD + DD_1 + DD_2, 
+#                 family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)
+# 
+# model_5n <- glmmTMB(observed_nymphs ~ 1 + ed + pc, 
+#                     family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)   # Just **regional**  mean and landscape variables
+# 
+# model_6n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 1 variables
+#                 DD_1 + VPDef_1 + min_temps, 
+#                 family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)
+# 
+# model_7n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 0 variables
+#                 DD + VPDef, 
+#                 family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)
+#   
+# model_8n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
+#                 DD + DD_1 + DD_2 +
+#                 VPDef + VPDef_1 + VPDef_2, 
+#                 family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)
+# 
+# # maybe cut current VPD from these? and current DD
+# model_9n <- glmmTMB(observed_nymphs ~
+#                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # density dep. and all climate variables.
+#                     min_temps + VPDef + VPDef_1 + VPDef_2, 
+#                     family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)
+# 
+# model_10n <- glmmTMB(observed_nymphs ~
+#                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape. 
+#                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, 
+#                     family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)
+# 
+# model_10zn <- glmmTMB(observed_nymphs ~
+#                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape. 
+#                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, 
+#                     family=nbinom2(link="log"), ziformula =~1, 
+#                     data = test_dat.rounded)
+# 
+# # doesn't seem to work!
+# # model_10a <- glmmTMB(observed_nymphs ~
+# #                     nymphs_2 + nymphs_1 + # Density dep, climate, and landscape.
+# #                     nymphs12 + nymphs22, # quadratic effects 
+# #                     family=ziGamma(link="log"), ziformula=~1,
+# #                     data = test_dat)
+# 
+# # model_11g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
+# #                 DD_1 + VPDef_1 + min_temps, 
+# #                 family=ziGamma(link="log"), ziformula=~1,
+# #                     data = test_dat)
+# 
+# model_12n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + percent coverage.
+#                 DD_1 + VPDef_1 + min_temps + ed + pc, 
+#                 family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)
+# 
+# # model_13n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + interactions with landscape and vp/dd
+# #                 DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1, 
+# #                 family=nbinom2(link="log"), ziformula=~1,
+# #                     data = test_dat.rounded)
+# 
+# model_14n <- glmmTMB(observed_nymphs ~ 1 + ed + pc + ed:pc, 
+#                      family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)        # landscape + interactions
+# 
+# # model_15 <- glmmTMB(observed_nymphs ~
+# #                  nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +   # All variables, interactions with vpd/dd and land
+# #                  min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
+# #                  ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1)
+# # 
+# # model_16 <- glmmTMB(observed_nymphs ~
+# #                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # all variables minus landscape. Interactions
+# #                     min_temps + VPDef + VPDef_1 + VPDef_2 +
+# #                     VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1)
+# 
+# model_17n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variables
+#                 DD_2 + VPDef_2, 
+#                 family=nbinom2(link="log"), 
+#                     data = test_dat.rounded) # Lag two variables
+# #                 DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1, 
+# #                 family=nbinom2(link="log"), ziformula=~1,
+# #                     data = test_dat.rounded)
+# 
+# model_14n <- glmmTMB(observed_nymphs ~ 1 + ed + pc + ed:pc, 
+#                      family=nbinom2(link="log"), 
+#                     data = test_dat.rounded)        # landscape + interactions
+# 
+# # model_15 <- glmmTMB(observed_nymphs ~
+# #                  nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +   # All variables, interactions with vpd/dd and land
+# #                  min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
+# #                  ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1)
+# # 
+# # model_16 <- glmmTMB(observed_nymphs ~
+# #                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # all variables minus landscape. Interactions
+# #                     min_temps + VPDef + VPDef_1 + VPDef_2 +
+# #                     VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1)
+# 
+# model_17n <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variables
+#                 DD_2 + VPDef_2, 
+#                 family=nbinom2(link="log"), 
+#                     data = test_dat.rounded) # Lag two variables
+
+# could do lag 2 variables
+
+```
+
+
 ##### Zero-inflated beta regression (I think we can avoid this transformation)
 
 ```{r}
@@ -869,7 +1372,7 @@ AIC_c
 
 ## Summarize Selected Model
 ```{r}
-summary(model_10g)
+summary(model_10n)
 ```
 
 ## Plot Effect sizes
@@ -884,241 +1387,302 @@ Adjust y for effects of all but one independent variable of interest (using Matt
 
 # need the indices of data in the model
 
-ind_10 <- as.numeric(names(residuals(model_10g)))
+ind_10 <- as.numeric(names(residuals(model_10n)))
 
 # for DD_1
-B <- exp(abs(as.numeric(fixef(model_10g)$cond["DD_1"]))) # named numeric
+B <- as.numeric(fixef(model_10n)$cond["DD_1"]) # named numeric
+# B <- model_10n$coefficients["DD_1"] # for lm
 x <- test_dat$DD_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
-y_adj_DD_1 <- (B*(x - x_bar) - e) + y_bar
+y_adj_DD_1 <- (exp(B*(x - x_bar)) - e) + y_bar
 
 # for DD
-B <- -exp(abs(as.numeric(fixef(model_10g)$cond["DD"]))) # named numeric
+B <- -exp(abs(as.numeric(fixef(model_10n)$cond["DD"]))) # named numeric
+# B <- model_10n$coefficients["DD"] # for lm
 x <- test_dat$DD        # variable of interest 
 x_bar <- mean(x)
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_DD <- (B*(x - x_bar) - e) + y_bar
 
 # for DD_2
-B <- exp(abs(as.numeric(fixef(model_10g)$cond["DD_2"]))) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10n)$cond["DD_2"]))) # named numeric
+# B <- model_10n$coefficients["DD_2"] # for lm
 x <- test_dat$DD_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_DD_2 <- (B*(x - x_bar) - e) + y_bar
 
 # for nymphs_1
-B <- exp(abs(as.numeric(fixef(model_10g)$cond["nymphs_1"]))) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10n)$cond["nymphs_1"]))) # named numeric
+# B <- model_10n$coefficients["nymphs_1"] # for lm
 x <- test_dat$nymphs_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_nymphs_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for nymphs_2
-B <- exp(abs(as.numeric(fixef(model_10g)$cond["nymphs_2"]))) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10n)$cond["nymphs_2"]))) # named numeric
+# B <- model_10n$coefficients["nymphs_2"] # for lm
 x <- test_dat$nymphs_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_nymphs_2 <- (B*(x - x_bar) - e) + y_bar
 
 ### Model 10
 # for min_temps
-B <- exp(abs(as.numeric(fixef(model_10g)$cond["min_temps"]))) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10n)$cond["min_temps"]))) # named numeric
+# B <- model_10n$coefficients["min_temps"] # for lm
 x <- test_dat$min_temps        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_min_temps <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef
-B <- -exp(abs(as.numeric(fixef(model_10g)$cond["VPDef"]))) # named numeric
+B <- -exp(abs(as.numeric(fixef(model_10n)$cond["VPDef"]))) # named numeric
+# B <- model_10n$coefficients["VPDef"] # for lm
 x <- test_dat$VPDef        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_VPDef <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef_1
-B <- exp(abs(as.numeric(fixef(model_10g)$cond["VPDef_1"]))) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10n)$cond["VPDef_1"]))) # named numeric
+# B <- model_10n$coefficients["VPDef_1"] # for lm
 x <- test_dat$VPDef_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_VPDef_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef_2
-B <- -exp(abs(as.numeric(fixef(model_10g)$cond["VPDef_2"]))) # named numeric
+B <- -exp(abs(as.numeric(fixef(model_10n)$cond["VPDef_2"]))) # named numeric
+# B <- model_10n$coefficients["VPDef_2"] # for lm
 x <- test_dat$VPDef_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_VPDef_2 <- (B*(x - x_bar) - e) + y_bar
 
 # for ed
-B <- exp(abs(as.numeric(fixef(model_10g)$cond["ed"]))) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10n)$cond["ed"]))) # named numeric
+# B <- model_10n$coefficients["ed"] # for lm
 x <- test_dat$ed        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_ed <- (B*(x - x_bar) - e) + y_bar
 
 # for pc
-B <- exp(abs(as.numeric(fixef(model_10g)$cond["pc"]))) # named numeric
+B <- exp(abs(as.numeric(fixef(model_10n)$cond["pc"]))) # named numeric
+# B <- model_10n$coefficients["pc"] # for lm
 x <- test_dat$pc        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
-e <- resid(model_10g)               # named numeric
+e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
 y_adj_pc <- (B*(x - x_bar) - e) + y_bar
 
 ```
-
+ 
 ## Adjusted Effects Plotted
 
 ```{r}
 # [-234] to get out the outlier
 
 # plot DD_1
-png(filename = "Figures/adjusted_CDD_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_DD_1 ~ test_dat$DD_1[ind_10],
-     xlab = "cumulative degree days (year - 1)",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000),
-     xlim = c(1500, 5500))
-dev.off()
+# png(filename = "Figures/adjusted_CDD_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_DD_1 ~ test_dat$DD_1[ind_10],
+#      xlab = "cumulative degree days (year - 1)",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y"
+#      # ylim = c(-1000, 7000),
+#      # xlim = c(1500, 5500)
+#      )
+# dev.off()
+
+crPlot(model_10n, variable = "DD_1")
+
 ```
 
 ```{r}
 # plot DD
-png(filename = "Figures/adjusted_CDD0.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_DD ~ test_dat$DD[ind_10],
-     xlab = "cumulative degree days (observation year)",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000),
-     xlim = c(1500, 5500))
-dev.off()
+# png(filename = "Figures/adjusted_CDD0.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_DD ~ test_dat$DD[ind_10],
+#      xlab = "cumulative degree days (observation year)",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y"
+#      # ylim = c(-1000, 7000),
+#      # xlim = c(1500, 5500)
+#      )
+# dev.off()
+
+crPlot(model_10n, variable = "DD")
+
 ```
 
 ```{r}
 # plot DD_2
-png(filename = "Figures/adjusted_CDD2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_DD_2 ~ test_dat$DD_2[ind_10],
-     xlab = "cumulative Degree days (year - 2)",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000),
-     xlim = c(1500, 5500))
-dev.off()
+# png(filename = "Figures/adjusted_CDD2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_DD_2 ~ test_dat$DD_2[ind_10],
+#      xlab = "cumulative Degree days (year - 2)",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y"
+#      # ylim = c(-1000, 7000),
+#      # xlim = c(1500, 5500)
+#      )
+# dev.off()
+
+crPlot(model_10n, variable = "DD_2")
+
 ```
 
 ```{r}
 # plot nymphs_1
-png(filename = "Figures/adjusted_nymph1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_nymphs_1 ~ test_dat$nymphs_1[ind_10],
-     xlab = "nymphs 1 years prior",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000),
-     xlim = c(0, 4000))
-dev.off()
+# png(filename = "Figures/adjusted_nymph1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_nymphs_1 ~ test_dat$nymphs_1[ind_10],
+#      xlab = "nymphs 1 years prior",
+#      ylab = "adjusted nymph abundance",
+#      # log = "xy"
+#      # ylim = c(-1000, 7000),
+#      # xlim = c(0, 4000)
+#      )
+# dev.off()
 # abline(a = 0, b = 1, col = "red")
+
+crPlot(model_10n, variable = "nymphs_1")
+
 ```
 
 ```{r}
 # plot nymphs_2
-png(filename = "Figures/adjusted_nymph2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_nymphs_2 ~ test_dat$nymphs_2[ind_10],
-     xlab = "nymphs 2 years prior",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000),
-     xlim = c(0, 4000))
-dev.off()
+# png(filename = "Figures/adjusted_nymph2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_nymphs_2 ~ test_dat$nymphs_2[ind_10],
+#      xlab = "nymphs 2 years prior",
+#      ylab = "adjusted nymph abundance",
+#      # ylim = c(-1000, 7000),
+#      # xlim = c(0, 4000),
+#      # log = "xy"
+#      )
+# dev.off()
+
+crPlot(model_10n, variable = "nymphs_2")
+
 ```
 
 ```{r}
 # plot min_temp
-png(filename = "Figures/adjusted_min_temps.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_min_temps ~ test_dat$min_temps[ind_10],
-     xlab = "Minimum snow-exposed winter temperature",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000))
-dev.off()
+# png(filename = "Figures/adjusted_min_temps.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_min_temps ~ test_dat$min_temps[ind_10],
+#      xlab = "Minimum snow-exposed winter temperature",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y"
+#      # ylim = c(-1000, 7000)
+#      )
+# dev.off()
 # abline(a = 0, b = 1, col = "red")
+
+crPlot(model_10n, variable = "min_temps")
 
 ```
 
 ```{r}
 # plot VPDef
-png(filename = "Figures/adjusted_VPDef.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_VPDef ~ test_dat$VPDef[ind_10],
-     xlab = "VPDef",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000),
-     xlim = c(40, 130))
-dev.off()
+# png(filename = "Figures/adjusted_VPDef.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_VPDef ~ test_dat$VPDef[ind_10],
+#      xlab = "VPDef",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y"
+#      # ylim = c(-1000, 7000),
+#      # xlim = c(40, 130)
+#      )
+# dev.off()
 # abline(a = 0, b = 1, col = "red")
+
+crPlot(model_10n, variable = "VPDef")
+
 
 ```
 ```{r}
 # plot VPDef
-png(filename = "Figures/adjusted_VPDef_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_VPDef_1 ~ test_dat$VPDef_1[ind_10],
-     xlab = "VPDef_1",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000),
-     xlim = c(40, 130))
-dev.off()
+# png(filename = "Figures/adjusted_VPDef_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_VPDef_1 ~ test_dat$VPDef_1[ind_10],
+#      xlab = "VPDef_1",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y",
+#      # ylim = c(-1000, 7000),
+#      # xlim = c(40, 130)
+#      )
+# dev.off()
 # abline(a = 0, b = 1, col = "red")
+
+crPlot(model_10n, variable = "VPDef_1")
 
 ```
 
 ```{r}
 # plot VPDef
-png(filename = "Figures/adjusted_VPDef_2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_VPDef_2 ~ test_dat$VPDef_2[ind_10],
-     xlab = "VPDef_2",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000),
-     xlim = c(40, 130))
-dev.off()
+# png(filename = "Figures/adjusted_VPDef_2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_VPDef_2 ~ test_dat$VPDef_2[ind_10],
+#      xlab = "VPDef_2",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y"
+#      # ylim = c(-1000, 7000),
+#      # xlim = c(40, 130)
+#      )
+# dev.off()
 # abline(a = 0, b = 1, col = "red")
+
+crPlot(model_10n, variable = "VPDef_2")
 
 ```
 
 ```{r}
 # plot ED
-png(filename = "Figures/adjusted_ed.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_ed ~ test_dat$ed[ind_10],
-     xlab = "ED",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000))
-dev.off()
+# png(filename = "Figures/adjusted_ed.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_ed ~ test_dat$ed[ind_10],
+#      xlab = "ED",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y"
+#      # ylim = c(-1000, 7000)
+#      )
+# dev.off()
 # abline(a = 0, b = 1, col = "red")
+
+crPlot(model_10n, variable = "ed")
 
 ```
 
 ```{r}
 # plot PC
-png(filename = "Figures/adjusted_pc.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-plot(y_adj_pc ~ test_dat$pc[ind_10],
-     xlab = "PC",
-     ylab = "adjusted nymph abundance",
-     ylim = c(-1000, 7000))
-dev.off()
+# png(filename = "Figures/adjusted_pc.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+# plot(y_adj_pc ~ test_dat$pc[ind_10],
+#      xlab = "PC",
+#      ylab = "adjusted nymph abundance",
+#      # log = "y"
+#      # ylim = c(-1000, 7000)
+#      )
+# dev.off()
 # abline(a = 0, b = 1, col = "red")
+
+crPlot(model_10n, variable = "pc")
 
 ```
 
@@ -1132,8 +1696,8 @@ cntys$STATEFP <- as.integer(cntys$STATEFP)
 cntys$COUNTYFP <- as.integer(cntys$COUNTYFP)
 
 
-m10_data <- test_dat[ind_10, ][-234, ]
-m10_data$residuals <- residuals(model_10g)[-234]
+m10_data <- test_dat[ind_10, ]
+m10_data$residuals <- residuals(model_10n)
 # average residuals by county
 m10_data <- aggregate(residuals ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
 
@@ -1151,7 +1715,7 @@ m10_residuals <- ggplot(data = m10_data) +
   scale_y_continuous(breaks = c(41, 44, 47)) +
   geom_sf(aes(fill=residuals))+
   scale_fill_viridis_c(name = "Variable Hold", labels = comma,
-                       option = "D", direction = 1, limits = c(-360, 360)) +
+                       option = "D", direction = 1, limits = c(-450, 450)) +
   theme_tufte(base_size = 12) #+ 
   # theme(legend.position = "none") # cut legend out for making sure maps are same size 
 m10_residuals
@@ -1173,7 +1737,7 @@ SSE_m10 <- function(x) {
 }
 
 stat_dat <- test_dat[ind_10, ] # datframe to calc statistics on
-stat_dat$stat <- resid(model_10g) # This column will become the MSE once it is calculated
+stat_dat$stat <- resid(model_10n) # This column will become the MSE once it is calculated
 # Calculate MSE per county
 RMSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = RMSE_m10)
 SSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = SSE_m10)
@@ -1233,7 +1797,7 @@ MCres
 
 ```{r}
 # Get model residuals up front
-simulationOutput <- simulateResiduals(fittedModel = model_10g, plot = F)
+simulationOutput <- simulateResiduals(fittedModel = model_10n, plot = F)
 ```
 
 ### Plot Scaled Residuals
@@ -1243,7 +1807,7 @@ plot(simulationOutput)
 
 ### Goodness of Fit test for dispersion
 ```{r}
-testDispersion(simulationOutput)
+testDispersion(simulationOutput, type = "PearsonChisq")
 ```
 
 ### Test zero inflation
