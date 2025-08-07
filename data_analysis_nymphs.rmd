@@ -27,6 +27,9 @@ library(glmmTMB) # For zero-inflated gamma/lognormal models
 library(AICcmodavg) # AIC table with different candidate models
 library(DHARMa) # For goodness of fit analysis of glmmTMB models. 
 library(spdep) # Polygon neighbors
+library(car) # partial-residual plots 
+library(visreg) # better partial-residual plots
+
 
 loadedNamespaces() # loaded packages
 
@@ -651,6 +654,12 @@ model_10g <- glmmTMB(observed_nymphs ~
                     family=ziGamma(link="log"), ziformula=~.,
                     data = test_dat)
 
+model_10gh <- glmmTMB(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape. 
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc, 
+                    family=ziGamma(link="log"), ziformula=~1,
+                    data = test_dat)
+
 # doesn't seem to work!
 # model_10a <- glmmTMB(observed_nymphs ~
 #                     nymphs_2 + nymphs_1 + # Density dep, climate, and landscape.
@@ -991,10 +1000,22 @@ model_10n <- glm.nb(observed_nymphs ~
                     
                     data = test_dat.rounded)
 
+model_10n.1 <- glm.nb(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape.
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed,
+                    
+                    data = test_dat.rounded)
 
-# model_11n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
-#                 DD_1 + VPDef_1 + min_temps,
-#                 data = test_dat.rounded)
+model_10n.2 <- glm.nb(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape.
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + pc,
+                    
+                    data = test_dat.rounded)
+
+
+model_11n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
+                DD_2 + VPDef_2 + min_temps,
+                data = test_dat.rounded)
 
 model_12n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # 6 + percent coverage.
                 DD_1 + VPDef_1 + min_temps + ed + pc,
@@ -1030,12 +1051,12 @@ model_17n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variab
 nb_models <- list(model_1n, model_1.1n, model_2n, model_3n, model_4n,
                model_5n, model_6n,
                model_7n, model_8n, model_9n, model_10n,
-               model_12n, model_17n)
+               model_12n, model_17n, model_11n, model_10n.1, model_10n.2)
 
 #specify model names
 nb_mod.names <- c("model_1n", "model_1.1n", "model_2n", "model_3n", "model_4n", "model_5n", "model_6n",
                "model_7n", "model_8n", "model_9n", "model_10n",
-               "model_12n", "model_17n")
+               "model_12n", "model_17n", "model_11n", "model_10n.1", "model_10n.2")
 
 
 # Log likelihood is consistently calculated, so we can compare between models
@@ -1043,6 +1064,15 @@ nb_mod.names <- c("model_1n", "model_1.1n", "model_2n", "model_3n", "model_4n", 
 #calculate AIC of each model
 AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names)
 AIC_c
+
+# AIC(model_10g) - AIC(model_10n)
+
+# summary(model_10g)
+
+# library(pscl)
+
+# pR2(model_10g)['McFadden']/pR2(model_10n)['McFadden']
+
 ```
 
 
@@ -1375,6 +1405,22 @@ AIC_c
 summary(model_10n)
 ```
 
+### Incident rate ratios
+
+```{r}
+est_negbin <- cbind(confint(model_10n), Est_nbin = coef(model_10n))
+est_logx1 <- cbind(confint(model_10), Est_logx1 = coef(model_10))
+est_gamma <- confint(model_10g)
+colnames(est_gamma)[colnames(est_gamma) == "Estimate"] <- "Est_gamma"
+est_gamma <- est_gamma[-(13:24),]
+
+exp(est_negbin)
+exp(est_logx1)
+exp(est_gamma)
+
+```
+
+
 ## Plot Effect sizes
 Adjust y for effects of all but one independent variable of interest (using Matt info)
 ```{r}
@@ -1390,8 +1436,8 @@ Adjust y for effects of all but one independent variable of interest (using Matt
 ind_10 <- as.numeric(names(residuals(model_10n)))
 
 # for DD_1
-B <- as.numeric(fixef(model_10n)$cond["DD_1"]) # named numeric
-# B <- model_10n$coefficients["DD_1"] # for lm
+# B <- as.numeric(fixef(model_10n)$cond["DD_1"]) # named numeric
+B <- model_10n$coefficients["DD_1"] # for lm
 x <- test_dat$DD_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1400,18 +1446,18 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_DD_1 <- (exp(B*(x - x_bar)) - e) + y_bar
 
 # for DD
-B <- -exp(abs(as.numeric(fixef(model_10n)$cond["DD"]))) # named numeric
-# B <- model_10n$coefficients["DD"] # for lm
+# B <- -exp(abs(as.numeric(fixef(model_10n)$cond["DD"]))) # named numeric
+B <- model_10n$coefficients["DD"] # for lm
 x <- test_dat$DD        # variable of interest 
 x_bar <- mean(x)
 e <- resid(model_10n)               # named numeric
 y_bar <- test_dat$observed_nymphs # response variable
 
-y_adj_DD <- (B*(x - x_bar) - e) + y_bar
+y_adj_DD <- (exp(B*(x - x_bar)) - exp(e)) + y_bar
 
 # for DD_2
-B <- exp(abs(as.numeric(fixef(model_10n)$cond["DD_2"]))) # named numeric
-# B <- model_10n$coefficients["DD_2"] # for lm
+# B <- exp(abs(as.numeric(fixef(model_10n)$cond["DD_2"]))) # named numeric
+B <- model_10n$coefficients["DD_2"] # for lm
 x <- test_dat$DD_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1420,8 +1466,8 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_DD_2 <- (B*(x - x_bar) - e) + y_bar
 
 # for nymphs_1
-B <- exp(abs(as.numeric(fixef(model_10n)$cond["nymphs_1"]))) # named numeric
-# B <- model_10n$coefficients["nymphs_1"] # for lm
+# B <- exp(abs(as.numeric(fixef(model_10n)$cond["nymphs_1"]))) # named numeric
+B <- model_10n$coefficients["nymphs_1"] # for lm
 x <- test_dat$nymphs_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1430,8 +1476,8 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_nymphs_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for nymphs_2
-B <- exp(abs(as.numeric(fixef(model_10n)$cond["nymphs_2"]))) # named numeric
-# B <- model_10n$coefficients["nymphs_2"] # for lm
+# B <- exp(abs(as.numeric(fixef(model_10n)$cond["nymphs_2"]))) # named numeric
+B <- model_10n$coefficients["nymphs_2"] # for lm
 x <- test_dat$nymphs_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1441,8 +1487,8 @@ y_adj_nymphs_2 <- (B*(x - x_bar) - e) + y_bar
 
 ### Model 10
 # for min_temps
-B <- exp(abs(as.numeric(fixef(model_10n)$cond["min_temps"]))) # named numeric
-# B <- model_10n$coefficients["min_temps"] # for lm
+# B <- exp(abs(as.numeric(fixef(model_10n)$cond["min_temps"]))) # named numeric
+B <- model_10n$coefficients["min_temps"] # for lm
 x <- test_dat$min_temps        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1451,8 +1497,8 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_min_temps <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef
-B <- -exp(abs(as.numeric(fixef(model_10n)$cond["VPDef"]))) # named numeric
-# B <- model_10n$coefficients["VPDef"] # for lm
+# B <- -exp(abs(as.numeric(fixef(model_10n)$cond["VPDef"]))) # named numeric
+B <- model_10n$coefficients["VPDef"] # for lm
 x <- test_dat$VPDef        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1461,8 +1507,8 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_VPDef <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef_1
-B <- exp(abs(as.numeric(fixef(model_10n)$cond["VPDef_1"]))) # named numeric
-# B <- model_10n$coefficients["VPDef_1"] # for lm
+# B <- exp(abs(as.numeric(fixef(model_10n)$cond["VPDef_1"]))) # named numeric
+B <- model_10n$coefficients["VPDef_1"] # for lm
 x <- test_dat$VPDef_1        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1471,8 +1517,8 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_VPDef_1 <- (B*(x - x_bar) - e) + y_bar
 
 # for VPDef_2
-B <- -exp(abs(as.numeric(fixef(model_10n)$cond["VPDef_2"]))) # named numeric
-# B <- model_10n$coefficients["VPDef_2"] # for lm
+# B <- -exp(abs(as.numeric(fixef(model_10n)$cond["VPDef_2"]))) # named numeric
+B <- model_10n$coefficients["VPDef_2"] # for lm
 x <- test_dat$VPDef_2        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1481,8 +1527,8 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_VPDef_2 <- (B*(x - x_bar) - e) + y_bar
 
 # for ed
-B <- exp(abs(as.numeric(fixef(model_10n)$cond["ed"]))) # named numeric
-# B <- model_10n$coefficients["ed"] # for lm
+# B <- exp(abs(as.numeric(fixef(model_10n)$cond["ed"]))) # named numeric
+B <- model_10n$coefficients["ed"] # for lm
 x <- test_dat$ed        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1491,8 +1537,8 @@ y_bar <- test_dat$observed_nymphs # response variable
 y_adj_ed <- (B*(x - x_bar) - e) + y_bar
 
 # for pc
-B <- exp(abs(as.numeric(fixef(model_10n)$cond["pc"]))) # named numeric
-# B <- model_10n$coefficients["pc"] # for lm
+# B <- exp(abs(as.numeric(fixef(model_10n)$cond["pc"]))) # named numeric
+B <- model_10n$coefficients["pc"] # for lm
 x <- test_dat$pc        # variable of interest 
 x_bar <- mean(x)                  # mean of variable fo interest
 e <- resid(model_10n)               # named numeric
@@ -1509,7 +1555,7 @@ y_adj_pc <- (B*(x - x_bar) - e) + y_bar
 
 # plot DD_1
 # png(filename = "Figures/adjusted_CDD_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
-# plot(y_adj_DD_1 ~ test_dat$DD_1[ind_10],
+# plot(log(y_adj_DD_1) ~ test_dat$DD_1[ind_10],
 #      xlab = "cumulative degree days (year - 1)",
 #      ylab = "adjusted nymph abundance",
 #      # log = "y"
@@ -1517,14 +1563,20 @@ y_adj_pc <- (B*(x - x_bar) - e) + y_bar
 #      # xlim = c(1500, 5500)
 #      )
 # dev.off()
+library(ggeffects)
+# library(modelbased)
 
-crPlot(model_10n, variable = "DD_1")
+visreg(model_10n, "DD_1", type = "contrast")
+
+crPlot(model_10n, variable = "DD_1",
+       ylab = "adjusted nymph abundance", smooth = F)
+
 
 ```
 
 ```{r}
 # plot DD
-# png(filename = "Figures/adjusted_CDD0.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+png(filename = "Figures/adjusted_CDD0.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 # plot(y_adj_DD ~ test_dat$DD[ind_10],
 #      xlab = "cumulative degree days (observation year)",
 #      ylab = "adjusted nymph abundance",
@@ -1532,15 +1584,20 @@ crPlot(model_10n, variable = "DD_1")
 #      # ylim = c(-1000, 7000),
 #      # xlim = c(1500, 5500)
 #      )
-# dev.off()
+visreg(model_10n, "DD", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Cumulative Degree Days (observation period)", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+dev.off()
 
-crPlot(model_10n, variable = "DD")
+visreg(model_10n, "DD", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Cumulative Degree Days (observation period)", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+crPlot(model_10n, variable = "DD",
+       ylab = "adjusted nymph abundance", smooth = F)
 
 ```
 
 ```{r}
 # plot DD_2
-# png(filename = "Figures/adjusted_CDD2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+png(filename = "Figures/adjusted_CDD2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 # plot(y_adj_DD_2 ~ test_dat$DD_2[ind_10],
 #      xlab = "cumulative Degree days (year - 2)",
 #      ylab = "adjusted nymph abundance",
@@ -1548,15 +1605,21 @@ crPlot(model_10n, variable = "DD")
 #      # ylim = c(-1000, 7000),
 #      # xlim = c(1500, 5500)
 #      )
-# dev.off()
+visreg(model_10n, "DD_2", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Cumulative Degree Days two years prior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+dev.off()
 
-crPlot(model_10n, variable = "DD_2")
+visreg(model_10n, "DD_2", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Cumulative Degree Days two years prior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+
+crPlot(model_10n, variable = "DD_2",
+       ylab = "adjusted nymph abundance", smooth = F)
 
 ```
 
 ```{r}
 # plot nymphs_1
-# png(filename = "Figures/adjusted_nymph1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+png(filename = "Figures/adjusted_nymph1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 # plot(y_adj_nymphs_1 ~ test_dat$nymphs_1[ind_10],
 #      xlab = "nymphs 1 years prior",
 #      ylab = "adjusted nymph abundance",
@@ -1564,16 +1627,32 @@ crPlot(model_10n, variable = "DD_2")
 #      # ylim = c(-1000, 7000),
 #      # xlim = c(0, 4000)
 #      )
-# dev.off()
+visreg(model_10n, "nymphs_1", partial = TRUE, xtrans = log1p,
+       xlab = "Nymphs 1 year prior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+abline(a = 0, b = 1, lwd = 2)
+abline(v = 4.98, col = "red", lwd = 2, lty = "44")
+abline(h = 0, col = "black")
+# abline(a = 0, b = 1, lwd = 2)
+# abline(v = exp(5), col = "red", lwd = 2, lty = "44")
+dev.off()
 # abline(a = 0, b = 1, col = "red")
 
-crPlot(model_10n, variable = "nymphs_1")
+visreg(model_10n, "nymphs_1", partial = TRUE, xtrans = log1p,
+       xlab = "Nymphs 1 year prior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)$fit
+abline(a = 0, b = 1, lwd = 2)
+abline(v = 4.98, col = "red", lwd = 2)
+abline(h = 0, col = "black")
+
+crPlot(model_10n, variable = "nymphs_1",
+       ylab = "adjusted nymph abundance", smooth = F,
+       xlim = c(0, 500))
+abline(v = exp(4.98))
 
 ```
 
 ```{r}
 # plot nymphs_2
-# png(filename = "Figures/adjusted_nymph2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+png(filename = "Figures/adjusted_nymph2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 # plot(y_adj_nymphs_2 ~ test_dat$nymphs_2[ind_10],
 #      xlab = "nymphs 2 years prior",
 #      ylab = "adjusted nymph abundance",
@@ -1581,9 +1660,22 @@ crPlot(model_10n, variable = "nymphs_1")
 #      # xlim = c(0, 4000),
 #      # log = "xy"
 #      )
-# dev.off()
+visreg(model_10n, "nymphs_2", partial = TRUE, xtrans = log1p,
+       xlab = "Nymphs 2 years prior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+abline(a = 0, b = 1, lwd = 2)
+abline(v = 4.98, col = "red", lwd = 2, lty = "44")
+abline(h = 0, col = "black")
+dev.off()
 
-crPlot(model_10n, variable = "nymphs_2")
+visreg(model_10n, "nymphs_2", partial = TRUE, xtrans = log1p,
+       xlab = "Nymphs 2 years prior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+abline(a = 0, b = 1, lwd = 2)
+abline(v = 4.98, col = "red", lwd = 2, lty = "44")
+abline(h = 0, col = "black")
+
+crPlot(model_10n, variable = "nymphs_2",
+       ylab = "adjusted nymph abundance", smooth = F)
+
 
 ```
 
@@ -1599,13 +1691,17 @@ crPlot(model_10n, variable = "nymphs_2")
 # dev.off()
 # abline(a = 0, b = 1, col = "red")
 
-crPlot(model_10n, variable = "min_temps")
+visreg(model_10n, "min_temps", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Minimum Exposed Winter Temp.", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+
+crPlot(model_10n, variable = "min_temps",
+       ylab = "adjusted nymph abundance", smooth = F)
 
 ```
 
 ```{r}
 # plot VPDef
-# png(filename = "Figures/adjusted_VPDef.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+png(filename = "Figures/adjusted_VPDef.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 # plot(y_adj_VPDef ~ test_dat$VPDef[ind_10],
 #      xlab = "VPDef",
 #      ylab = "adjusted nymph abundance",
@@ -1613,16 +1709,22 @@ crPlot(model_10n, variable = "min_temps")
 #      # ylim = c(-1000, 7000),
 #      # xlim = c(40, 130)
 #      )
-# dev.off()
+visreg(model_10n, "VPDef", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Vapor pressure deficit (observation period)", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+dev.off()
 # abline(a = 0, b = 1, col = "red")
 
-crPlot(model_10n, variable = "VPDef")
+visreg(model_10n, "VPDef", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Vapor pressure deficit (observation period)", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+
+crPlot(model_10n, variable = "VPDef",
+       ylab = "adjusted nymph abundance", smooth = F)
 
 
 ```
 ```{r}
 # plot VPDef
-# png(filename = "Figures/adjusted_VPDef_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+png(filename = "Figures/adjusted_VPDef_1.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 # plot(y_adj_VPDef_1 ~ test_dat$VPDef_1[ind_10],
 #      xlab = "VPDef_1",
 #      ylab = "adjusted nymph abundance",
@@ -1630,16 +1732,22 @@ crPlot(model_10n, variable = "VPDef")
 #      # ylim = c(-1000, 7000),
 #      # xlim = c(40, 130)
 #      )
-# dev.off()
+visreg(model_10n, "VPDef_1", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Vapor Pressure Deficit one year pior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+dev.off()
 # abline(a = 0, b = 1, col = "red")
 
-crPlot(model_10n, variable = "VPDef_1")
+visreg(model_10n, "VPDef_1", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Vapor pressure deficit one year pior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+
+crPlot(model_10n, variable = "VPDef_1",
+       ylab = "adjusted nymph abundance", smooth = F)
 
 ```
 
 ```{r}
 # plot VPDef
-# png(filename = "Figures/adjusted_VPDef_2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+png(filename = "Figures/adjusted_VPDef_2.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
 # plot(y_adj_VPDef_2 ~ test_dat$VPDef_2[ind_10],
 #      xlab = "VPDef_2",
 #      ylab = "adjusted nymph abundance",
@@ -1647,10 +1755,16 @@ crPlot(model_10n, variable = "VPDef_1")
 #      # ylim = c(-1000, 7000),
 #      # xlim = c(40, 130)
 #      )
-# dev.off()
+visreg(model_10n, "VPDef_2", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Vapor Pressure Deficit two years prior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+dev.off()
 # abline(a = 0, b = 1, col = "red")
 
-crPlot(model_10n, variable = "VPDef_2")
+visreg(model_10n, "VPDef_2", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Vapor pressure deficit two years prior", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+
+crPlot(model_10n, variable = "VPDef_2",
+       ylab = "adjusted nymph abundance", smooth = F)
 
 ```
 
@@ -1666,7 +1780,11 @@ crPlot(model_10n, variable = "VPDef_2")
 # dev.off()
 # abline(a = 0, b = 1, col = "red")
 
-crPlot(model_10n, variable = "ed")
+visreg(model_10n, "ed", partial = TRUE, trans = exp, ylim = c(0, 1000),
+       xlab = "Deciduous Ddge habitat Density", ylab = "Adjusted Nymph Abundance", cex.lab = 1.5)
+
+crPlot(model_10n, variable = "ed",
+       ylab = "adjusted nymph abundance", smooth = F)
 
 ```
 
@@ -1682,7 +1800,10 @@ crPlot(model_10n, variable = "ed")
 # dev.off()
 # abline(a = 0, b = 1, col = "red")
 
-crPlot(model_10n, variable = "pc")
+visreg(model_10n, "pc", type = "contrast")
+
+crPlot(model_10n, variable = "pc",
+       ylab = "adjusted nymph abundance", smooth = F)
 
 ```
 
@@ -1695,16 +1816,21 @@ cntys <- counties(c("Massachusetts", "Rhode Island", "Vermont", "New York", "Mai
 cntys$STATEFP <- as.integer(cntys$STATEFP)
 cntys$COUNTYFP <- as.integer(cntys$COUNTYFP)
 
+m10_data <- test_dat
 
-m10_data <- test_dat[ind_10, ]
+# residuals are in log-space. 
+true_m10_residuals <- exp(log(model_10n$fitted.values) + model_10n$residuals) - model_10n$fitted.values
+m10_data$true_residuals <- true_m10_residuals # residuals(model_10n)
 m10_data$residuals <- residuals(model_10n)
+
 # average residuals by county
-m10_data <- aggregate(residuals ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
+m10_data_res <- aggregate(residuals ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
+m10_data_trueres <- aggregate(true_residuals ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
 
 colnames(cntys)[colnames(cntys) == 'STATE_NAME'] <- 'State_Name'
 
-
-m10_data <- merge(cntys, m10_data, by=c("State_Name", "COUNTYFP"))
+m10_data <- merge(cntys, m10_data_res, by=c("State_Name", "COUNTYFP"))
+m10_data <- merge(m10_data, m10_data_trueres, by=c("State_Name", "COUNTYFP"))
 ```
 
 ```{r}
@@ -1713,9 +1839,10 @@ m10_residuals <- ggplot(data = m10_data) +
   geom_sf(data = cntys, fill = "white")+
   scale_x_continuous(breaks = c(-80, -75, -68)) +
   scale_y_continuous(breaks = c(41, 44, 47)) +
-  geom_sf(aes(fill=residuals))+
-  scale_fill_viridis_c(name = "Variable Hold", labels = comma,
-                       option = "D", direction = 1, limits = c(-450, 450)) +
+  geom_sf(aes(fill=true_residuals))+
+  scale_fill_viridis_c(name = "Mean Residual", labels = comma, 
+                       trans = pseudolog10_trans, limits = c(-500, 500), breaks = c(-10000, -1000, -100, 0, 100, 1000, 10000),
+                       option = "D", direction = 1) +
   theme_tufte(base_size = 12) #+ 
   # theme(legend.position = "none") # cut legend out for making sure maps are same size 
 m10_residuals
@@ -1737,7 +1864,7 @@ SSE_m10 <- function(x) {
 }
 
 stat_dat <- test_dat[ind_10, ] # datframe to calc statistics on
-stat_dat$stat <- resid(model_10n) # This column will become the MSE once it is calculated
+stat_dat$stat <- true_m10_residuals # resid(model_10n) # This column will become the MSE once it is calculated
 # Calculate MSE per county
 RMSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = RMSE_m10)
 SSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = SSE_m10)
@@ -1754,7 +1881,7 @@ m10_rmse <- ggplot(data = m10_data) +
   scale_x_continuous(breaks = c(-80, -75, -68)) +
   scale_y_continuous(breaks = c(41, 44, 47)) +
   geom_sf(aes(fill=RMSE))+
-  scale_fill_viridis_c(name = "Variable Hold", trans = 'log10', labels = comma) +
+  scale_fill_viridis_c(name = "Root Mean Square Error", labels = comma, trans = "log10") +
   theme_tufte(base_size = 12) #+ 
   # theme(legend.position = "none") # +
   # theme(axis.text.y=element_blank())

@@ -53,19 +53,19 @@ nymphs_pathogens <- na.omit(read.csv(file = "All_NP.csv"))
 
 ## Environmental data
 # degree days from daymet
-degree_days <- read.csv(file = "CDD_counties_Newest.csv")
-degree_spring <- read.csv(file = "CDD_Spring.csv")
-degree_obs <- read.csv(file = "Cumulative_Degree_Days_obs_Newest.csv") # trimmed to end of observation period to allign with data
+degree_days <- read.csv(file = "CDD_counties.csv")
+# degree_spring <- read.csv(file = "CDD_Spring.csv")
+degree_obs <- read.csv(file = "CDD_obs_season_counties.csv") # trimmed to end of observation period to allign with data
 colnames(degree_obs)[colnames(degree_obs) == "Cumulative_DD"] <- "CDD_obs"
 
 # landscape metrics
-percent_deciduous <- read.csv("pct_deciduous.csv")
+percent_deciduous <- read.csv("pct_deciduous_NE.csv")
 
-edge_density <- read.csv("edge_density.csv")
+edge_density <- read.csv("edge_density_NE.csv")
 
 decid_mean_patch_size <- read.csv("decid_mean_patch_size.csv") 
 
-percent_forest <- read.csv("pct_forest.csv")
+percent_forest <- read.csv("pct_forest_NE.csv")
 
 # percent_deciduous <- read.csv("/media/jdtsavage22/Research/Landscape_Metrics/pct_deciduous.csv")
 # 
@@ -76,11 +76,11 @@ min_snow_temps <- read.csv("tmins_counties.csv")
 # min_snow_temps <- read.csv("/media/jdtsavage22/Research/MODIS/tmins_counties.csv")
 
 # Vapor Pressure Deficit calculated from Daymet
-VPD <- read.csv("VPD_full_counties_Newest.csv")
+VPD <- read.csv("VPD_days_counties.csv")
 colnames(VPD)[colnames(VPD) == 'VPD_larvae'] <- 'VPD_days'
 
-VPD_larvae <- read.csv("VPD_larvae.csv")
-VPD_nymphs <- read.csv("VPD_nymphs.csv")
+# VPD_larvae <- read.csv("VPD_larvae.csv")
+# VPD_nymphs <- read.csv("VPD_nymphs.csv")
 
 
 # county shapefile
@@ -116,8 +116,8 @@ counties <- counties %>%
   mutate(State_Name = fips(STATEFP, to = "Name"))
 colnames(counties)[colnames(counties) == 'NAME'] <- 'County'
 colnames(degree_process)[colnames(degree_process) == 'NAME'] <- 'County'
-colnames(degree_spring)[colnames(degree_spring) == "Cumulative_DD"] <- "CDD_Spring"
-colnames(VPD_nymphs)[colnames(VPD_nymphs) == "VPD_larvae"] <- "VPD_nymphs"
+# colnames(degree_spring)[colnames(degree_spring) == "Cumulative_DD"] <- "CDD_Spring"
+# colnames(VPD_nymphs)[colnames(VPD_nymphs) == "VPD_larvae"] <- "VPD_nymphs"
 
 # merge into dataset to do stats on
 model_data <- merge(nymph_stats, degree_process)
@@ -126,14 +126,14 @@ model_data <- merge(model_data, edge_density)
 model_data <- merge(model_data, percent_deciduous)
 model_data <- merge(model_data, min_snow_temps)
 model_data <- merge(model_data, VPD)
-model_data <- merge(model_data, VPD_larvae)
-model_data <- merge(model_data, VPD_nymphs)
-model_data <- merge(model_data, degree_spring)
+# model_data <- merge(model_data, VPD_larvae)
+# model_data <- merge(model_data, VPD_nymphs)
+# model_data <- merge(model_data, degree_spring)
 model_data <- merge(model_data, counties, by = c("State_Name", "County"))
-model_data <- merge(model_data, decid_mean_patch_size)
-model_data <- merge(model_data, percent_forest)
+# model_data <- merge(model_data, decid_mean_patch_size)
+# model_data <- merge(model_data, percent_forest)
 
-model_data <- subset(model_data, select = c(STATEFP, State_Name, County, Year, Nymphs_Ha, Rt, nymphs_lag_2, nymphs_lag_1, Cumulative_DD, CDD_obs, edge_density, pct_deciduous, tmin_winter, VPD_days, VPD_larvae, VPD_nymphs, CDD_Spring, geometry.y, CDD_Spring, avg_patch_size_ha, pct_forest, COUNTYFP.x))
+model_data <- subset(model_data, select = c(STATEFP.x, State_Name, County, Year, Nymphs_Ha, Rt, nymphs_lag_2, nymphs_lag_1, Cumulative_DD, CDD_obs, edge_density, pct_deciduous, tmin_winter, VPD_days, geometry.y, COUNTYFP.x))
 
 colnames(model_data)[colnames(model_data) == "geometry.y"] <- "geometry"
 colnames(model_data)[colnames(model_data) == "COUNTYFP.x"] <- "COUNTYFP"
@@ -145,9 +145,7 @@ model_data <- model_data %>%
   mutate(CDD_1 = lag(Cumulative_DD, 1) ) %>%
   mutate(CDD_2 = lag(Cumulative_DD, 2) ) %>%
   mutate(VPD_1 = lag(VPD_days, 1) ) %>%
-  mutate(VPD_2 = lag(VPD_days, 2) ) %>%
-  mutate(VPD_larv = lag(VPD_larvae, 1)) %>%
-  mutate(VPD_nymph = lag(VPD_nymphs, 2))
+  mutate(VPD_2 = lag(VPD_days, 2) )
 
 lats <- vector(mode = "numeric", length = length(model_data[, 1]))
 
@@ -217,8 +215,8 @@ colnames(test_dat)[colnames(test_dat) == "VPD_2"] <- "VPDef_2"
 
 ```{r}
 
-full_year_model_landscape <- lm(observed_nymphs ~
-                    nymphs_2 + nymphs_1 + DD_1 + DD_2 + DD +
+full_year_model_landscape <- lm(pathogen ~ mean_np +
+                    pathogen_1 + pathogen_2 + log(nymphs_2+1) + log(nymphs_1+1) + DD_1 + DD_2 + DD +
                     min_temps + VPDef_1 + VPDef_2 + VPDef +
                       ed + pc, na.action = "na.fail", data = test_dat)
 summary.lm(full_year_model_landscape)
@@ -342,52 +340,52 @@ AIC_c
 # Linear models OLD
 
 ```{r}
-model_1 <- lm(pathogen ~ mean_np) 
+model_1 <- lm(pathogen ~ mean_np, data = test_dat) 
 
-model_2 <- lm(pathogen ~ mean_nymphs) 
+model_2 <- lm(pathogen ~ log(mean_nymphs+ 1), data = test_dat) 
 
-model_3 <- lm(pathogen ~ pathogen_1) # Density dependence from prev. year and generation
+model_3 <- lm(pathogen ~ pathogen_1, data = test_dat) # Density dependence from prev. year and generation
 
-model_4 <- lm(pathogen ~ pathogen_1 + nymphs_1)
+model_4 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1), data = test_dat)
 
-model_5 <- lm(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + # Density depe. + degree days all years  
-                DD + DD_1 + DD_2)
+model_5 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + # Density depe. + degree days all years  
+                DD + DD_1 + DD_2, data = test_dat)
 
-model_6 <- lm(pathogen ~ pathogen_1 + nymphs_1 + DD_1)
+model_6 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + DD_1, data = test_dat)
 
-model_7 <- lm(pathogen ~ pathogen_1 + nymphs_1 + DD_1 + VPDef_1)
+model_7 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + DD_1 + VPDef_1, data = test_dat)
   
-model_8 <- lm(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
+model_8 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + # density dep, degree days, and vapor pressure. 
                 DD + DD_1 + DD_2 +
-                VPDef + VPDef_1 + VPDef_2)
+                VPDef + VPDef_1 + VPDef_2, data = test_dat)
 
-model_9 <- lm(pathogen ~ 1 + ed + pc)
+model_9 <- lm(pathogen ~ 1 + ed + pc, data = test_dat)
 
-model_10 <- lm(pathogen ~ nymphs_1 + nymphs_2 + ed + pc)
+model_10 <- lm(pathogen ~ log(nymphs_1+1) + log(nymphs_2+1) + ed + pc, data = test_dat)
 
-model_11 <- lm(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + 
+model_11 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + 
                  DD + DD_1 + DD_2 +
-                 ed + pc
+                 ed + pc, data = test_dat
                )
 
-model_12 <- lm(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
+model_12 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + # density dep, degree days, and vapor pressure. 
                 DD + DD_1 + DD_2 +
                 VPDef + VPDef_1 + VPDef_2 +
-                 ed + pc)
+                 ed + pc, data = test_dat)
 
-model_13 <- lm(pathogen ~ pathogen_1 + DD + VPDef + ed + pc)
+model_13 <- lm(pathogen ~ pathogen_1 + DD + VPDef + ed + pc, data = test_dat)
 
-model_14 <- lm(pathogen ~ pathogen_1 + nymphs_1 + DD_1 + VPDef_1 + ed + pc)
+model_14 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + DD_1 + VPDef_1 + ed + pc, data = test_dat)
 
-model_15 <- lm(pathogen ~ 1 + ed + pc + ed:pc)
+model_15 <- lm(pathogen ~ DD_2 + log(nymphs_1+1) + log(nymphs_2+1) + pathogen_1 + VPDef_2, data = test_dat)
 
-model_16 <- lm(pathogen ~ pathogen_1 + DD + VPDef + ed + pc + DD:VPDef + ed:pc)
+model_16 <- lm(pathogen ~ pathogen_1 + DD + VPDef + ed + pc + DD:VPDef + ed:pc, data = test_dat)
 
-model_17 <- lm(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
+model_17 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + # density dep, degree days, and vapor pressure. 
                 DD + DD_1 + DD_2 +
                 VPDef + VPDef_1 + VPDef_2 +
                  ed + pc + 
-                 ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2) # Lag two variables
+                 ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, data = test_dat) # Lag two variables
 
 # could do lag 2 variables
 
@@ -680,6 +678,7 @@ m4_residuals
 
 Dredge for supplemental
 ```{r}
+library(MuMIn)
 # Dredge option
 options(width = 500)
 dredge(full_year_model_landscape, rank = "AICc",
