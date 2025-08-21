@@ -82,7 +82,6 @@ colnames(VPD)[colnames(VPD) == 'VPD_larvae'] <- 'VPD_days'
 # VPD_larvae <- read.csv("VPD_larvae.csv")
 # VPD_nymphs <- read.csv("VPD_nymphs.csv")
 
-
 # county shapefile
 counties <- read_sf("cb_2016_us_county_20m_WithCDLArea.shp")
 ```
@@ -158,10 +157,11 @@ model_data$county_lats <- lats
 #   pad() # Pad missing collection years to prevent calculation issues with the growth rates
 
 # I don't believe the NY data of 12k ticks per hectare for Orange county 2021. 
-model_data[model_data$County == "Orange" & model_data$Year == 2021, ]$Nymphs_Ha <- NA
+# model_data[model_data$County == "Orange" & model_data$Year == 2021, ]$Nymphs_Ha <- NA
 
 # merge in pathogen data
-model_data <- merge(model_data, nymphs_pathogens, all = T)
+colnames(nymphs_pathogens)[colnames(nymphs_pathogens) == 'State'] <- 'State_Name'
+model_data <- merge(model_data, nymphs_pathogens, by = c("State_Name", "County", "Year"))
 
 # get lagged borrelia data. 
 model_data <- model_data %>%
@@ -169,6 +169,8 @@ model_data <- model_data %>%
   group_by(State_Name, County) %>% 
   mutate(pathogen_lag_2 = lag(Bburgdorferi, 2) ) %>%
   mutate(pathogen_lag_1 = lag(Bburgdorferi, 1))
+
+model_data <- model_data[model_data$Nymphs_Ha > 0,]
 
 ```
 
@@ -226,166 +228,51 @@ summary.lm(full_year_model_landscape)
 
 ### AIC test 
 
-#### Zero-inflated Gamma model
-
-```{r}
-# glmmTMB(observed_nymphs ~ mean_nymphs, family=ziGamma(link="log"), ziformula=~1)
-
-model_1g <- glmmTMB(pathogen ~ mean_np, 
-                    family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat) # Null model of the (regional) mean
-
-model_1.1g <- glmmTMB(pathogen ~ mean_nymphs, 
-                      family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-
-model_2g <- glmmTMB(pathogen ~ pathogen_1, 
-                    family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat) # Generational density dependence
-
-model_3g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1, 
-                    family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat) # Density dependence from prev. year and generation
-
-model_4g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + # Density depe. + degree days all years  
-                DD + DD_1 + DD_2, 
-                family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-
-model_5g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1 + DD_1, 
-                    family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)   # Just **regional**  mean and landscape variables
-
-model_6g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1 + DD_1 + VPDef_1, 
-                family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-
-model_7g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
-                DD + DD_1 + DD_2 +
-                VPDef + VPDef_1 + VPDef_2, 
-                family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-  
-model_8g <- glmmTMB(pathogen ~ 1 + ed + pc, 
-                family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-
-# maybe cut current VPD from these? and current DD
-model_9g <- glmmTMB(pathogen ~ nymphs_1 + nymphs_2 + ed + pc, 
-                    family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-
-model_10g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + 
-                 DD + DD_1 + DD_2 +
-                 ed + pc, 
-                    family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-
-# model_11g <- glmmTMB(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
-#                 DD_1 + VPDef_1 + min_temps, 
-#                 family=ziGamma(link="log"), ziformula=~1,
-#                     data = test_dat)
-
-model_12g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
-                DD + DD_1 + DD_2 +
-                VPDef + VPDef_1 + VPDef_2 +
-                 ed + pc, 
-                family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-
-model_13g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1 + DD_1 + VPDef_1 + ed + pc, 
-                family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)
-
-model_14g <- glmmTMB(pathogen ~ pathogen_1 + DD + VPDef + ed + pc, 
-                     family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat)        # landscape + interactions
-
-# model_15g <- glmmTMB(pathogen ~ pathogen_1 + DD + VPDef + ed + pc + DD:VPDef + ed:pc, family=ziGamma(link="log"), ziformula=~1, 
-#                      data = test_dat)
-# 
-# model_16g <- glmmTMB(pathogen ~ pathogen_1 + nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure.
-#                 DD + DD_1 + DD_2 +
-#                 VPDef + VPDef_1 + VPDef_2 +
-#                  ed + pc + 
-#                  ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, family=ziGamma(link="log"), ziformula=~1, 
-#                      data = test_dat)
-
-model_17g <- glmmTMB(pathogen ~ 1 + ed + pc + ed:pc, 
-                family=ziGamma(link="log"), ziformula=~1,
-                    data = test_dat) # Lag two variables
-
-# could do lag 2 variables
-
-#define list of models
-gam_models <- list(model_1g, model_1.1g, model_2g, model_3g, model_4g,
-               model_5g, model_6g,
-               model_7g, model_8g, model_9g, model_10g,
-               model_12g, model_13g, model_14g, model_17g)
-
-#specify model names
-gam_mod.names <- c("model_1g", "model_1.1g", "model_2g", "model_3g", "model_4g", "model_5g", "model_6g",
-               "model_7g", "model_8g", "model_9g", "model_10g",
-               "model_12g", "model_13g", "model_14g", "model_17g")
-
-
-# Log likelihood is consistently calculated, so we can compare between models
-
-#calculate AIC of each model
-AIC_c <- aictab(cand.set = gam_models, modnames = gam_mod.names)
-AIC_c
-```
-
-
-# Linear models OLD
+# Models
 
 ```{r}
 model_1 <- lm(pathogen ~ mean_np, data = test_dat) 
 
-model_2 <- lm(pathogen ~ log(mean_nymphs+ 1), data = test_dat) 
+model_2 <- lm(pathogen ~ log(mean_nymphs), data = test_dat) 
 
 model_3 <- lm(pathogen ~ pathogen_1, data = test_dat) # Density dependence from prev. year and generation
 
-model_4 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1), data = test_dat)
+model_4 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1), data = test_dat)
 
-model_5 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + # Density depe. + degree days all years  
+model_5 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1) + # Density depe. + degree days all years  
                 DD + DD_1 + DD_2, data = test_dat)
 
-model_6 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + DD_1, data = test_dat)
+model_6 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + DD_1, data = test_dat)
 
-model_7 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + DD_1 + VPDef_1, data = test_dat)
+model_7 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + DD_1 + VPDef_1, data = test_dat)
   
-model_8 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + # density dep, degree days, and vapor pressure. 
+model_8 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1) + # density dep, degree days, and vapor pressure. 
                 DD + DD_1 + DD_2 +
                 VPDef + VPDef_1 + VPDef_2, data = test_dat)
 
-model_9 <- lm(pathogen ~ 1 + ed + pc, data = test_dat)
+model_9 <- lm(pathogen ~ ed + pc, data = test_dat)
 
-model_10 <- lm(pathogen ~ log(nymphs_1+1) + log(nymphs_2+1) + ed + pc, data = test_dat)
+model_10 <- lm(pathogen ~ log(nymphs_1 + 1) + log(nymphs_2 + 1) + ed + pc, data = test_dat)
 
-model_11 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + 
+model_11 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1) + 
                  DD + DD_1 + DD_2 +
                  ed + pc, data = test_dat
                )
 
-model_12 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + # density dep, degree days, and vapor pressure. 
+model_12 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1) + # density dep, degree days, and vapor pressure. 
                 DD + DD_1 + DD_2 +
                 VPDef + VPDef_1 + VPDef_2 +
                  ed + pc, data = test_dat)
 
 model_13 <- lm(pathogen ~ pathogen_1 + DD + VPDef + ed + pc, data = test_dat)
 
-model_14 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + DD_1 + VPDef_1 + ed + pc, data = test_dat)
+model_14 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + DD_1 + VPDef_1 + ed + pc, data = test_dat)
 
-model_15 <- lm(pathogen ~ DD_2 + log(nymphs_1+1) + log(nymphs_2+1) + pathogen_1 + VPDef_2, data = test_dat)
+model_15 <- lm(pathogen ~ pathogen_1 + min_temps, data = test_dat)
 
-model_16 <- lm(pathogen ~ pathogen_1 + DD + VPDef + ed + pc + DD:VPDef + ed:pc, data = test_dat)
+model_16 <- lm(pathogen ~ mean_np + min_temps + pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1), data = test_dat)
 
-model_17 <- lm(pathogen ~ pathogen_1 + log(nymphs_1+1) + log(nymphs_2+1) + # density dep, degree days, and vapor pressure. 
-                DD + DD_1 + DD_2 +
-                VPDef + VPDef_1 + VPDef_2 +
-                 ed + pc + 
-                 ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2, data = test_dat) # Lag two variables
+model_17 <- lm(pathogen ~ mean_np + pathogen_1, data = test_dat) # Lag two variables
 
 # could do lag 2 variables
 
@@ -402,6 +289,9 @@ mod.names <- c("model_1", "model_2", "model_3", "model_4", "model_5", "model_6",
 #calculate AIC of each model
 AIC_c <- aictab(cand.set = models, modnames = mod.names)
 AIC_c
+
+library(pscl)
+pR2(model_15)['McFadden']
 ```
 
 summarize models
