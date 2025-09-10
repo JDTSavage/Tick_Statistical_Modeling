@@ -1,6 +1,6 @@
 # Author: Joseph Savage
 # Date: Nov, 11, 2024
-# Last edited: Nov 25, 2024
+# Last edited: August 21, 2025
 # File description: Processes NLCD .tif files to
 # Extract landscape metrics from it, county by county
 # for as many years as wanted
