@@ -5,6 +5,8 @@ date: "`r Sys.Date()`"
 output: html_document
 ---
 
+# Largely old file, may be kept, otherwise keep separate file system going for cleanliness. 
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
@@ -24,6 +26,7 @@ library(scales) # labels = comma
 # fitting distributions and analyzing models
 library(fitdistrplus) # fitting different distributions
 library(glmmTMB) # For zero-inflated gamma/lognormal models
+library(lme4) # for mixed effects models ####################
 library(AICcmodavg) # AIC table with different candidate models
 library(DHARMa) # For goodness of fit analysis of glmmTMB models. 
 library(spdep) # Polygon neighbors
@@ -31,7 +34,6 @@ library(car) # partial-residual plots
 library(visreg) # better partial-residual plots
 library(corrplot) # correlation plots
 library(MuMIn) # glmm r squared
-
 
 # loadedNamespaces() # loaded packages
 
@@ -122,10 +124,10 @@ nymph_stats <- nymphs_density %>%
   mutate(nymphs_lag_1 = dplyr::lag(Nymphs_Ha, 1)) %>%
   # mutate(Rt_p1  = (log(lead(Nymphs_Ha) + 1) - log(Nymphs_Ha + 1)) ) %>%
   # mutate(Rt_p2 = (log(lead(Nymphs_Ha, 2) + 1) - log(Nymphs_Ha + 1)) ) %>% # THIS IS LIFE HISTORY INFORMED
-  mutate(Year = format(as.Date(Year, format="%Y-%m-%d"),"%Y"))%>% # Undo date conversion to remove false doy
+  mutate(Year = format(as.Date(Year, format="%Y-%m-%d"),"%Y")) #%>% # Undo date conversion to remove false doy
   ## TESTING QUADRATIC EFFECTS
-  mutate(nymphs22 = nymphs_lag_2^2) %>%
-  mutate(nymphs12 = nymphs_lag_1^2)
+  # mutate(nymphs22 = nymphs_lag_2^2) %>%
+  # mutate(nymphs12 = nymphs_lag_1^2)
 
 # rename some columns, convert fips to state names
 degree_process <- degree_days %>%
@@ -142,22 +144,9 @@ model_data <- merge(nymph_stats, degree_process)
 model_data <- merge(model_data, degree_obs)
 model_data <- merge(model_data, edge_density)
 model_data <- merge(model_data, percent_deciduous)
-model_data <- merge(model_data, min_snow_temps)
-model_data <- merge(model_data, VPD)
-# model_data <- merge(model_data, VPD_larvae)
-# model_data <- merge(model_data, VPD_nymphs)
-# model_data <- merge(model_data, degree_spring)
-model_data <- merge(model_data, counties, by = c("State_Name", "County"))
-# model_data <- merge(model_data, decid_mean_patch_size)
-# model_data <- merge(model_data, percent_forest)
+model_data <- merge(model_data, VPD) # moved this here too (see next comment)
 
-model_data <- subset(model_data, select = c(STATEFP.x, State_Name, County, Year, Nymphs_Ha, nymphs_lag_2, nymphs_lag_1, Cumulative_DD, CDD_obs, edge_density, pct_deciduous, tmin_winter, VPD_days, geometry.y, COUNTYFP.x, nymphs12, nymphs22))
-
-colnames(model_data)[colnames(model_data) == "geometry.y"] <- "geometry"
-colnames(model_data)[colnames(model_data) == "COUNTYFP.x"] <- "COUNTYFP"
-colnames(model_data)[colnames(model_data) == "STATEFP.x"] <- "STATEFP"
-
-
+# lagged variables should be calculated here else a few points get trimmed. 
 model_data <- model_data %>%
   arrange(State_Name, County, Year) %>%
   group_by(State_Name, County) %>%
@@ -167,6 +156,32 @@ model_data <- model_data %>%
   mutate(VPD_2 = dplyr::lag(VPD_days, 2) ) # %>%
   # mutate(VPD_larv = lag(VPD_larvae, 1)) %>%
   # mutate(VPD_nymph = lag(VPD_nymphs, 2))
+
+model_data <- merge(model_data, min_snow_temps)
+# model_data <- merge(model_data, VPD)
+# model_data <- merge(model_data, VPD_larvae)
+# model_data <- merge(model_data, VPD_nymphs)
+# model_data <- merge(model_data, degree_spring)
+model_data <- merge(model_data, counties, by = c("State_Name", "County"))
+# model_data <- merge(model_data, decid_mean_patch_size)
+# model_data <- merge(model_data, percent_forest)
+
+model_data <- subset(model_data, select = c(STATEFP.x, State_Name, County, Year, Nymphs_Ha, nymphs_lag_2, nymphs_lag_1, Cumulative_DD, CDD_obs, edge_density, pct_deciduous, tmin_winter, VPD_days, geometry.y, COUNTYFP.x, CDD_1, CDD_2, VPD_1, VPD_2))
+
+colnames(model_data)[colnames(model_data) == "geometry.y"] <- "geometry"
+colnames(model_data)[colnames(model_data) == "COUNTYFP.x"] <- "COUNTYFP"
+colnames(model_data)[colnames(model_data) == "STATEFP.x"] <- "STATEFP"
+
+
+# model_data <- model_data %>%
+#   arrange(State_Name, County, Year) %>%
+#   group_by(State_Name, County) %>%
+#   mutate(CDD_1 = dplyr::lag(Cumulative_DD, 1) ) %>%
+#   mutate(CDD_2 = dplyr::lag(Cumulative_DD, 2) ) %>%
+#   mutate(VPD_1 = dplyr::lag(VPD_days, 1) ) %>%
+#   mutate(VPD_2 = dplyr::lag(VPD_days, 2) ) # %>%
+#   # mutate(VPD_larv = lag(VPD_larvae, 1)) %>%
+#   # mutate(VPD_nymph = lag(VPD_nymphs, 2))
 
 lats <- vector(mode = "numeric", length = length(model_data[, 1]))
 
@@ -209,6 +224,7 @@ legend(x = 0, y = 9.3, legend = c("Nymph abundance in year t-1", "Nymph abundanc
 dev.off()
 ```
 
+
 ```{r}
 nymphs_zero <- model_data$Nymphs_Ha
 nymphs_2_zero <- model_data$nymphs_lag_2
@@ -231,6 +247,22 @@ text(x = log(137.6), y = -0.8, "K", xpd = NA, cex = 0.8, col = "red")
 dev.off()
 ```
 
+```{r}
+m1 <- lm(log(nymphs_zero + 1) ~ log(nymphs_1_zero + 1))
+m2 <- lm(log(nymphs_zero + 1) ~ log(nymphs_2_zero + 1))
+nymphs_t1 <- summary.lm(m1)
+nymphs_t2 <- summary.lm(m2)
+
+# test that slope differs from 1. 
+t_stat_t1 <- (1 - nymphs_t1$coefficients[2,1])/nymphs_t1$coefficients[2,2]
+t_stat_t2 <- (1 - nymphs_t2$coefficients[2,1])/nymphs_t2$coefficients[2,2]
+
+# two-tailed t-test
+p_t1 <- 2 * pt(abs(t_stat_t1), df = df.residual(m1), lower.tail = F)
+p_t2 <- 2 * pt(abs(t_stat_t2), df = df.residual(m2), lower.tail = F)
+p_t1
+p_t2
+```
 
 #### Plot Climate/Environmental variables (maps)
 
@@ -268,6 +300,11 @@ ggsave(filename = "Figures/VPD_days.png", dpi = 400)
 
 
 ### - Setting Up Model Data and Variable Names
+
+```{r}
+median(test_dat$observed_nymphs)
+```
+
 
 ```{r}
 test_dat <- model_data %>%
@@ -327,10 +364,12 @@ x.pois_teo <- rpois(n=length(test_dat$observed_nymphs)*100, lambda = 263.4554455
 x.nb_teo <- rnbinom(n=length(test_dat$observed_nymphs), size = size.fit,  mu = mu.fit)
 
 ## QQ Plots show that the gamma distribution fits better using estimated parameters or fit parameters
-qqplot(x.lnorm_teo,test_dat$observed_nymphs,main="QQ-plot distr. lnorm",
+png(filename = "Figures/lnorm_dist.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+qqplot(x.lnorm_teo,test_dat$observed_nymphs,main="QQ-plot Lognormal Distribution",
        xlim = c(0, 5000), ylim = c(0, 5000),
        xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
 abline(0,1) ## a 45-degree reference line is plotted
+dev.off()
 
 qqplot(x.gamma_teo,test_dat$observed_nymphs,main="QQ-plot distr. gamma",
        xlim = c(0, 5000), ylim = c(0, 5000),
@@ -342,10 +381,12 @@ qqplot(x.pois_teo,test_dat$observed_nymphs,main="QQ-plot distr. poisson",
        xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
 abline(0,1)
 
-qqplot(x.nb_teo,test_dat$observed_nymphs,main="QQ-plot distr. Negative Binomial",
+png(filename = "Figures/nb_dist.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+qqplot(x.nb_teo,test_dat$observed_nymphs,main="QQ-plot Negative Binomial Distribution",
        xlim = c(0, 5000), ylim = c(0, 5000),
        xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
 abline(0,1)
+dev.off()
 
 # Lnormal is the better distribution when fit by AIC and logLik
 fit.gam <- fitdistr(test_dat$observed_nymphs[test_dat$observed_nymphs > 0],"gamma")
@@ -954,6 +995,8 @@ test_dat.rounded <- test_dat %>%
   mutate(nymphs_1 = round(nymphs_1)) %>%
   mutate(nymphs_2 = round(nymphs_2)) %>%
   mutate(mean_nymphs = round(mean_nymphs))
+  
+  #mutate_at(c('mean_nymphs', 'nymphs_1', 'nymphs_2', 'DD', 'DD_1', 'DD_2', 'min_temps', 'ed', 'pc', 'VPDef', 'VPDef_1', 'VPDef_2'), ~(scale(.) %>% as.vector))
 
 model_1n <- glm.nb(observed_nymphs ~ 1,
                     
@@ -1006,20 +1049,19 @@ model_10n <- glm.nb(observed_nymphs ~
 model_11n <- glm.nb(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape.
                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc,
-                    
                     data = test_dat.rounded)
 
-model_11n.1 <- glm.nb(observed_nymphs ~
-                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape.
-                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed,
-                    
-                    data = test_dat.rounded)
+# model_11n.1 <- glm.nb(observed_nymphs ~
+#                     DD_1 + VPDef # Density dep, climate, and landscape.
+#                     ,
+#                     data = test_dat.rounded)
 
-model_11n.2 <- glm.nb(observed_nymphs ~
+model_11n.2 <- glmer.nb(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape.
-                    min_temps + VPDef + VPDef_1 + VPDef_2 + pc,
-                    
-                    data = test_dat.rounded)
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc + # Density dep, climate, and landscape.
+                    (1|State_Name/County), # random effects
+                    data = test_dat.rounded,
+                    control = glmerControl(optimizer = "nloptwrap", optCtrl = list(maxfun = 100000)))
 
 
 model_12n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
@@ -1054,8 +1096,10 @@ nb_mod.names <- c("model_1n", "model_2n", "model_3n", "model_4n",
                   "model_13n", "model_14n", "model_15n") #, "model_11n.1", "model_11n.2")
 
 #calculate AIC of each model
-AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names, sort = TRUE)
+AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names, sort = T) # sort for not sorting for manuscript table
 AIC_c
+
+vif(model_11n)
 
 # AIC(model_10g) - AIC(model_10n)
 
@@ -1395,20 +1439,26 @@ AIC_c
 ## Summarize Selected Model
 ```{r}
 summary(model_11n)
+# summary(model_11n.2)
 
-r.squaredGLMM(model_11n)
+# library(effectsize)
+# library(pscl)
+# interpret_r2(0.04423411, )
+# 
+# r.squaredGLMM(model_11n)
 
 with(summary(model_11n), 1 - deviance/null.deviance) # cohen R squared R2l
 
-1 - (logLik(model_11n)/(logLik(model_1n))) # mcfadden (allegedly it is going to be smaller)
+# pR2(model_11n)['McFadden']
+
+# 1 - (logLik(model_11n)/(logLik(model_1n))) # mcfadden (allegedly it is going to be smaller)
 # https://stats.stackexchange.com/questions/82105/mcfaddens-pseudo-r2-interpretation
 # 0.2-0.4 mcfadden is EXCELLENT
 
 # pR2(model_11n)
-
 ```
 
-### Incident rate ratios
+## Incident rate ratios
 
 ```{r}
 est_negbin <- cbind(Est_nbin = coef(model_11n), confint(model_11n))
@@ -1825,23 +1875,23 @@ axis(4, at = log(2^seq(2, 11, 2)), labels = 2^seq(2, 11, 2), las = 1)
 
 ```{r}
 dd1_env <- dd1_partial$fit$DD_1
-dd1_nym <- dd1_partial$fit$visregFit
+dd1_nym <- exp(dd1_partial$fit$visregFit)
 dd_env <- dd_partial$fit$DD
-dd_nym <- dd_partial$fit$visregFit
+dd_nym <- exp(dd_partial$fit$visregFit)
 dd2_env <- dd2_partial$fit$DD_2
-dd2_nym <- dd2_partial$fit$visregFit
+dd2_nym <- exp(dd2_partial$fit$visregFit)
 vpdef_env <- vpdef_partial$fit$VPDef
-vpdef_nym <- vpdef_partial$fit$visregFit
+vpdef_nym <- exp(vpdef_partial$fit$visregFit)
 vpdef1_env <- vpdef1_partial$fit$VPDef_1
-vpdef1_nym <- vpdef1_partial$fit$visregFit
+vpdef1_nym <- exp(vpdef1_partial$fit$visregFit)
 vpdef2_env <- vpdef2_partial$fit$VPDef_2
-vpdef2_nym <- vpdef2_partial$fit$visregFit
+vpdef2_nym <- exp(vpdef2_partial$fit$visregFit)
 min_temps_env <- min_temps_partial$fit$min_temps
-min_temps_nym <- min_temps_partial$fit$visregFit
+min_temps_nym <- exp(min_temps_partial$fit$visregFit)
 ed_env <- ed_partial$fit$ed
-ed_nym <- ed_partial$fit$visregFit
+ed_nym <- exp(ed_partial$fit$visregFit)
 pc_env <- pc_partial$fit$pc
-pc_nym <- pc_partial$fit$visregFit
+pc_nym <- exp(pc_partial$fit$visregFit)
 
 
 prediction_ranges <- data.frame(dd1_env, dd1_nym,
@@ -1869,26 +1919,26 @@ cntys <- counties(c("Massachusetts", "Rhode Island", "Vermont", "New York", "Mai
 cntys$STATEFP <- as.integer(cntys$STATEFP)
 cntys$COUNTYFP <- as.integer(cntys$COUNTYFP)
 
-m10_data <- test_dat
+m11_data <- test_dat
 
 # residuals are in log-space. 
-true_m10_residuals <- exp(log(model_11n$fitted.values) + model_11n$residuals) - model_11n$fitted.values
-m10_data$true_residuals <- true_m10_residuals # residuals(model_11n)
-m10_data$residuals <- residuals(model_11n)
+true_m11_residuals <- exp(log(model_11n$fitted.values) + model_11n$residuals) - model_11n$fitted.values
+m11_data$true_residuals <- true_m11_residuals # residuals(model_11n)
+m11_data$residuals <- residuals(model_11n)
 
 # average residuals by county
-m10_data_res <- aggregate(residuals ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
-m10_data_trueres <- aggregate(true_residuals ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
+m11_data_res <- aggregate(residuals ~ State_Name + County + COUNTYFP, data = m11_data, FUN = mean)
+m11_data_trueres <- aggregate(true_residuals ~ State_Name + County + COUNTYFP, data = m11_data, FUN = mean)
 
 colnames(cntys)[colnames(cntys) == 'STATE_NAME'] <- 'State_Name'
 
-m10_data <- merge(cntys, m10_data_res, by=c("State_Name", "COUNTYFP"))
-m10_data <- merge(m10_data, m10_data_trueres, by=c("State_Name", "COUNTYFP"))
+m11_data <- merge(cntys, m11_data_res, by=c("State_Name", "COUNTYFP"))
+m11_data <- merge(m11_data, m11_data_trueres, by=c("State_Name", "COUNTYFP"))
 ```
 
 ```{r}
 # plot average residuals
-m10_residuals <- ggplot(data = m10_data) +
+m11_residuals <- ggplot(data = m11_data) +
   geom_sf(data = cntys, fill = "white")+
   scale_x_continuous(breaks = c(-80, -75, -68)) +
   scale_y_continuous(breaks = c(41, 44, 47)) +
@@ -1898,7 +1948,7 @@ m10_residuals <- ggplot(data = m10_data) +
                        option = "D", direction = 1) +
   theme_tufte(base_size = 12) #+ 
   # theme(legend.position = "none") # cut legend out for making sure maps are same size 
-m10_residuals
+m11_residuals
 ggsave(filename = "Figures/mean_residual.png", dpi = 500,
 width = 6, units = "in")
 ```
@@ -1906,30 +1956,30 @@ width = 6, units = "in")
 
 ```{r}
 # calculate MSE from residuals
-RMSE_m10 <- function(x) {
+RMSE_m11 <- function(x) {
   x <- as.numeric(x)
   return(sqrt(sum(x^2)/length(x)))
 }
 
-SSE_m10 <- function(x) {
+SSE_m11 <- function(x) {
   x <- as.numeric(x)
   return(sum(x^2))
 }
 
-stat_dat <- test_dat[ind_10, ] # datframe to calc statistics on
-stat_dat$stat <- true_m10_residuals # resid(model_11n) # This column will become the MSE once it is calculated
+stat_dat <- test_dat # datframe to calc statistics on
+stat_dat$stat <- true_m11_residuals # resid(model_11n) # This column will become the MSE once it is calculated
 # Calculate MSE per county
-RMSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = RMSE_m10)
-SSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = SSE_m10)
+RMSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = RMSE_m11)
+SSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = SSE_m11)
 
-m10_data$RMSE <- RMSE_data$stat
-m10_data$SSE <- SSE_data$stat
+m11_data$RMSE <- RMSE_data$stat
+m11_data$SSE <- SSE_data$stat
 ```
 
 
 ```{r}
 # plot MSE by county
-m10_rmse <- ggplot(data = m10_data) +
+m11_rmse <- ggplot(data = m11_data) +
   geom_sf(data = cntys, fill = "white")+
   scale_x_continuous(breaks = c(-80, -75, -68)) +
   scale_y_continuous(breaks = c(41, 44, 47)) +
@@ -1938,7 +1988,7 @@ m10_rmse <- ggplot(data = m10_data) +
   theme_tufte(base_size = 12) #+ 
   # theme(legend.position = "none") # +
   # theme(axis.text.y=element_blank())
-m10_rmse
+m11_rmse
 ggsave(filename = "Figures/root_MSE.png", dpi = 500,
        width = 6, units = "in")
 ```
@@ -1946,7 +1996,7 @@ ggsave(filename = "Figures/root_MSE.png", dpi = 500,
 ### Spatial autocorrelation in RMSE and Mean Residuals (probably cancel this for DHARMa spat.res function)
 
 ```{r}
-spatial_stats <- m10_data
+spatial_stats <- m11_data
 # plot((spatial_stats$geometry))
 
 polygons <- spatial_stats$geometry
@@ -1982,7 +2032,10 @@ simulationOutput <- simulateResiduals(fittedModel = model_11n, plot = F)
 
 ### Plot Scaled Residuals
 ```{r}
-plot(simulationOutput)
+# plot(simulationOutput)
+png(filename = "Figures/dharma_residuals.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+plotQQunif(simulationOutput, col = "grey25", main = "", lwd = 0.5)
+dev.off()
 ```
 
 ### Goodness of Fit test for dispersion
@@ -2453,11 +2506,21 @@ cor.mat <- cor(corr.data[, c("nymphs", "nymphs_1", "nymphs_2",
                              "min_temps",
                              "ed", "pc"
                         )], use = "complete.obs")
-corrplot(cor.mat, method = "ellipse", type = "upper")
+corrplot(cor.mat, method = "ellipse", type = "upper", diag = F)
 # dev.off()
 
 
 # Nymphs_Ha + nymphs_lag_1 + nymphs_lag_2 + tmin_winter + CDD_1 + CDD_2 + VPD_larvae + VPD_nymphs + CDD_Spring + Cumulative_DD
+
+# trying something
+library("PerformanceAnalytics")
+
+chart.Correlation(corr.data[, c("nymphs", "nymphs_1", "nymphs_2",
+                             "DD", "DD_1", "DD_2",
+                             "VPDef", "VPDef_1", "VPDef_2",
+                             "min_temps",
+                             "ed", "pc"
+                        )], histogram=F, pch='·', use = "complete.obs")
 
 ```
 

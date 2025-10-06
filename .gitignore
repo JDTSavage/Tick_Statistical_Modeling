@@ -1,8 +1,12 @@
 # Temp-Data not associated with project
 temp_data/
+Archive/
+data/archive/
+Figures/OLD_Figs/
+
 
 # Land cover shapefile
-/Annual_NLCD_LndCov_2000_CU_C1V0.tif
+data/Annual_NLCD_LndCov_2000_CU_C1V0.tif
 
 # History files
 .Rhistory

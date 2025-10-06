@@ -231,6 +231,9 @@ summary.lm(full_year_model_landscape)
 # Models
 
 ```{r}
+
+model_0 <- lm(pathogen ~ 1, data = test_dat) 
+
 model_1 <- lm(pathogen ~ mean_np, data = test_dat) 
 
 model_2 <- lm(pathogen ~ log(mean_nymphs), data = test_dat) 
@@ -277,12 +280,12 @@ model_17 <- lm(pathogen ~ mean_np + pathogen_1, data = test_dat) # Lag two varia
 # could do lag 2 variables
 
 #define list of models
-models <- list(model_1, model_2, model_3, model_4, model_5, model_6,
+models <- list(model_0, model_1, model_2, model_3, model_4, model_5, model_6,
                model_7, model_8, model_9, model_10, model_11,
                model_12, model_13, model_14, model_15, model_16, model_17)
 
 #specify model names
-mod.names <- c("model_1", "model_2", "model_3", "model_4", "model_5", "model_6",
+mod.names <- c("model_0", "model_1", "model_2", "model_3", "model_4", "model_5", "model_6",
                "model_7", "model_8", "model_9", "model_10", "model_11",
                "model_12", "model_13", "model_14", "model_15", "model_16", "model_17")
 

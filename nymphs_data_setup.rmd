@@ -1,0 +1,314 @@
+---
+title: "Nymph data setup"
+author: "Joseph Savage"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+# Run this code to set up the data for running any code to produce models, plots, and figures as seen in the manuscript. 
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, include=FALSE,echo=FALSE}
+# Packages
+library(dplyr)
+library(tidyr)
+library(padr) # pads dates to fill in missing drag records on some locations with lots of years
+library(cdlTools) # FIPS code converter
+library(tigris) # counties shapefile access
+# plotting
+library(ggplot2)
+library(ggpubr)
+library(ggthemes)
+library(scales) # labels = comma 
+# fitting distributions and analyzing models
+library(fitdistrplus) # fitting different distributions
+library(glmmTMB) # For zero-inflated gamma/lognormal models
+library(lme4) # for mixed effects models ####################
+library(AICcmodavg) # AIC table with different candidate models
+library(DHARMa) # For goodness of fit analysis of glmmTMB models. 
+library(spdep) # Polygon neighbors
+library(car) # partial-residual plots 
+library(visreg) # better partial-residual plots
+library(corrplot) # correlation plots
+library(MuMIn) # glmm r squared
+
+# loadedNamespaces() # loaded packages
+
+# Packages Deprecated by finalized code (Delete before publication)
+# library(sandwich)
+# library(msm)
+# library(MASS)
+# library(tseries)
+# library(sf)
+# library(spdep)
+# library(raster)
+# library(MuMIn) # AIC Dredge
+# library(sjPlot) # for printing model summary tables
+# library(PearsonDS) # pearson distributions (type 1 = modified beta)
+# library(fBasics)
+```
+
+
+### Load data
+
+```{r}
+## Tick population data, county level, adults and nymphs, densities and pathogen prevalence
+# adults_density <- na.omit(read.csv(file = "data/All_A.csv"))
+
+# nymphs_density <- na.omit(read.csv(file = "data/All_A.csv"))
+# colnames(nymphs_density)[colnames(nymphs_density) == 'Adults_Ha'] <- 'Nymphs_Ha'
+
+#adults_pathogens <- na.omit(read.csv(file = "data/All_AP.csv"))
+nymphs_density <- na.omit(read.csv(file = "data/All_N.csv")) ### TRUE NYMPHS
+
+# nymphs_density <- na.omit(read.csv(file = "data/All_NP.csv"))
+# colnames(nymphs_density)[colnames(nymphs_density) == 'Bburgdorferi'] <- 'Nymphs_Ha'
+# colnames(nymphs_density)[colnames(nymphs_density) == 'State'] <- 'State_Name'
+
+#nymphs_pathogens <- na.omit(read.csv(file = "data/All_NP.csv"))
+
+## Environmental data
+# degree days from daymet
+degree_days <- read.csv(file = "data/CDD_counties.csv")
+# degree_spring <- read.csv(file = "data/CDD_Spring.csv")
+degree_obs <- read.csv(file = "data/CDD_obs_season_counties.csv") # trimmed to end of observation period to allign with data
+
+# landscape metrics
+percent_deciduous <- read.csv(file = "data/pct_deciduous_NE.csv")
+
+edge_density <- read.csv(file = "data/edge_density_NE.csv")
+
+# broader test variables for landscape. Not needed. 
+# decid_mean_patch_size <- read.csv("decid_mean_patch_size.csv") 
+# percent_forest <- read.csv("pct_forest_NE.csv")
+
+# percent_deciduous <- read.csv("/media/jdtsavage22/Research/Landscape_Metrics/pct_deciduous.csv")
+# 
+# edge_density <- read.csv("/media/jdtsavage22/Research/Landscape_Metrics/edge_density.csv")
+
+# MODIS minimum snowcover minimum temps. 
+min_snow_temps <- read.csv(file = "data/tmins_counties.csv")
+# min_snow_temps <- read.csv("/media/jdtsavage22/Research/MODIS/tmins_counties.csv")
+
+# Vapor Pressure Deficit calculated from Daymet
+VPD <- read.csv(file = "data/VPD_days_counties.csv")
+# colnames(VPD)[colnames(VPD) == 'VPD_larvae'] <- 'VPD_days'
+
+# VPD_larvae <- read.csv("VPD_larvae_newest.csv")
+# VPD_nymphs <- read.csv("VPD_nymphs.csv")
+
+
+# county shapefile
+counties <- read_sf("data/cb_2016_us_county_20m_WithCDLArea.shp")
+```
+
+### Merge environmental data and extract lagged variables by county
+
+```{r}
+# With nymphs
+# Group by year and county? Need to get Nt and Nt-1s lined up
+# lag function from dplyr comes into play here, new function for the arsenal
+# Growth rate depends on prior nymph generation. Rt = log(Nt+2/Nt)
+
+nymph_stats <- nymphs_density %>%
+  mutate(Year = as.Date(as.character(Year), format = "%Y")) %>% # adds in false doy, so remove later
+  arrange(State_Name, County, Year) %>%
+  group_by(State_Name, County) %>% 
+  pad() %>% # Pad missing collection years to prevent calculation issues with the growth rates
+  # mutate(Rt = log(Nymphs_Ha + 1) - log(lag(Nymphs_Ha + 1, 2)) ) %>%
+  # mutate(Nymphs_Ha = (Nymphs_Ha)) %>%
+  mutate(nymphs_lag_2 = dplyr::lag(Nymphs_Ha, 2) ) %>%
+  mutate(nymphs_lag_1 = dplyr::lag(Nymphs_Ha, 1)) %>%
+  # mutate(Rt_p1  = (log(lead(Nymphs_Ha) + 1) - log(Nymphs_Ha + 1)) ) %>%
+  # mutate(Rt_p2 = (log(lead(Nymphs_Ha, 2) + 1) - log(Nymphs_Ha + 1)) ) %>% # THIS IS LIFE HISTORY INFORMED
+  mutate(Year = format(as.Date(Year, format="%Y-%m-%d"),"%Y")) #%>% # Undo date conversion to remove false doy
+  ## TESTING QUADRATIC EFFECTS
+  # mutate(nymphs22 = nymphs_lag_2^2) %>%
+  # mutate(nymphs12 = nymphs_lag_1^2)
+
+# rename some columns, convert fips to state names
+degree_process <- degree_days %>%
+  mutate(State_Name = fips(STATEFP, to = "Name"))
+counties <- counties %>%
+  mutate(State_Name = fips(STATEFP, to = "Name"))
+colnames(counties)[colnames(counties) == 'NAME'] <- 'County'
+colnames(degree_process)[colnames(degree_process) == 'NAME'] <- 'County'
+# colnames(degree_spring)[colnames(degree_spring) == "Cumulative_DD"] <- "CDD_Spring"
+# colnames(VPD_nymphs)[colnames(VPD_nymphs) == "VPD_larvae"] <- "VPD_nymphs"
+
+# merge into dataset to do stats on
+model_data <- merge(nymph_stats, degree_process)
+model_data <- merge(model_data, degree_obs)
+model_data <- merge(model_data, edge_density)
+model_data <- merge(model_data, percent_deciduous)
+model_data <- merge(model_data, VPD) # moved this here too (see next comment)
+
+# lagged variables should be calculated here else a few points get trimmed. 
+model_data <- model_data %>%
+  arrange(State_Name, County, Year) %>%
+  group_by(State_Name, County) %>%
+  mutate(CDD_1 = dplyr::lag(Cumulative_DD, 1) ) %>%
+  mutate(CDD_2 = dplyr::lag(Cumulative_DD, 2) ) %>%
+  mutate(VPD_1 = dplyr::lag(VPD_days, 1) ) %>%
+  mutate(VPD_2 = dplyr::lag(VPD_days, 2) ) # %>%
+  # mutate(VPD_larv = lag(VPD_larvae, 1)) %>%
+  # mutate(VPD_nymph = lag(VPD_nymphs, 2))
+
+model_data <- merge(model_data, min_snow_temps)
+# model_data <- merge(model_data, VPD)
+# model_data <- merge(model_data, VPD_larvae)
+# model_data <- merge(model_data, VPD_nymphs)
+# model_data <- merge(model_data, degree_spring)
+model_data <- merge(model_data, counties, by = c("State_Name", "County"))
+# model_data <- merge(model_data, decid_mean_patch_size)
+# model_data <- merge(model_data, percent_forest)
+
+model_data <- subset(model_data, select = c(STATEFP.x, State_Name, County, Year, Nymphs_Ha, nymphs_lag_2, nymphs_lag_1, Cumulative_DD, CDD_obs, edge_density, pct_deciduous, tmin_winter, VPD_days, geometry.y, COUNTYFP.x, CDD_1, CDD_2, VPD_1, VPD_2))
+
+colnames(model_data)[colnames(model_data) == "geometry.y"] <- "geometry"
+colnames(model_data)[colnames(model_data) == "COUNTYFP.x"] <- "COUNTYFP"
+colnames(model_data)[colnames(model_data) == "STATEFP.x"] <- "STATEFP"
+
+
+# model_data <- model_data %>%
+#   arrange(State_Name, County, Year) %>%
+#   group_by(State_Name, County) %>%
+#   mutate(CDD_1 = dplyr::lag(Cumulative_DD, 1) ) %>%
+#   mutate(CDD_2 = dplyr::lag(Cumulative_DD, 2) ) %>%
+#   mutate(VPD_1 = dplyr::lag(VPD_days, 1) ) %>%
+#   mutate(VPD_2 = dplyr::lag(VPD_days, 2) ) # %>%
+#   # mutate(VPD_larv = lag(VPD_larvae, 1)) %>%
+#   # mutate(VPD_nymph = lag(VPD_nymphs, 2))
+
+lats <- vector(mode = "numeric", length = length(model_data[, 1]))
+
+for (i in 1:length(model_data[, 1])) {
+  lats[i] <- st_centroid(model_data$geometry[i])[[1]][2]
+}
+
+model_data$county_lats <- lats
+
+# pad() # Pad missing collection years to prevent calculation issues with the growth rates
+
+# I don't believe the NY data of 12k ticks per hectare for Orange county 2021. 
+# model_data[model_data$County == "Orange" & model_data$Year == 2021, ]$Nymphs_Ha <- NA
+
+# testing the impact on models of PC being in % rather than decimal:
+
+model_data$pct_deciduous <- model_data$pct_deciduous * 100
+# model_data$pct_forest <- model_data$pct_forest * 100
+
+```
+
+### - Setting Up Model Data and Variable Names
+
+```{r}
+test_dat <- model_data %>%
+  group_by(State_Name, County) %>%
+  drop_na()
+
+# calculate mean nymphs per county for test model
+mean_nymph <- model_data %>%
+  aggregate(Nymphs_Ha ~ State_Name + County, mean)
+median_nymph <- model_data %>%
+  aggregate(Nymphs_Ha ~ State_Name + County, median)
+colnames(mean_nymph)[colnames(mean_nymph) == 'Nymphs_Ha'] <- 'mean_nymphs'
+colnames(median_nymph)[colnames(median_nymph) == 'Nymphs_Ha'] <- 'median_nymphs'
+
+test_dat <- merge(x = test_dat, y = mean_nymph, by = c("State_Name", "County"), all.x=TRUE)
+test_dat <- merge(x = test_dat, y = median_nymph, by = c("State_Name", "County"), all.x=TRUE)
+
+colnames(test_dat)[colnames(test_dat) == "Nymphs_Ha"] <- "observed_nymphs"
+colnames(test_dat)[colnames(test_dat) == "mean_nymphs"] <- "mean_nymphs"
+colnames(test_dat)[colnames(test_dat) == "median_nymphs"] <- "median_nymphs"
+colnames(test_dat)[colnames(test_dat) == "nymphs_lag_2"] <- "nymphs_2"
+colnames(test_dat)[colnames(test_dat) == "nymphs_lag_1"] <- "nymphs_1"
+colnames(test_dat)[colnames(test_dat) == "CDD_obs"] <- "DD"
+colnames(test_dat)[colnames(test_dat) == "CDD_1"] <- "DD_1"
+colnames(test_dat)[colnames(test_dat) == "CDD_2"] <- "DD_2"
+colnames(test_dat)[colnames(test_dat) == "tmin_winter"] <- "min_temps"
+colnames(test_dat)[colnames(test_dat) == "edge_density"] <- "ed"
+colnames(test_dat)[colnames(test_dat) == "pct_deciduous"] <- "pc"
+# colnames(test_dat)[colnames(test_dat) == "pct_forest"] <- "pf"
+colnames(test_dat)[colnames(test_dat) == "VPD_days"] <- "VPDef"
+colnames(test_dat)[colnames(test_dat) == "VPD_1"] <- "VPDef_1"
+colnames(test_dat)[colnames(test_dat) == "VPD_2"] <- "VPDef_2"
+```
+
+
+### Fitting distributions
+
+```{r}
+# estimated distribution parameters
+med.gam <- mean(test_dat$observed_nymphs) ## sample mean
+var.gam <- var(test_dat$observed_nymphs) ## sample variance
+l.est <- med.gam/var.gam ## lambda estimate (corresponds to rate)
+a.est <- ((med.gam)^2)/var.gam ## alfa estimate
+
+meanlog <- 4.83
+sdlog <- 1.4
+
+# Fit parameters for gamma
+a.est <- 0.7459154660
+l.est <- 0.0026493714
+
+# Fit parameters for lnorm
+meanlog <- 4.83756960
+sdlog <- 1.40148838
+
+# fit parameters for negative binomial
+size.fit = 0.53928089
+mu.fit = 263.45544554
+
+# length * 100 to ensure consistent theoretical quantiles.
+x.lnorm_teo<-rlnorm(n=length(test_dat$observed_nymphs)*100,meanlog = meanlog, sdlog = sdlog) 
+x.gamma_teo<-rgamma(n=length(test_dat$observed_nymphs)*100,shape = a.est, rate = l.est)
+x.pois_teo <- rpois(n=length(test_dat$observed_nymphs)*100, lambda = 263.4554455)
+x.nb_teo <- rnbinom(n=length(test_dat$observed_nymphs), size = size.fit,  mu = mu.fit)
+
+## QQ Plots show that the gamma distribution fits better using estimated parameters or fit parameters
+# png(filename = "Figures/lnorm_dist.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+qqplot(x.lnorm_teo,test_dat$observed_nymphs,main="QQ-plot Lognormal Distribution",
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
+abline(0,1) ## a 45-degree reference line is plotted
+# dev.off()
+
+qqplot(x.gamma_teo,test_dat$observed_nymphs,main="QQ-plot distr. gamma",
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
+abline(0,1)
+
+qqplot(x.pois_teo,test_dat$observed_nymphs,main="QQ-plot distr. poisson",
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
+abline(0,1)
+
+# png(filename = "Figures/nb_dist.png", bg = "white",  res = 400, width = 200*16, height = 200*10)
+qqplot(x.nb_teo,test_dat$observed_nymphs,main="QQ-plot Negative Binomial Distribution",
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "Data Quantiles") ## QQ-plot
+abline(0,1)
+# dev.off()
+
+# Lnormal is the better distribution when fit by AIC and logLik
+fit.gam <- fitdistr(test_dat$observed_nymphs[test_dat$observed_nymphs > 0],"gamma")
+fit.lnorm <- fitdistr(test_dat$observed_nymphs[test_dat$observed_nymphs > 0],"lognormal")
+fit.pois <- fitdistr(round(test_dat$observed_nymphs),"poisson")
+fit.nb <- fitdistr(round(test_dat$observed_nymphs),"negative binomial")
+
+logLik(fit.gam)
+logLik(fit.lnorm)
+logLik(fit.pois)
+logLik(fit.nb)
+
+AIC(fit.gam)
+AIC(fit.lnorm)
+AIC(fit.pois)
+AIC(fit.nb)
+```
+

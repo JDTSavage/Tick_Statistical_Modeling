@@ -1,0 +1,147 @@
+---
+title: "Nymph model selection"
+author: "Joseph Savage"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+# Run this markdown script to fit models of nymph abundance and 
+# select between them using AICc
+
+# set up dataframe for models
+```{r}
+test_dat.rounded <- test_dat %>%
+  mutate(observed_nymphs = round(observed_nymphs)) %>%
+  mutate(nymphs_1 = round(nymphs_1)) %>%
+  mutate(nymphs_2 = round(nymphs_2)) %>%
+  mutate(mean_nymphs = round(mean_nymphs)) %>%
+  mutate(median_nymphs = round(median_nymphs))
+  
+# code for z-score standardization  
+#mutate_at(c('mean_nymphs', 'nymphs_1', 'nymphs_2', 'DD', 'DD_1', 'DD_2', 'min_temps', 'ed', 'pc', 'VPDef', 'VPDef_1', 'VPDef_2'), ~(scale(.) %>% as.vector))
+
+```
+
+# fit candidate models and make AICc table
+```{r}
+model_0n <- glm.nb(observed_nymphs ~ 1,
+                    data = test_dat.rounded)
+
+model_1n <- glm.nb(observed_nymphs ~ mean_nymphs,
+                    data = test_dat.rounded)
+
+model_1n.2 <- glm.nb(observed_nymphs ~ median_nymphs,
+                    data = test_dat.rounded)
+
+model_2n <- glm.nb(observed_nymphs ~ nymphs_2,
+                    data = test_dat.rounded)
+
+model_3n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2,
+                    data = test_dat.rounded) 
+
+model_4n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+                DD_2,
+                    data = test_dat.rounded)
+
+model_5n <- glm.nb(observed_nymphs ~ ed + pc,
+                    data = test_dat.rounded)
+
+model_6n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+                DD_1 + VPDef_1 + min_temps,
+                    data = test_dat.rounded)
+
+model_7n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+                DD + VPDef,
+                    data = test_dat.rounded)
+
+model_8n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+                DD_2 +
+                VPDef + VPDef_1 + VPDef_2,
+                    data = test_dat.rounded)
+
+model_9n <- glm.nb(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD_2 + 
+                    min_temps + VPDef + VPDef_1 + VPDef_2,
+                    data = test_dat.rounded)
+
+model_10n <- glm.nb(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD_2 + 
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc,
+                    data = test_dat.rounded)
+
+# model_10n.2 <- glmer.nb(observed_nymphs ~
+#                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +
+#                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
+#                     (1|State_Name/County),
+#                     data = test_dat.rounded,
+#                     control = glmerControl(optimizer = "nloptwrap", optCtrl = list(maxfun = 100000)))
+
+model_11n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
+                DD_2 + VPDef_2 + min_temps,
+                data = test_dat.rounded)
+
+model_12n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
+                DD_1 + VPDef_1 + min_temps + ed + pc,
+                    data = test_dat.rounded)
+
+model_13n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
+                DD_2 + VPDef_2,
+                    data = test_dat.rounded) 
+
+model_14n <- glm.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+                DD_2 + VPDef_2 + ed + pc,
+                    data = test_dat.rounded)
+
+model_full <- glm.nb(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + 
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc,
+                    data = test_dat.rounded)
+
+#define list of models
+nb_models <- list(model_0n, model_1n, model_1n.2, model_2n, model_3n, model_4n,
+               model_5n, model_6n, model_7n, model_8n, 
+               model_9n, model_10n, model_11n, model_12n, 
+               model_13n, model_14n)
+#specify model names
+nb_mod.names <- c("model_0n", "model_1n", "model_1n.2", "model_2n", 
+                  "model_3n", "model_4n",
+                  "model_5n", "model_6n", "model_7n", "model_8n",
+                  "model_9n", "model_10n", "model_11n", "model_12n",
+                  "model_13n", "model_14n")
+
+#calculate AIC of each model
+AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names, sort = T) # sort for not sorting for manuscript table
+AIC_c
+```
+
+# summarize the selected model
+```{r}
+summary(model_10n) # model summary
+vif(model_10n) # variance inflation factors
+vif(model_full)
+
+with(summary(model_10n), 1 - deviance/null.deviance) # cohen R squared R2l
+```
+
+# Analyze selected model
+
+
+## Calculate incident rate ratios 
+  (percent of response change per unit of predictor)
+```{r}
+est_negbin <- cbind(Est_nbin = coef(model_10n), confint(model_10n))
+# est_logx1 <- cbind(confint(model_10), Est_logx1 = coef(model_10))
+# est_gamma <- confint(model_10g)
+# colnames(est_gamma)[colnames(est_gamma) == "Estimate"] <- "Est_gamma"
+# est_gamma <- est_gamma[-(13:24),]
+
+est_negbin <- exp(est_negbin)
+est_negbin <- est_negbin - 1
+est_negbin[-1, ]
+# exp(est_logx1)
+# exp(est_gamma)
+
+```
+
+
+
