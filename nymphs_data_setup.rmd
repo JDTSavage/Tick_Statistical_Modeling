@@ -311,4 +311,30 @@ AIC(fit.lnorm)
 AIC(fit.pois)
 AIC(fit.nb)
 ```
+# QQ plot figure
+```{r}
+png(filename = "Figures/QQ-distributions.png", bg = "white",  res = 300, width = 8, height = 16, units = "in")
+par(pty="s", mfrow = c(2, 1), mar = c(0, 5, 1, 2) + 0.2,
+    cex.lab = 1.8,
+    cex.axis = 1.5) # set plots to square, and make a two-row figure
+
+# plot 1
+qqplot(x.lnorm_teo,test_dat$observed_nymphs,,
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "", ylab = "",
+       cex = 2) ## QQ-plot
+abline(0,1) ## a 45-degree reference line is plotted
+text(x = 0, y = 5000, "a)", xpd = NA, cex = 1.8, col = "black")
+text(x = -800, y = -500, "Data Quantiles", xpd = NA, cex = 1.8, col = "black", srt = 90) # ylabel
+# plot 2
+par(mar = c(5, 5, 0, 2) + 0.2) # set margins
+qqplot(x.nb_teo,test_dat$observed_nymphs,,
+       xlim = c(0, 5000), ylim = c(0, 5000),
+       xlab = "Theoretical Quantiles", ylab = "",
+       cex = 2) ## QQ-plot
+abline(0,1)
+text(x = 0, y = 5000, "b)", xpd = NA, cex = 1.8, col = "black")
+
+dev.off()
+```
 

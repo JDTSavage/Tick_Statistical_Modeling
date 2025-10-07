@@ -27,10 +27,10 @@ test_dat.rounded <- test_dat %>%
 model_0n <- glm.nb(observed_nymphs ~ 1,
                     data = test_dat.rounded)
 
-model_1n <- glm.nb(observed_nymphs ~ mean_nymphs,
+model_1n <- glm.nb(observed_nymphs ~ median_nymphs,
                     data = test_dat.rounded)
 
-model_1n.2 <- glm.nb(observed_nymphs ~ median_nymphs,
+model_1n.2 <- glm.nb(observed_nymphs ~ mean_nymphs,
                     data = test_dat.rounded)
 
 model_2n <- glm.nb(observed_nymphs ~ nymphs_2,
@@ -110,7 +110,7 @@ nb_mod.names <- c("model_0n", "model_1n", "model_1n.2", "model_2n",
                   "model_13n", "model_14n")
 
 #calculate AIC of each model
-AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names, sort = T) # sort for not sorting for manuscript table
+AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names, sort = F) # sort for not sorting for manuscript table
 AIC_c
 ```
 
@@ -140,7 +140,6 @@ est_negbin <- est_negbin - 1
 est_negbin[-1, ]
 # exp(est_logx1)
 # exp(est_gamma)
-
 ```
 
 
