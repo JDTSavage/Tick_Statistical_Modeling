@@ -43,47 +43,47 @@ library(sjPlot) # for printing model summary tables
 # colnames(nymphs_density)[colnames(nymphs_density) == 'Adults_Ha'] <- 'Nymphs_Ha'
 
 #adults_pathogens <- na.omit(read.csv(file = "All_AP.csv"))
-nymphs_density <- na.omit(read.csv(file = "All_N.csv")) ### TRUE NYMPHS
+nymphs_density <- na.omit(read.csv(file = "data/All_N.csv")) ### TRUE NYMPHS
 
 # nymphs_density <- na.omit(read.csv(file = "All_NP.csv"))
 # colnames(nymphs_density)[colnames(nymphs_density) == 'Bburgdorferi'] <- 'Nymphs_Ha'
 # colnames(nymphs_density)[colnames(nymphs_density) == 'State'] <- 'State_Name'
 
-nymphs_pathogens <- na.omit(read.csv(file = "All_NP.csv"))
+nymphs_pathogens <- na.omit(read.csv(file = "data/All_NP.csv"))
 
 ## Environmental data
 # degree days from daymet
-degree_days <- read.csv(file = "CDD_counties.csv")
+degree_days <- read.csv(file = "data/CDD_counties.csv")
 # degree_spring <- read.csv(file = "CDD_Spring.csv")
-degree_obs <- read.csv(file = "CDD_obs_season_counties.csv") # trimmed to end of observation period to allign with data
+degree_obs <- read.csv(file = "data/CDD_obs_season_counties.csv") # trimmed to end of observation period to allign with data
 colnames(degree_obs)[colnames(degree_obs) == "Cumulative_DD"] <- "CDD_obs"
 
 # landscape metrics
-percent_deciduous <- read.csv("pct_deciduous_NE.csv")
+percent_deciduous <- read.csv("data/pct_deciduous_NE.csv")
 
-edge_density <- read.csv("edge_density_NE.csv")
+edge_density <- read.csv("data/edge_density_NE.csv")
 
-decid_mean_patch_size <- read.csv("decid_mean_patch_size.csv") 
+# decid_mean_patch_size <- read.csv("data/decid_mean_patch_size.csv") 
 
-percent_forest <- read.csv("pct_forest_NE.csv")
+# percent_forest <- read.csv("data/pct_forest_NE.csv")
 
 # percent_deciduous <- read.csv("/media/jdtsavage22/Research/Landscape_Metrics/pct_deciduous.csv")
 # 
 # edge_density <- read.csv("/media/jdtsavage22/Research/Landscape_Metrics/edge_density.csv")
 
 # MODIS minimum snowcover minimum temps. 
-min_snow_temps <- read.csv("tmins_counties.csv")
+min_snow_temps <- read.csv("data/tmins_counties.csv")
 # min_snow_temps <- read.csv("/media/jdtsavage22/Research/MODIS/tmins_counties.csv")
 
 # Vapor Pressure Deficit calculated from Daymet
-VPD <- read.csv("VPD_days_counties.csv")
+VPD <- read.csv("data/VPD_days_counties.csv")
 colnames(VPD)[colnames(VPD) == 'VPD_larvae'] <- 'VPD_days'
 
 # VPD_larvae <- read.csv("VPD_larvae.csv")
 # VPD_nymphs <- read.csv("VPD_nymphs.csv")
 
 # county shapefile
-counties <- read_sf("cb_2016_us_county_20m_WithCDLArea.shp")
+counties <- read_sf("data/cb_2016_us_county_20m_WithCDLArea.shp")
 ```
 
 ## Start with Nymphs
@@ -187,6 +187,12 @@ mean_nymph <- model_data %>%
 colnames(mean_nymph)[colnames(mean_nymph) == 'Nymphs_Ha'] <- 'mean_nymphs'
 test_dat <- merge(x = test_dat, y = mean_nymph, by = c("State_Name", "County"), all.x=TRUE)
 
+median_nymph <- model_data %>%
+  aggregate(Nymphs_Ha ~ State_Name + County, median)
+colnames(median_nymph)[colnames(median_nymph) == 'Nymphs_Ha'] <- 'median_nymphs'
+test_dat <- merge(x = test_dat, y = median_nymph, by = c("State_Name", "County"), all.x=TRUE)
+colnames(test_dat)[colnames(test_dat) == "median_nymphs"] <- "median_nymphs"
+
 mean_np <- model_data %>%
   aggregate(Bburgdorferi ~ State_Name + County, mean)
 colnames(mean_np)[colnames(mean_np) == 'Bburgdorferi'] <- 'mean_np'
@@ -211,6 +217,9 @@ colnames(test_dat)[colnames(test_dat) == "pct_deciduous"] <- "pc"
 colnames(test_dat)[colnames(test_dat) == "VPD_days"] <- "VPDef"
 colnames(test_dat)[colnames(test_dat) == "VPD_1"] <- "VPDef_1"
 colnames(test_dat)[colnames(test_dat) == "VPD_2"] <- "VPDef_2"
+
+# drops n = 9 data points
+test_dat <- test_dat[test_dat$nymphs_1 != 0 & test_dat$nymphs_2 != 0,]
 ```
 
 ### Model with full year/season variables + landscape
@@ -236,70 +245,67 @@ model_0 <- lm(pathogen ~ 1, data = test_dat)
 
 model_1 <- lm(pathogen ~ mean_np, data = test_dat) 
 
-model_2 <- lm(pathogen ~ log(mean_nymphs), data = test_dat) 
+model_2 <- lm(pathogen ~ log(median_nymphs), data = test_dat) 
 
 model_3 <- lm(pathogen ~ pathogen_1, data = test_dat) # Density dependence from prev. year and generation
 
-model_4 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1), data = test_dat)
+model_4 <- lm(pathogen ~ pathogen_1 + log(nymphs_1), data = test_dat)
 
-model_5 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1) + # Density depe. + degree days all years  
-                DD + DD_1 + DD_2, data = test_dat)
+model_5 <- lm(pathogen ~ pathogen_1 + log(nymphs_1) + log(nymphs_2) + # Density depe. + degree days all years  
+                DD_2, data = test_dat)
 
-model_6 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + DD_1, data = test_dat)
+model_6 <- lm(pathogen ~ pathogen_1 + log(nymphs_1) + DD_1, data = test_dat)
 
-model_7 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + DD_1 + VPDef_1, data = test_dat)
+model_7 <- lm(pathogen ~ pathogen_1 + log(nymphs_1) + DD_1 + VPDef_1, data = test_dat)
   
-model_8 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1) + # density dep, degree days, and vapor pressure. 
-                DD + DD_1 + DD_2 +
+model_8 <- lm(pathogen ~ pathogen_1 + log(nymphs_1) + log(nymphs_2) + # density dep, degree days, and vapor pressure. 
+                DD_2 +
                 VPDef + VPDef_1 + VPDef_2, data = test_dat)
 
 model_9 <- lm(pathogen ~ ed + pc, data = test_dat)
 
-model_10 <- lm(pathogen ~ log(nymphs_1 + 1) + log(nymphs_2 + 1) + ed + pc, data = test_dat)
+model_10 <- lm(pathogen ~ log(nymphs_1) + log(nymphs_2) + ed + pc, data = test_dat)
 
-model_11 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1) + 
-                 DD + DD_1 + DD_2 +
+model_11 <- lm(pathogen ~ pathogen_1 + log(nymphs_1) + log(nymphs_2) + 
+                 DD_2 +
                  ed + pc, data = test_dat
                )
 
-model_12 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1) + # density dep, degree days, and vapor pressure. 
-                DD + DD_1 + DD_2 +
+model_12 <- lm(pathogen ~ pathogen_1 + log(nymphs_1) + log(nymphs_2) + # density dep, degree days, and vapor pressure. 
+                DD_2 +
                 VPDef + VPDef_1 + VPDef_2 +
                  ed + pc, data = test_dat)
 
 model_13 <- lm(pathogen ~ pathogen_1 + DD + VPDef + ed + pc, data = test_dat)
 
-model_14 <- lm(pathogen ~ pathogen_1 + log(nymphs_1 + 1) + DD_1 + VPDef_1 + ed + pc, data = test_dat)
+model_14 <- lm(pathogen ~ pathogen_1 + log(nymphs_1) + DD_1 + VPDef_1 + ed + pc, data = test_dat)
 
 model_15 <- lm(pathogen ~ pathogen_1 + min_temps, data = test_dat)
 
-model_16 <- lm(pathogen ~ mean_np + min_temps + pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1), data = test_dat)
-
-model_17 <- lm(pathogen ~ mean_np + pathogen_1, data = test_dat) # Lag two variables
+# model_16 <- lm(pathogen ~ mean_np + min_temps + pathogen_1 + log(nymphs_1 + 1) + log(nymphs_2 + 1), data = test_dat)
+# 
+# model_17 <- lm(pathogen ~ mean_np + pathogen_1, data = test_dat) # Lag two variables
 
 # could do lag 2 variables
 
 #define list of models
 models <- list(model_0, model_1, model_2, model_3, model_4, model_5, model_6,
                model_7, model_8, model_9, model_10, model_11,
-               model_12, model_13, model_14, model_15, model_16, model_17)
+               model_12, model_13, model_14, model_15)
 
 #specify model names
 mod.names <- c("model_0", "model_1", "model_2", "model_3", "model_4", "model_5", "model_6",
                "model_7", "model_8", "model_9", "model_10", "model_11",
-               "model_12", "model_13", "model_14", "model_15", "model_16", "model_17")
+               "model_12", "model_13", "model_14", "model_15")
 
 #calculate AIC of each model
-AIC_c <- aictab(cand.set = models, modnames = mod.names)
+AIC_c <- aictab(cand.set = models, modnames = mod.names, sort = F)
 AIC_c
-
-library(pscl)
-pR2(model_15)['McFadden']
 ```
 
 summarize models
 ```{r}
-summary.lm(model_3)
+summary.lm(model_1)
 ```
 
 Adjust y for effects of all but one independent variable of interest (using Matt info)
