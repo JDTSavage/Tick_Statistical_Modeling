@@ -137,7 +137,7 @@ total_county_area <- landscape_dat[landscape_dat$metric == "ta",]
 total_county_area <- total_county_area[!duplicated(total_county_area), ]
 
 # edge density at class level should already be good to go by county. 
-edge_density <- landscape_dat[landscape_dat$metric == "ed",] 
+edge_density <- landscape_dat[landscape_dat$metric == "ed",]
 deciduous_edge <- edge_density[edge_density$class == 41, ]
 # remove duplicates
 deciduous_edge <- deciduous_edge[!duplicated(deciduous_edge), ]

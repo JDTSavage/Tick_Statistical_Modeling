@@ -43,13 +43,13 @@ library(sjPlot) # for printing model summary tables
 # colnames(nymphs_density)[colnames(nymphs_density) == 'Adults_Ha'] <- 'Nymphs_Ha'
 
 #adults_pathogens <- na.omit(read.csv(file = "All_AP.csv"))
-nymphs_density <- na.omit(read.csv(file = "data/All_N.csv")) ### TRUE NYMPHS
+nymphs_density <- (read.csv(file = "data/All_N.csv")) ### TRUE NYMPHS
 
 # nymphs_density <- na.omit(read.csv(file = "All_NP.csv"))
 # colnames(nymphs_density)[colnames(nymphs_density) == 'Bburgdorferi'] <- 'Nymphs_Ha'
 # colnames(nymphs_density)[colnames(nymphs_density) == 'State'] <- 'State_Name'
 
-nymphs_pathogens <- na.omit(read.csv(file = "data/All_NP.csv"))
+nymphs_pathogens <- (read.csv(file = "data/All_NP.csv"))
 
 ## Environmental data
 # degree days from daymet
@@ -177,6 +177,9 @@ model_data <- model_data[model_data$Nymphs_Ha > 0,]
 ## - Running Models
 
 ```{r}
+model_data <- subset(model_data, select = c(State_Name, County, Year, STATEFP.x, Nymphs_Ha, nymphs_lag_1, nymphs_lag_2, Cumulative_DD, CDD_obs, CDD_1, CDD_2, VPD_1, VPD_2, edge_density, pct_deciduous, tmin_winter, VPD_days, geometry, COUNTYFP, Bburgdorferi, pathogen_lag_1, pathogen_lag_2))
+
+
 test_dat <- model_data %>%
   group_by(State_Name, County) %>%
   drop_na()

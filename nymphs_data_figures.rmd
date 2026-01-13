@@ -120,26 +120,66 @@ cntys$COUNTYFP <- as.integer(cntys$COUNTYFP)
 colnames(cntys)[colnames(cntys) == "NAME"] <- "County"
 colnames(cntys)[colnames(cntys) == "STATE_NAME"] <- "State_Name"
 
+cntys <- cntys %>%
+  mutate(State_Name = fips(STATEFP, to = "Name"))
 
-mean_data <- VPD %>%
-  group_by(STATEFP, COUNTYFP) %>%
-  aggregate(VPD_days ~ STATEFP + COUNTYFP, FUN = mean)
+colnames(nymphs_pathogens)[colnames(nymphs_pathogens) == "State"] <- "State_Name"
+mean_data <- nymphs_pathogens %>%
+  group_by(State_Name, County) %>%
+  aggregate(Bburgdorferi ~ State_Name + County, FUN = mean)
 
-mean_data <- merge(cntys, mean_data, by=c("STATEFP", "COUNTYFP"))
+mean_data <- merge(cntys, mean_data, by=c("State_Name", "County"))
 
 # plot average residuals
 mean_dat <- ggplot(data = mean_data) +
   geom_sf(data = cntys, fill = "white")+
-  geom_sf(aes(fill=VPD_days))+
+  geom_sf(aes(fill=Bburgdorferi))+
   scale_fill_continuous()+ #trans='log10' for log scale
-  scale_fill_viridis_c(name = expression(Nymphs ~ Ha^{-1}), labels = comma, option = "D") +
+  scale_fill_viridis_c(name = expression('Mean'~italic(Borrelia)~'prevalence'), labels = comma, option = "D", trans='log10') +
   theme_tufte(base_size = 12) +
   theme(axis.ticks=element_blank(), axis.text=element_blank())
 mean_dat
 
-ggsave(filename = "Figures/VPD_days.png", dpi = 400)
+# ggsave(filename = "Figures/borrelia_np.png", dpi = 400)
 
 ```
+
+```{r}
+spatial_stats <- mean_data
+# plot((spatial_stats$geometry))
+
+polygons <- spatial_stats$geometry
+
+w <- poly2nb((spatial_stats$geometry))
+xy <- st_coordinates(st_centroid(spatial_stats$geometry))
+summary(w)
+
+ww <- nb2listw(w, style = 'B', zero.policy = TRUE)
+moran(spatial_stats$Nymphs_Ha, ww, n=length(ww$neighbours), S0=Szero(ww))
+MC <- moran.mc(spatial_stats$Nymphs_Ha, ww, nsim=100)
+MC
+moran.plot(x = spatial_stats$Nymphs_Ha, listw = ww)
+
+local_moran <- as.data.frame(localmoran(spatial_stats$Nymphs_Ha, ww))
+mean_data$localmoran <- local_moran$Ii
+mean_data$lm_P <- local_moran$`Pr(z != E(Ii))`
+
+```
+
+```{r}
+mean_data$lm_P[mean_data$lm_P > 0.05] <- NA
+mean_data$lm_P[mean_data$lm_P <= 0.05] <- 1
+
+moran_local <- ggplot(data = mean_data) +
+  geom_sf(data = cntys, fill = "white")+
+  geom_sf(aes(fill=localmoran*lm_P))+
+  scale_fill_continuous()+ #trans='log10' for log scale
+  # scale_fill_viridis_c(name = expression(Nymphs ~ Ha^{-1}), labels = comma, option = "D", trans='log10') +
+  theme_tufte(base_size = 12) +
+  theme(axis.ticks=element_blank(), axis.text=element_blank())
+moran_local
+```
+
 
 ## Time series for bioclimatic regions. 
 
@@ -183,37 +223,40 @@ western_raw <- log_model[log_model$County %in% western & log_model$State_Name %i
 
 ```{r}
 upstate_agg <- upstate_raw %>%
-  aggregate(cbind(Nymphs_Ha, Cumulative_DD) ~ State_Name + Year, FUN = mean)
+  aggregate(cbind(Nymphs_Ha, Cumulative_DD, VPD_days) ~ State_Name + Year, FUN = mean)
 
 upstate_se <- upstate_raw %>%
   group_by(State_Name) %>%
-  aggregate(cbind(Nymphs_Ha, Cumulative_DD) ~ State_Name + Year, FUN = sd) %>%
-  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()), Cumulative_DD = Cumulative_DD/sqrt(n()))
+  aggregate(cbind(Nymphs_Ha, Cumulative_DD, VPD_days) ~ State_Name + Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()), Cumulative_DD = Cumulative_DD/sqrt(n()), VPD_days = VPD_days/sqrt(n()))
 
 colnames(upstate_se)[colnames(upstate_se) == 'Nymphs_Ha'] <- 'nym_se'
 colnames(upstate_se)[colnames(upstate_se) == 'Cumulative_DD'] <- 'cdd_se'
+colnames(upstate_se)[colnames(upstate_se) == 'VPD_days'] <- 'vpd_se'
 
 downstate_agg <- downstate_raw %>%
-  aggregate(cbind(Nymphs_Ha, Cumulative_DD) ~ State_Name + Year, FUN = mean)
+  aggregate(cbind(Nymphs_Ha, Cumulative_DD, VPD_days) ~ State_Name + Year, FUN = mean)
 
 downstate_se <- downstate_raw %>%
   group_by(State_Name) %>%
-  aggregate(cbind(Nymphs_Ha, Cumulative_DD) ~ State_Name + Year, FUN = sd) %>%
-  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()), Cumulative_DD = Cumulative_DD/sqrt(n()))
+  aggregate(cbind(Nymphs_Ha, Cumulative_DD, VPD_days) ~ State_Name + Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()), Cumulative_DD = Cumulative_DD/sqrt(n()), VPD_days = VPD_days/sqrt(n()))
 
 colnames(downstate_se)[colnames(downstate_se) == 'Nymphs_Ha'] <- 'nym_se'
 colnames(downstate_se)[colnames(downstate_se) == 'Cumulative_DD'] <- 'cdd_se'
+colnames(downstate_se)[colnames(downstate_se) == 'VPD_days'] <- 'vpd_se'
 
 western_agg <- western_raw %>%
-  aggregate(cbind(Nymphs_Ha, Cumulative_DD) ~ State_Name + Year, FUN = mean)
+  aggregate(cbind(Nymphs_Ha, Cumulative_DD, VPD_days) ~ State_Name + Year, FUN = mean)
 
 western_se <- western_raw %>%
   group_by(State_Name) %>%
-  aggregate(cbind(Nymphs_Ha, Cumulative_DD) ~ State_Name + Year, FUN = sd) %>%
-  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()), Cumulative_DD = Cumulative_DD/sqrt(n()))
+  aggregate(cbind(Nymphs_Ha, Cumulative_DD, VPD_days) ~ State_Name + Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()), Cumulative_DD = Cumulative_DD/sqrt(n()), VPD_days = VPD_days/sqrt(n()))
 
 colnames(western_se)[colnames(western_se) == 'Nymphs_Ha'] <- 'nym_se'
 colnames(western_se)[colnames(western_se) == 'Cumulative_DD'] <- 'cdd_se'
+colnames(western_se)[colnames(western_se) == 'VPD_days'] <- 'vpd_se'
 
 upstate_zone_data <- merge(upstate_agg, upstate_se)
 upstate_zone_data$Year <- as.numeric(upstate_zone_data$Year)
@@ -227,22 +270,23 @@ western_zone_data$Year <- as.numeric(western_zone_data$Year)
 
 # all other states combined
 model_county_agg <- log_model %>%
-  aggregate(cbind(Nymphs_Ha, Cumulative_DD) ~ State_Name + Year, FUN = mean)
+  aggregate(cbind(Nymphs_Ha, Cumulative_DD, VPD_days) ~ State_Name + Year, FUN = mean)
 
 model_se <- log_model %>%
   group_by(State_Name) %>%
-  aggregate(cbind(Nymphs_Ha, Cumulative_DD) ~ State_Name + Year, FUN = sd) %>%
-  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()), Cumulative_DD = Cumulative_DD/sqrt(n()))
+  aggregate(cbind(Nymphs_Ha, Cumulative_DD, VPD_days) ~ State_Name + Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()), Cumulative_DD = Cumulative_DD/sqrt(n()), VPD_days = VPD_days/sqrt(n()))
 
 colnames(model_se)[colnames(model_se) == 'Nymphs_Ha'] <- 'nym_se'
 colnames(model_se)[colnames(model_se) == 'Cumulative_DD'] <- 'cdd_se'
+colnames(model_se)[colnames(model_se) == 'VPD_days'] <- 'vpd_se'
 
 model_zone_data <- merge(model_county_agg, model_se)
 model_zone_data$Year <- as.numeric(model_zone_data$Year)
 ```
 
 ```{r}
-# plot time series for either region . 
+# get line vectors alligned for regions and states
 
 model_zone_data <- model_zone_data %>%
   mutate(lower_se = Nymphs_Ha - nym_se, upper_se = Nymphs_Ha + nym_se) %>%
@@ -267,10 +311,13 @@ vermont <- model_zone_data[model_zone_data$State_Name == "Vermont",]
 # upstate_zone_data
 # downstate_zone_data
 
-mx <- maine$Year
-my <- maine$Nymphs_Ha
 mnlse <- maine$lower_se
-mnuse <- maine$upper_se
+# [-which(is.na(mnlse))] to remove any NAs
+mnuse <- maine$upper_se[-which(is.na(mnlse))]
+mx <- maine$Year[-which(is.na(mnlse))]
+my <- maine$Nymphs_Ha[-which(is.na(mnlse))]
+mnlse <- mnlse[-which(is.na(mnlse))]
+
 
 nx <- new_york$Year
 ny <- new_york$Nymphs_Ha
@@ -287,10 +334,13 @@ nhy <- new_hampshire$Nymphs_Ha
 nhnlse <- new_hampshire$lower_se
 nhnuse <- new_hampshire$upper_se
 
-vx <- vermont$Year
-vy <- vermont$Nymphs_Ha
 vnlse <- vermont$lower_se
-vnuse <- vermont$upper_se
+# [-which(is.na(vnlse))] to remove any NAs
+vnuse <- vermont$upper_se[-which(is.na(vnlse))]
+vx <- vermont$Year[-which(is.na(vnlse))]
+vy <- vermont$Nymphs_Ha[-which(is.na(vnlse))]
+vnlse <- vnlse[-which(is.na(vnlse))]
+
 
 ux <- upstate_zone_data$Year
 uy <- upstate_zone_data$Nymphs_Ha
@@ -302,10 +352,14 @@ dy <- downstate_zone_data$Nymphs_Ha
 dnlse <- downstate_zone_data$lower_se
 dnuse <- downstate_zone_data$upper_se
 
-wx <- western_zone_data$Year
-wy <- western_zone_data$Nymphs_Ha
 wnlse <- western_zone_data$lower_se
-wnuse <- western_zone_data$upper_se
+# [-which(is.na(wnlse))] to remove any NAs
+wnuse <- western_zone_data$upper_se[-which(is.na(wnlse))]
+wx <- western_zone_data$Year[-which(is.na(wnlse))]
+wy <- western_zone_data$Nymphs_Ha[-which(is.na(wnlse))]
+wnlse <- wnlse[-which(is.na(wnlse))]
+
+
 
 ```
 
@@ -318,6 +372,155 @@ png(filename = "Figures/nymph_regional_ts.png", bg = "white",  res = 300, width 
 plot(mx, my, type = "o", ylim = c(0, 1000),
      col = palette[8], lwd = 2,
      xlab = "Year", ylab = "Nymphs per hectare",
+     pch = 16)
+# points(mx, my, col = ifelse(is.na(mnlse), "black",palette[8]), pch = 16)
+# lines(nx, ny, col = "darkblue", lwd = 2, pch = 16, type = "o")
+lines(cx, cy, col = palette[2], lwd = 2, pch = 16, type = "o")
+lines(nhx, nhy, col = palette[3], lwd = 2, pch = 16, type = "o")
+lines(vx, vy, col = palette[4], lwd = 2, pch = 16, type = "o")
+# points(vx, vy, col = ifelse(is.na(vnlse), "black",palette[4]), pch = 16)
+lines(ux, uy, col = palette[5], lwd = 2, pch = 16, type = "o")
+lines(dx, dy, col = palette[6], lwd = 2, pch = 16, type = "o")
+lines(wx, wy, col = palette[7], lwd = 2, pch = 16, type = "o")
+# points(wx, wy, col = ifelse(is.na(wnlse), "black",palette[7]), pch = 16)
+#legend(x = 2017.2, y = 1600, legend = c("Maine", "New York"), lty = c(1, 1), lwd = 2, col = c("darkgreen", "darkblue"))
+
+# error bars for nymphs/ha in Maine
+arrows(mx,
+       mnlse,
+       mx,
+       mnuse, code=3, length=0.02, angle = 90, col = palette[8])
+
+# error bars for nymphs/ha in New York
+# arrows(nx,
+#        ny-nnse,
+#        nx,
+#        ny+nnse, code=3, length=0.02, angle = 90)
+
+# error bars for nymphs/ha in Connecticut
+arrows(cx,
+       cnlse,
+       cx,
+       cnuse, code=3, length=0.02, angle = 90, col = palette[2])
+
+# error bars for nymphs/ha in New Hampshire
+arrows(nhx,
+       nhnlse,
+       nhx,
+       nhnuse, code=3, length=0.02, angle = 90, col = palette[3])
+
+# error bars for nymphs/ha in Vermont
+arrows(vx,
+       vnlse,
+       vx,
+       vnuse, code=3, length=0.02, angle = 90, col = palette[4])
+
+# error bars for nymphs/ha in upstate
+arrows(ux,
+       unlse,
+       ux,
+       unuse, code=3, length=0.02, angle = 90, col = palette[5])
+
+# error bars for nymphs/ha in downstate
+arrows(dx,
+       dnlse,
+       dx,
+       dnuse, code=3, length=0.02, angle = 90, col = palette[6])
+
+# error bars for nymphs/ha in western
+arrows(wx,
+       wnlse,
+       wx,
+       wnuse, code=3, length=0.02, angle = 90, col = palette[7])
+
+legend(x = 2001, y = 1000, 
+       legend = c("Connecticut", "Maine", "New Hampshire", "Vermont", "Western NY", "Upstate NY", "Hudson Valley"),
+       lty = c(1, 1, 1, 1, 1, 1, 1), 
+       col = c(palette[2], palette[8], palette[3], palette[4], palette[7], palette[5], palette[6]),
+       lwd = 2,
+       cex = 0.75 # legend scaling
+       )
+dev.off()
+```
+#### Plot for other variables
+
+```{r}
+# plot time series for either region . 
+
+model_zone_data <- model_zone_data %>%
+  mutate(lower_se = Cumulative_DD - cdd_se, upper_se = Cumulative_DD + cdd_se) #%>%
+#  mutate(Cumulative_DD = exp(Cumulative_DD), lower_se = exp(lower_se), upper_se = exp(upper_se))
+
+western_zone_data <- western_zone_data %>%
+  mutate(lower_se = Cumulative_DD - cdd_se, upper_se = Cumulative_DD + cdd_se) #%>%
+#  mutate(Cumulative_DD = exp(Cumulative_DD), lower_se = exp(lower_se), upper_se = exp(upper_se))
+upstate_zone_data <- upstate_zone_data %>%
+  mutate(lower_se = Cumulative_DD - cdd_se, upper_se = Cumulative_DD + cdd_se) #%>%
+#  mutate(Cumulative_DD = exp(Cumulative_DD), lower_se = exp(lower_se), upper_se = exp(upper_se))
+downstate_zone_data <- downstate_zone_data %>%
+  mutate(lower_se = Cumulative_DD - cdd_se, upper_se = Cumulative_DD + cdd_se) #%>%
+#  mutate(Cumulative_DD = exp(Cumulative_DD), lower_se = exp(lower_se), upper_se = exp(upper_se))
+
+maine <- model_zone_data[model_zone_data$State_Name == "Maine",]
+new_york <- model_zone_data[model_zone_data$State_Name == "New York",]
+connecticut <- model_zone_data[model_zone_data$State_Name == "Connecticut",]
+new_hampshire <- model_zone_data[model_zone_data$State_Name == "New Hampshire",]
+vermont <- model_zone_data[model_zone_data$State_Name == "Vermont",]
+# western_zone_data
+# upstate_zone_data
+# downstate_zone_data
+
+mx <- maine$Year
+my <- maine$Cumulative_DD
+mnlse <- maine$lower_se
+mnuse <- maine$upper_se
+
+nx <- new_york$Year
+ny <- new_york$Cumulative_DD
+nnlse <- new_york$lower_se
+nnuse <- new_york$upper_se
+
+cx <- connecticut$Year
+cy <- connecticut$Cumulative_DD
+cnlse <- connecticut$lower_se
+cnuse <- connecticut$upper_se
+
+nhx <- new_hampshire$Year
+nhy <- new_hampshire$Cumulative_DD
+nhnlse <- new_hampshire$lower_se
+nhnuse <- new_hampshire$upper_se
+
+vx <- vermont$Year
+vy <- vermont$Cumulative_DD
+vnlse <- vermont$lower_se
+vnuse <- vermont$upper_se
+
+ux <- upstate_zone_data$Year
+uy <- upstate_zone_data$Cumulative_DD
+unlse <- upstate_zone_data$lower_se
+unuse <- upstate_zone_data$upper_se
+
+dx <- downstate_zone_data$Year
+dy <- downstate_zone_data$Cumulative_DD
+dnlse <- downstate_zone_data$lower_se
+dnuse <- downstate_zone_data$upper_se
+
+wx <- western_zone_data$Year
+wy <- western_zone_data$Cumulative_DD
+wnlse <- western_zone_data$lower_se
+wnuse <- western_zone_data$upper_se
+
+```
+
+```{r}
+palette = palette.colors()
+
+# png(filename = "Figures/nymph_regional_ts.png", bg = "white",  res = 300, width = 300*8, height = 300*5)
+
+
+plot(mx, my, type = "o", ylim = c(0, 5000),
+     col = palette[8], lwd = 2,
+     xlab = "Year", ylab = "Cumulative Degree Days",
      pch = 16)
 points(mx, my, col = ifelse(is.na(mnlse), "black",palette[8]), pch = 16)
 # lines(nx, ny, col = "darkblue", lwd = 2, pch = 16, type = "o")
@@ -386,10 +589,457 @@ legend(x = 2001, y = 1000,
        lwd = 2,
        cex = 0.75 # legend scaling
        )
+# dev.off()
+```
+
+#### For VPD
+
+```{r}
+# plot time series for either region . 
+
+model_zone_data <- model_zone_data %>%
+  mutate(lower_se = VPD_days - vpd_se, upper_se = VPD_days + vpd_se) #%>%
+#  mutate(VPD_days = exp(VPD_days), lower_se = exp(lower_se), upper_se = exp(upper_se))
+
+western_zone_data <- western_zone_data %>%
+  mutate(lower_se = VPD_days - vpd_se, upper_se = VPD_days + vpd_se) #%>%
+#  mutate(VPD_days = exp(VPD_days), lower_se = exp(lower_se), upper_se = exp(upper_se))
+upstate_zone_data <- upstate_zone_data %>%
+  mutate(lower_se = VPD_days - vpd_se, upper_se = VPD_days + vpd_se) #%>%
+#  mutate(VPD_days = exp(VPD_days), lower_se = exp(lower_se), upper_se = exp(upper_se))
+downstate_zone_data <- downstate_zone_data %>%
+  mutate(lower_se = VPD_days - vpd_se, upper_se = VPD_days + vpd_se) #%>%
+#  mutate(VPD_days = exp(VPD_days), lower_se = exp(lower_se), upper_se = exp(upper_se))
+
+maine <- model_zone_data[model_zone_data$State_Name == "Maine",]
+new_york <- model_zone_data[model_zone_data$State_Name == "New York",]
+connecticut <- model_zone_data[model_zone_data$State_Name == "Connecticut",]
+new_hampshire <- model_zone_data[model_zone_data$State_Name == "New Hampshire",]
+vermont <- model_zone_data[model_zone_data$State_Name == "Vermont",]
+# western_zone_data
+# upstate_zone_data
+# downstate_zone_data
+
+mx <- maine$Year
+my <- maine$VPD_days
+mnlse <- maine$lower_se
+mnuse <- maine$upper_se
+
+nx <- new_york$Year
+ny <- new_york$VPD_days
+nnlse <- new_york$lower_se
+nnuse <- new_york$upper_se
+
+cx <- connecticut$Year
+cy <- connecticut$VPD_days
+cnlse <- connecticut$lower_se
+cnuse <- connecticut$upper_se
+
+nhx <- new_hampshire$Year
+nhy <- new_hampshire$VPD_days
+nhnlse <- new_hampshire$lower_se
+nhnuse <- new_hampshire$upper_se
+
+vx <- vermont$Year
+vy <- vermont$VPD_days
+vnlse <- vermont$lower_se
+vnuse <- vermont$upper_se
+
+ux <- upstate_zone_data$Year
+uy <- upstate_zone_data$VPD_days
+unlse <- upstate_zone_data$lower_se
+unuse <- upstate_zone_data$upper_se
+
+dx <- downstate_zone_data$Year
+dy <- downstate_zone_data$VPD_days
+dnlse <- downstate_zone_data$lower_se
+dnuse <- downstate_zone_data$upper_se
+
+wx <- western_zone_data$Year
+wy <- western_zone_data$VPD_days
+wnlse <- western_zone_data$lower_se
+wnuse <- western_zone_data$upper_se
+
+```
+
+```{r}
+palette = palette.colors()
+
+# png(filename = "Figures/nymph_regional_ts.png", bg = "white",  res = 300, width = 300*8, height = 300*5)
+
+
+plot(mx, my, type = "o", ylim = c(0, 150),
+     col = palette[8], lwd = 2,
+     xlab = "Year", ylab = "VPD Days",
+     pch = 16)
+points(mx, my, col = ifelse(is.na(mnlse), "black",palette[8]), pch = 16)
+# lines(nx, ny, col = "darkblue", lwd = 2, pch = 16, type = "o")
+lines(cx, cy, col = palette[2], lwd = 2, pch = 16, type = "o")
+lines(nhx, nhy, col = palette[3], lwd = 2, pch = 16, type = "o")
+lines(vx, vy, col = palette[4], lwd = 2, pch = 16, type = "o")
+points(vx, vy, col = ifelse(is.na(vnlse), "black",palette[4]), pch = 16)
+lines(ux, uy, col = palette[5], lwd = 2, pch = 16, type = "o")
+lines(dx, dy, col = palette[6], lwd = 2, pch = 16, type = "o")
+lines(wx, wy, col = palette[7], lwd = 2, pch = 16, type = "o")
+points(wx, wy, col = ifelse(is.na(wnlse), "black",palette[7]), pch = 16)
+#legend(x = 2017.2, y = 1600, legend = c("Maine", "New York"), lty = c(1, 1), lwd = 2, col = c("darkgreen", "darkblue"))
+
+# error bars for nymphs/ha in Maine
+arrows(mx,
+       mnlse,
+       mx,
+       mnuse, code=3, length=0.02, angle = 90, col = palette[8])
+
+# error bars for nymphs/ha in New York
+# arrows(nx,
+#        ny-nnse,
+#        nx,
+#        ny+nnse, code=3, length=0.02, angle = 90)
+
+# error bars for nymphs/ha in Connecticut
+arrows(cx,
+       cnlse,
+       cx,
+       cnuse, code=3, length=0.02, angle = 90, col = palette[2])
+
+# error bars for nymphs/ha in New Hampshire
+arrows(nhx,
+       nhnlse,
+       nhx,
+       nhnuse, code=3, length=0.02, angle = 90, col = palette[3])
+
+# error bars for nymphs/ha in Vermont
+arrows(vx,
+       vnlse,
+       vx,
+       vnuse, code=3, length=0.02, angle = 90, col = palette[4])
+
+# error bars for nymphs/ha in upstate
+arrows(ux,
+       unlse,
+       ux,
+       unuse, code=3, length=0.02, angle = 90, col = palette[5])
+
+# error bars for nymphs/ha in downstate
+arrows(dx,
+       dnlse,
+       dx,
+       dnuse, code=3, length=0.02, angle = 90, col = palette[6])
+
+# error bars for nymphs/ha in western
+arrows(wx,
+       wnlse,
+       wx,
+       wnuse, code=3, length=0.02, angle = 90, col = palette[7])
+
+legend(x = 2001, y = 1000, 
+       legend = c("Connecticut", "Maine", "New Hampshire", "Vermont", "Western NY", "Upstate NY", "Hudson Valley"),
+       lty = c(1, 1, 1, 1, 1, 1, 1), 
+       col = c(palette[2], palette[8], palette[3], palette[4], palette[7], palette[5], palette[6]),
+       lwd = 2,
+       cex = 0.75 # legend scaling
+       )
+# dev.off()
+```
+##### BORRELIA TIME SERIES
+
+```{r}
+downstate <- c("Albany", "Rensselaer", 
+                 "Greene", "Columbia", 
+                 "Ulster", "Dutchess",
+                 "Orange", "Rockland", 
+                 "Westchester", "Putnam",
+               "New York", "Nassau", "Suffolk", 
+               "Schoharie", "Otsego", "Delaware", 
+               "Sullivan")
+
+upstate <- c("St. Lawrence", "Franklin", "Clinton", 
+             "Watertown", "Lewis", "Hamilton", "Essex", 
+             "Oswego", "Oneida", "Herkimer", "Fulton", 
+             "Warren", "Washington", "Montgomery", 
+             "Schenectady", "Saratoga")
+
+western <- c("Niagara", "Erie", "Chatauqua", 
+             "Cattaragus", "Orleans", "Genesse", 
+             "Wyoming", "Allegany", "Monroe", 
+             "Livingstone", "Wayne", "Ontario", 
+             "Yates", "Steuben", "Oswego", "Cayuga",
+             "Seneca", "Schuyler", "Chemung", 
+             "Onondaga", "Tompkins", "Tioga", 
+             "Cortland", "Broome", "Madison", 
+             "Chenango")
+
+bio_clim_counties <- c(downstate, upstate, western)
+
+# log_model <- model_data %>%
+  # mutate(Nymphs_Ha = log(Nymphs_Ha))
+# replace -Inf introduced by log
+# log_model[c('Nymphs_Ha')][sapply(log_model[c('Nymphs_Ha')], is.infinite)] <- NA
+
+counties <- counties %>%
+  mutate(State_Name = fips(STATEFP, to = "Name"))
+colnames(counties)[colnames(counties) == "NAME"] <- "County"
+colnames(nymphs_pathogens)[colnames(nymphs_pathogens) == "State"] <- "State_Name"
+
+log_model <- merge(nymphs_pathogens, counties, by = c("State_Name", "County"))
+colnames(log_model)[colnames(log_model) == "Bburgdorferi"] <- "Nymphs_Ha"
+# calling Bburg "Nymphs_Ha" just to make the code work without edits
+
+
+upstate_raw <- log_model[log_model$County %in% upstate & log_model$State_Name %in% c("New York"), ]
+downstate_raw <- log_model[log_model$County %in% downstate & log_model$State_Name %in% c("New York"), ]
+western_raw <- log_model[log_model$County %in% western & log_model$State_Name %in% c("New York"), ]
+```
+
+```{r}
+upstate_agg <- upstate_raw %>%
+  aggregate(cbind(Nymphs_Ha) ~ State_Name + Year, FUN = mean)
+
+upstate_se <- upstate_raw %>%
+  group_by(State_Name) %>%
+  aggregate(cbind(Nymphs_Ha) ~ State_Name + Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()))
+
+colnames(upstate_se)[colnames(upstate_se) == 'Nymphs_Ha'] <- 'nym_se'
+# colnames(upstate_se)[colnames(upstate_se) == 'Cumulative_DD'] <- 'cdd_se'
+# colnames(upstate_se)[colnames(upstate_se) == 'VPD_days'] <- 'vpd_se'
+
+downstate_agg <- downstate_raw %>%
+  aggregate(cbind(Nymphs_Ha) ~ State_Name + Year, FUN = mean)
+
+downstate_se <- downstate_raw %>%
+  group_by(State_Name) %>%
+  aggregate(cbind(Nymphs_Ha) ~ State_Name + Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()))
+
+colnames(downstate_se)[colnames(downstate_se) == 'Nymphs_Ha'] <- 'nym_se'
+# colnames(downstate_se)[colnames(downstate_se) == 'Cumulative_DD'] <- 'cdd_se'
+# colnames(downstate_se)[colnames(downstate_se) == 'VPD_days'] <- 'vpd_se'
+
+western_agg <- western_raw %>%
+  aggregate(cbind(Nymphs_Ha) ~ State_Name + Year, FUN = mean)
+
+western_se <- western_raw %>%
+  group_by(State_Name) %>%
+  aggregate(cbind(Nymphs_Ha) ~ State_Name + Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()))
+
+colnames(western_se)[colnames(western_se) == 'Nymphs_Ha'] <- 'nym_se'
+# colnames(western_se)[colnames(western_se) == 'Cumulative_DD'] <- 'cdd_se'
+# colnames(western_se)[colnames(western_se) == 'VPD_days'] <- 'vpd_se'
+
+upstate_zone_data <- merge(upstate_agg, upstate_se)
+upstate_zone_data$Year <- as.numeric(upstate_zone_data$Year)
+
+downstate_zone_data <- merge(downstate_agg, downstate_se)
+downstate_zone_data$Year <- as.numeric(downstate_zone_data$Year)
+
+western_zone_data <- merge(western_agg, western_se)
+western_zone_data$Year <- as.numeric(western_zone_data$Year)
+
+
+# all other states combined
+model_county_agg <- log_model %>%
+  aggregate(cbind(Nymphs_Ha) ~ State_Name + Year, FUN = mean)
+
+model_se <- log_model %>%
+  group_by(State_Name) %>%
+  aggregate(cbind(Nymphs_Ha) ~ State_Name + Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()))
+
+colnames(model_se)[colnames(model_se) == 'Nymphs_Ha'] <- 'nym_se'
+# colnames(model_se)[colnames(model_se) == 'Cumulative_DD'] <- 'cdd_se'
+# colnames(model_se)[colnames(model_se) == 'VPD_days'] <- 'vpd_se'
+
+model_zone_data <- merge(model_county_agg, model_se)
+model_zone_data$Year <- as.numeric(model_zone_data$Year)
+```
+
+```{r}
+# plot time series for either region . 
+
+model_zone_data <- model_zone_data %>%
+  mutate(lower_se = Nymphs_Ha - nym_se, upper_se = Nymphs_Ha + nym_se) %>%
+  mutate(Nymphs_Ha = (Nymphs_Ha), lower_se = (lower_se), upper_se = (upper_se))
+
+western_zone_data <- western_zone_data %>%
+  mutate(lower_se = Nymphs_Ha - nym_se, upper_se = Nymphs_Ha + nym_se) %>%
+  mutate(Nymphs_Ha = (Nymphs_Ha), lower_se = (lower_se), upper_se = (upper_se))
+upstate_zone_data <- upstate_zone_data %>%
+  mutate(lower_se = Nymphs_Ha - nym_se, upper_se = Nymphs_Ha + nym_se) %>%
+  mutate(Nymphs_Ha = (Nymphs_Ha), lower_se = (lower_se), upper_se = (upper_se))
+downstate_zone_data <- downstate_zone_data %>%
+  mutate(lower_se = Nymphs_Ha - nym_se, upper_se = Nymphs_Ha + nym_se) %>%
+  mutate(Nymphs_Ha = (Nymphs_Ha), lower_se = (lower_se), upper_se = (upper_se))
+
+maine <- model_zone_data[model_zone_data$State_Name == "Maine",]
+new_york <- model_zone_data[model_zone_data$State_Name == "New York",]
+connecticut <- model_zone_data[model_zone_data$State_Name == "Connecticut",]
+new_hampshire <- model_zone_data[model_zone_data$State_Name == "New Hampshire",]
+vermont <- model_zone_data[model_zone_data$State_Name == "Vermont",]
+# western_zone_data
+# upstate_zone_data
+# downstate_zone_data
+
+mnlse <- maine$lower_se
+# [-which(is.na(mnlse))] to remove any NAs
+mnuse <- maine$upper_se[-which(is.na(mnlse))]
+mx <- maine$Year[-which(is.na(mnlse))]
+my <- maine$Nymphs_Ha[-which(is.na(mnlse))]
+mnlse <- mnlse[-which(is.na(mnlse))]
+
+
+nx <- new_york$Year
+ny <- new_york$Nymphs_Ha
+nnlse <- new_york$lower_se
+nnuse <- new_york$upper_se
+
+cx <- connecticut$Year
+cy <- connecticut$Nymphs_Ha
+cnlse <- connecticut$lower_se
+cnuse <- connecticut$upper_se
+
+nhx <- new_hampshire$Year
+nhy <- new_hampshire$Nymphs_Ha
+nhnlse <- new_hampshire$lower_se
+nhnuse <- new_hampshire$upper_se
+
+vx <- vermont$Year
+vy <- vermont$Nymphs_Ha
+vnlse <- vermont$lower_se
+vnuse <- vermont$upper_se
+
+ux <- upstate_zone_data$Year
+uy <- upstate_zone_data$Nymphs_Ha
+unlse <- upstate_zone_data$lower_se
+unuse <- upstate_zone_data$upper_se
+
+dx <- downstate_zone_data$Year
+dy <- downstate_zone_data$Nymphs_Ha
+dnlse <- downstate_zone_data$lower_se
+dnuse <- downstate_zone_data$upper_se
+
+wx <- western_zone_data$Year
+wy <- western_zone_data$Nymphs_Ha
+wnlse <- western_zone_data$lower_se
+wnuse <- western_zone_data$upper_se
+
+```
+
+```{r}
+palette = palette.colors()
+
+png(filename = "Figures/nymph_borrelia_ts.png", bg = "white",  res = 300, width = 300*8, height = 300*5)
+
+
+plot(mx, my, type = "o",
+     col = palette[8], lwd = 2,
+     xlab = "Year", ylab = expression('Mean county'~italic(Borrelia)~'prevalence'),
+     pch = 16,
+     ylim = c(0, 60),
+     xlim = c(2007, 2021))
+points(mx, my, col = ifelse(is.na(mnlse), "black",palette[8]), pch = 16)
+# lines(nx, ny, col = "darkblue", lwd = 2, pch = 16, type = "o")
+lines(cx, cy, col = palette[2], lwd = 2, pch = 16, type = "o")
+lines(nhx, nhy, col = palette[3], lwd = 2, pch = 16, type = "o")
+lines(vx, vy, col = palette[4], lwd = 2, pch = 16, type = "o")
+points(vx, vy, col = ifelse(is.na(vnlse), "black",palette[4]), pch = 16)
+lines(ux, uy, col = palette[5], lwd = 2, pch = 16, type = "o")
+lines(dx, dy, col = palette[6], lwd = 2, pch = 16, type = "o")
+lines(wx, wy, col = palette[7], lwd = 2, pch = 16, type = "o")
+points(wx, wy, col = ifelse(is.na(wnlse), "black",palette[7]), pch = 16)
+#legend(x = 2017.2, y = 1600, legend = c("Maine", "New York"), lty = c(1, 1), lwd = 2, col = c("darkgreen", "darkblue"))
+
+# error bars for nymphs/ha in Maine
+arrows(mx,
+       mnlse,
+       mx,
+       mnuse, code=3, length=0.02, angle = 90, col = palette[8])
+
+# error bars for nymphs/ha in New York
+# arrows(nx,
+#        ny-nnse,
+#        nx,
+#        ny+nnse, code=3, length=0.02, angle = 90)
+
+# error bars for nymphs/ha in Connecticut
+arrows(cx,
+       cnlse,
+       cx,
+       cnuse, code=3, length=0.02, angle = 90, col = palette[2])
+
+# error bars for nymphs/ha in New Hampshire
+arrows(nhx,
+       nhnlse,
+       nhx,
+       nhnuse, code=3, length=0.02, angle = 90, col = palette[3])
+
+# error bars for nymphs/ha in Vermont
+arrows(vx,
+       vnlse,
+       vx,
+       vnuse, code=3, length=0.02, angle = 90, col = palette[4])
+
+# error bars for nymphs/ha in upstate
+arrows(ux,
+       unlse,
+       ux,
+       unuse, code=3, length=0.02, angle = 90, col = palette[5])
+
+# error bars for nymphs/ha in downstate
+arrows(dx,
+       dnlse,
+       dx,
+       dnuse, code=3, length=0.02, angle = 90, col = palette[6])
+
+# error bars for nymphs/ha in western
+arrows(wx,
+       wnlse,
+       wx,
+       wnuse, code=3, length=0.02, angle = 90, col = palette[7])
+
+legend(x = 2007, y = 61, 
+       title = expression('% Nymphs with'~italic(Borrelia)),
+       legend = c("Connecticut", "Maine", "New Hampshire", "Western NY", "Upstate NY", "Hudson Valley"),
+       lty = c(1, 1, 1, 1, 1, 1),
+       pch = c(NA, NA, NA, NA, NA, NA),
+       col = c(palette[2], palette[8], palette[3], palette[7], palette[5], palette[6]),
+       lwd = 2,
+       cex = 0.72 # legend scaling
+       )
 dev.off()
 ```
 
 
+```{r}
+
+log_prev <- log_model %>%
+  aggregate(cbind(Nymphs_Ha) ~ Year, FUN = mean)
+
+log_se <- log_model %>%
+  aggregate(cbind(Nymphs_Ha) ~ Year, FUN = sd) %>%
+  mutate(Nymphs_Ha = Nymphs_Ha/sqrt(n()))
+
+colnames(log_prev)[colnames(log_prev) == 'Nymphs_Ha'] <- 'nym_prev'
+colnames(log_se)[colnames(log_se) == 'Nymphs_Ha'] <- 'prev_se'
+
+# figure of all points with error
+plot(log_prev$Year, log_prev$nym_prev, type = "o", lwd = 2,
+     xlab = "Year", ylab = "Nymphs per hectare",
+     pch = 16, 
+     ylim = c(0, 40),
+     xlim = c(2007, 2021))
+
+arrows(log_prev$Year,
+       log_prev$nym_prev-log_se$prev_se,
+       log_prev$Year,
+       log_prev$nym_prev+log_se$prev_se, 
+       code=3, length=0.02, angle = 90, col = "green")
+
+```
+
+
+#### OLD?
 ```{r}
 # aggregate regions by year
 
@@ -517,5 +1167,37 @@ corrplot(cor.mat, method = "color", type = "upper", diag = F,
 dev.off()
 
 ```
+
+```{r}
+# get crossed factor of county locations, since county names are not unique between states
+library(forcats)
+model_data$location <- fct_cross(model_data$State_Name, model_data$County)
+```
+
+```{r}
+county_dat <- subset(model_data, select = c(location, Year, Nymphs_Ha))
+
+locations <- unique(county_dat$location)
+
+plot(1, type="n", xlab="", ylab="", xlim=c(2008, 2022), ylim=c(0, 3000))
+
+i = 1
+
+slopes = vector(mode = "numeric")
+for (location in locations) {
+    count.lm <- lm(county_dat[county_dat$location == location,]$Nymphs_Ha ~ as.numeric(county_dat[county_dat$location == location,]$Year))
+    abline(count.lm, col = i)
+    slopes[i] <- count.lm$coefficients[2]
+  # lines(x = county_dat[county_dat$location == location,]$Year, 
+  #       county_dat[county_dat$location == location,]$Nymphs_Ha,
+  #       col = i)
+  i = i + 1
+}
+
+mean(slopes)
+
+```
+
+
 
 

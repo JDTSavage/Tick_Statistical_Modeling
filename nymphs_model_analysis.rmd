@@ -12,7 +12,7 @@ output: html_document
 
 ```{r}
 # plot DD_2
-# png(filename = "Figures/adjusted_CDD2.png", bg = "white",  res = 400, width = 8, height = 4, units = "in")
+png(filename = "Figures/adjusted_CDD2.png", bg = "white",  res = 400, width = 8, height = 4, units = "in")
 # plot(y_adj_DD_2 ~ test_dat$DD_2[ind_10],
 #      xlab = "cumulative Degree days (year - 2)",
 #      ylab = "adjusted nymph abundance",
@@ -28,23 +28,16 @@ dd2_partial <- visreg(model_10n, "DD_2", partial = TRUE, ylim = c(1, 8), # trans
 # points(x = test_dat.rounded$DD_2, y = model_10n$coefficients['DD_2']*test_dat.rounded$DD_2 + intercept, col = "red", lwd = 2)
 # points(x = test_dat.rounded$DD_2, y = dd2_partial$res$visregRes, col = "blue", lwd = 2)
 
-
+## add partial R squared and regression equation to plot
 # get intercept from visreg fit (dataframe size is only for plotting the line)
 intercept <- lm(dd2_partial$fit$visregFit ~ dd2_partial$fit$DD_2)$coefficients["(Intercept)"]
-# get the original independent variable
-x <-test_dat.rounded$DD_2
-# get adjusted visreg values (new "observed")
-y_obs <- dd2_partial$res$visregRes # observed values
-# get the fit line
-y_fit <- model_10n$coefficients['DD_2']*test_dat.rounded$DD_2 + intercept
-
-# calculate partial R-squared of this new fit
-ss_res <- sum((y_obs - y_fit)**2)
-ss_tot <- sum((y_obs - mean(y_obs))**2)
-R2 <- 1 - ss_res/ss_tot
+text(x = 2500, y = 8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['DD_2'], digits = 5)) %*% CDD[t-2] + .(round(intercept, digits = 3))))
+text(x = 2500, y = 7.5, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "DD_2")], digits = 3))))
 
 axis(2, at = log(2^seq(2, 11, 2)), labels = 2^seq(2, 11, 2), las = 1)
-# dev.off()
+
+dev.off()
 ```
 
 ```{r}
@@ -60,26 +53,39 @@ png(filename = "Figures/adjusted_nymphs.png", bg = "white",  res = 400, width = 
 par(mfrow = c(2, 1), mar = c(4, 5, 0, 2) + 0.2, family = "sans") # set plots margins, and make a two-row figure
 
 # plot 1
-visreg(model_10n, "nymphs_1", partial = TRUE, xtrans = log1p,
-       xlab = "Nymphs one year prior", ylab = "", cex.lab = 1.2,
-       ylim = c(0, 10))$fit
-text(x = -1.25, y = -1, "Adjusted Nymph Abundance per Hectare", xpd = NA, cex = 1.2, col = "black", srt = 90)
+nymphs1_partial <- visreg(model_10n, "nymphs_1", partial = TRUE,
+       xlab = "", ylab = "", cex.lab = 1.2,
+       ylim = c(1, 8))
+title(xlab = "Nymphs one year prior", line = 2.2) # Add x-axis text
+text(x = -500, y = -4, "Adjusted Nymph Abundance per Hectare", xpd = NA, cex = 1.2, col = "black", srt = 90)
 # subplot label
-text(x = -70, y = 3175, "a)", xpd = NA, cex = 1.2, col = "black")
+text(x = -70, y = 7.9, "a)", xpd = NA, cex = 1.2, col = "black")
+
+## add partial R squared and regression equation to plot
+# get intercept from visreg fit (dataframe size is only for plotting the line)
+intercept <- lm(nymphs1_partial$fit$visregFit ~ nymphs1_partial$fit$nymphs_1)$coefficients["(Intercept)"]
+text(x = 0, y = 7.8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['nymphs_1'], digits = 5)) %*% nymphs[t-1] + .(round(intercept, digits = 3))))
+text(x = 0, y = 7.3, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "nymphs_1")], digits = 3))))
 
 # plot 2
 # par(mar = c(5, 5, 0, 2) + 0.2) # set new margins for second plot
-visreg(model_10n, "nymphs_2", partial = TRUE, xtrans = log1p, # xtrans = log1p
-       xlab = "Nymphs two years prior", ylab = "", cex.lab = 1.2,
-       ylim = c(0, 10))$fit
+nymphs2_partial <- visreg(model_10n, "nymphs_2", partial = TRUE, # xtrans = log1p
+       xlab = "", ylab = "", cex.lab = 1.2,
+       ylim = c(1, 8))
+title(xlab = "Nymphs two years prior", line = 2.2)            # Add x-axis text
 # subplot label
-text(x = -70, y = 3175, "b)", xpd = NA, cex = 1.2, col = "black")
+text(x = -70, y = 7.9, "b)", xpd = NA, cex = 1.2, col = "black")
+
+## add partial R squared and regression equation to plot
+# get intercept from visreg fit (dataframe size is only for plotting the line)
+intercept <- lm(nymphs2_partial$fit$visregFit ~ nymphs2_partial$fit$nymphs_2)$coefficients["(Intercept)"]
+text(x = 0, y = 7.8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['nymphs_2'], digits = 5)) %*% nymphs[t-2] + .(round(intercept, digits = 3))))
+text(x = 0, y = 7.3, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "nymphs_2")], digits = 3))))
 
 # abline(a = 0, b = 1, lwd = 2)
 # abline(v = exp(5), col = "red", lwd = 2, lty = "44")
-
-
-
 
 dev.off()
 # abline(a = 0, b = 1, col = "red")
@@ -88,7 +94,7 @@ dev.off()
 
 ```{r}
 # plot min_temp
-# png(filename = "Figures/adjusted_min_temps.png", bg = "white",  res = 400, width = 8, height = 4, units = "in")
+png(filename = "Figures/adjusted_min_temps.png", bg = "white",  res = 400, width = 8, height = 4, units = "in")
 # plot(y_adj_min_temps ~ test_dat$min_temps[ind_10],
 #      xlab = "Minimum snow-exposed winter temperature",
 #      ylab = "adjusted nymph abundance",
@@ -101,21 +107,15 @@ min_temps_partial <- visreg(model_10n, "min_temps", partial = TRUE, ylim = c(1, 
        xlab = "Minimum Exposed Winter Temp.", ylab = "Adjusted Nymph Abundance per Hectare", cex.lab = 1, yaxt = "n")
 axis(2, at = log(2^seq(2, 11, 2)), labels = 2^seq(2, 11, 2), las = 1)
 
+## add partial R squared and regression equation to plot
 # get intercept from visreg fit (dataframe size is only for plotting the line)
-intercept <- lm(min_temps_partial$fit$visregFit ~ min_temps_partial$fit$DD_2)$coefficients["(Intercept)"]
-# get the original independent variable
-x <-test_dat.rounded$min_temps
-# get adjusted visreg values (new "observed")
-y_obs <- min_temps_partial$res$visregRes # observed values
-# get the fit line
-y_fit <- model_10n$coefficients['min_temps']*test_dat.rounded$min_temps + intercept
+intercept <- lm(min_temps_partial$fit$visregFit ~ min_temps_partial$fit$min_temps)$coefficients["(Intercept)"]
+text(x = -33.5, y = 7.8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['min_temps'], digits = 5)) %*% min_temps + .(round(intercept, digits = 3))))
+text(x = -33.5, y = 7.3, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "min_temps")], digits = 3))))
 
-# calculate partial R-squared of this new fit
-ss_res <- sum((y_obs - y_fit)**2)
-ss_tot <- sum((y_obs - mean(y_obs))**2)
-R2 <- 1 - ss_res/ss_tot
 
-# dev.off()
+dev.off()
 # abline(a = 0, b = 1, col = "red")
 
 ```
@@ -135,7 +135,7 @@ par(mfrow = c(3, 1), mar=c(4, 6, 0, 1) + 0.2, family = "sans",
 
 # plot 1
 vpdef_partial <- visreg(model_10n, "VPDef", partial = TRUE, ylim = c(1, 8), # trans = exp, ylim = c(0, 1000),
-       xlab = "", ylab = "", yaxt = "n",
+       xlab = "Vapor Pressure Deficit during observation period", ylab = "", yaxt = "n",
        xlim = c(40, 125),
        points=list(cex=1.1, pch=16))
 axis(2, at = log(2^seq(2, 11, 2)), labels = 2^seq(2, 11, 2), las = 1)
@@ -143,30 +143,36 @@ text(x = 29, y = -4.5, "Adjusted Nymph Abundance per Hectare", xpd = NA, cex = 1
 # subplot label
 text(x = 39, y = 7.8, "a)", xpd = NA, cex = 2.2, col = "black")
 
+## add partial R squared and regression equation to plot
+# get intercept from visreg fit (dataframe size is only for plotting the line)
+intercept <- lm(vpdef_partial$fit$visregFit ~ vpdef_partial$fit$VPDef)$coefficients["(Intercept)"]
+text(x = 40, y = 7.8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['VPDef'], digits = 5)) %*% VPDef + .(round(intercept, digits = 3))),
+     cex = 1.8)
+text(x = 40, y = 7.3, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "VPDef")], digits = 3))),
+     cex = 1.8)
+
+
 # plot 2
 # par(mar = c(4, 6, 0, 0.5) + 0.2, 
     # cex.lab = 1.5, cex.axis = 1.5) # set new margins for second plot
 vpdef1_partial <- visreg(model_10n, "VPDef_1", partial = TRUE, ylim = c(1, 8), # trans = exp, ylim = c(0, 1000),
-       xlab = "", ylab = "", yaxt = "n",
+       xlab = "Vapor Pressure Deficit one year prior", ylab = "", yaxt = "n",
        xlim = c(40, 125),
        points=list(cex=1.1, pch=16))
 axis(2, at = log(2^seq(2, 11, 2)), labels = 2^seq(2, 11, 2), las = 1)
 # subplot label
 text(x = 39, y = 7.8, "b)", xpd = NA, cex = 2.2, col = "black")
 
+## add partial R squared and regression equation to plot
 # get intercept from visreg fit (dataframe size is only for plotting the line)
 intercept <- lm(vpdef1_partial$fit$visregFit ~ vpdef1_partial$fit$VPDef_1)$coefficients["(Intercept)"]
-# get the original independent variable
-x <-test_dat.rounded$VPDef_1
-# get adjusted visreg values (new "observed")
-y_obs <- vpdef1_partial$res$visregRes # observed values
-# get the fit line
-y_fit <- model_10n$coefficients['VPDef_1']*test_dat.rounded$VPDef_1 + intercept
+text(x = 40, y = 7.8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['VPDef_1'], digits = 5)) %*% VPDef[t-1] + .(round(intercept, digits = 3))),
+     cex = 1.8)
+text(x = 40, y = 7.3, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "VPDef_1")], digits = 3))),
+     cex = 1.8)
 
-# calculate partial R-squared of this new fit
-ss_res <- sum((y_obs - y_fit)**2)
-ss_tot <- sum((y_obs - mean(y_obs))**2)
-R2 <- 1 - ss_res/ss_tot
 
 # plot 3
 # par(mar = c(4, 6, 0, 0.5) + 0.2) # set new margins for second plot
@@ -177,6 +183,15 @@ vpdef2_partial <- visreg(model_10n, "VPDef_2", partial = TRUE, ylim = c(1, 8), #
 axis(2, at = log(2^seq(2, 11, 2)), labels = 2^seq(2, 11, 2), las = 1)
 # subplot label
 text(x = 39, y = 7.8, "c)", xpd = NA, cex = 2.2, col = "black")
+
+## add partial R squared and regression equation to plot
+# get intercept from visreg fit (dataframe size is only for plotting the line)
+intercept <- lm(vpdef2_partial$fit$visregFit ~ vpdef2_partial$fit$VPDef_2)$coefficients["(Intercept)"]
+text(x = 40, y = 7.8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['VPDef_2'], digits = 5)) %*% VPDef[t-2] + .(round(intercept, digits = 3))),
+     cex = 1.8)
+text(x = 40, y = 7.3, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "VPDef_2")], digits = 3))),
+     cex = 1.8)
 
 dev.off()
 # abline(a = 0, b = 1, col = "red")
@@ -244,17 +259,32 @@ par(mfrow = c(2, 1), mar = c(4, 5, 0, 2) + 0.2, family = "sans") # set plots mar
 
 # plot 1
 ed_partial <- visreg(model_10n, "ed", partial = TRUE, ylim = c(1, 8), # trans = exp, ylim = c(0, 1000),
-       xlab = "", ylab = "", cex.lab = 1.2, yaxt = "n")
+       xlab = "Deciduous Edge Density", ylab = "", cex.lab = 1.2, yaxt = "n")
 axis(2, at = log(2^seq(2, 11, 2)), labels = 2^seq(2, 11, 2), las = 1)
 text(x = 4, y = 0, "Adjusted Nymph Abundance per Hectare", xpd = NA, cex = 1.2, col = "black", srt = 90)
 text(x = 13, y = 7.8, "a)", xpd = NA, cex = 1.2, col = "black")
 text(x = 13, y = -1.9, "b)", xpd = NA, cex = 1.2, col = "black")
+
+## add partial R squared and regression equation to plot
+# get intercept from visreg fit (dataframe size is only for plotting the line)
+intercept <- lm(ed_partial$fit$visregFit ~ ed_partial$fit$ed)$coefficients["(Intercept)"]
+text(x = 14, y = 7.8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['ed'], digits = 5)) %*% ed + .(round(intercept, digits = 3))))
+text(x = 14, y = 7.3, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "ed")], digits = 3))))
+
 
 # plot 2
 # par(mar = c(5, 5, 1, 2) + 0.25) # default par(mar = c(5, 4, 4, 2) + 0.1)
 pc_partial <- visreg(model_10n, "pc", partial = TRUE, ylim = c(1, 8), # trans = exp, ylim = c(0, 1000),
        xlab = "Percent Deciduous Forest Cover", ylab = "", cex.lab = 1.2, yaxt = "n")
 axis(2, at = log(2^seq(2, 11, 2)), labels = 2^seq(2, 11, 2), las = 1)
+
+## add partial R squared and regression equation to plot
+# get intercept from visreg fit (dataframe size is only for plotting the line)
+intercept <- lm(pc_partial$fit$visregFit ~ pc_partial$fit$pc)$coefficients["(Intercept)"]
+text(x = 3.5, y = 7.8, pos = 4,
+     bquote(ln(y) == .(round(model_10n$coefficients['pc'], digits = 5)) %*% pc + .(round(intercept, digits = 3))))
+text(x = 3.5, y = 7.3, pos = 4, bquote(R^2 == .(round(partial_rsq[which(vars == "pc")], digits = 3))))
 
 dev.off()
 # abline(a = 0, b = 1, col = "red")
@@ -347,22 +377,31 @@ cntys <- subset(cntys, STATEFP == "25" |
 cntys$STATEFP <- as.integer(cntys$STATEFP)
 cntys$COUNTYFP <- as.integer(cntys$COUNTYFP)
 
-m10_data <- test_dat
+m10_data <- test_dat.rounded
 
 # residuals are in log-space. 
-true_m10_residuals <- exp(log(model_10n$fitted.values) + model_10n$residuals) - model_10n$fitted.values
+# true_m10_residuals <- model_10n$fitted.values - exp(log(model_10n$fitted.values) + model_10n$residuals)
+# observed - predicted
+true_m10_residuals <- model_10n$y - model_10n$fitted.values # using what's already stored in the model object....
+
 m10_data$true_residuals <- true_m10_residuals # residuals(model_10n)
 m10_data$residuals <- residuals(model_10n)
+# m10_data$fitted_values <- model_10n$fitted.values
+# m10_data$observed_nymphs.x <- model_10n$y
 
 # average residuals by county
 m10_data_res <- aggregate(residuals ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
 m10_data_trueres <- aggregate(true_residuals ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
+# m10_data_fitted_values <- aggregate(fitted_values ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
+# m10_data_obs <- aggregate(observed_nymphs.x ~ State_Name + County + COUNTYFP, data = m10_data, FUN = mean)
 
-cntys <- cntys %>%
+  cntys <- cntys %>%
   mutate(State_Name = fips(STATEFP, to = "Name"))
 
 m10_data <- merge(cntys, m10_data_res, by=c("State_Name", "COUNTYFP"))
 m10_data <- merge(m10_data, m10_data_trueres, by=c("State_Name", "COUNTYFP"))
+# m10_data <- merge(m10_data, m10_data_fitted_values, by=c("State_Name", "COUNTYFP"))
+
 ```
 
 ```{r}
@@ -371,10 +410,11 @@ m10_residuals <- ggplot(data = m10_data) +
   geom_sf(data = cntys, fill = "white")+
   scale_x_continuous(breaks = c(-80, -75, -68)) +
   scale_y_continuous(breaks = c(41, 44, 47)) +
-  geom_sf(aes(fill=true_residuals))+
+  geom_sf(aes(fill=(residuals)))+
   scale_fill_viridis_c(name = "Mean Residual", labels = comma, 
-                       trans = transform_pseudo_log(), breaks = c(-10000, -1000, -100, 0, 100, 1000, 10000),
-                       option = "D", direction = 1) +
+                       breaks = c(-3, -2, -1, 0, 1, 2, 3),
+                       option = "D",
+                       limits = c(-3, 3)) +
   theme_tufte(base_size = 12) +
   theme(plot.margin = margin(0.1, 0.1, 0.1, 0.1, "in"),
         legend.justification = "left",
@@ -389,13 +429,15 @@ width = 6, units = "in")
 
 ```{r}
 # calculate MSE from residuals
+
+## NOW IT CALCULATES PROPORTION OF DEVIANCE FROM THIS COUNTY
 RMSE_m10 <- function(x) {
   x <- as.numeric(x)
-  return(sqrt(sum(x^2)/length(x)))
+  return((sum(x^2)/model_10n$deviance)*100) # Calculate percent
 }
 
-stat_dat <- test_dat # datframe to calc statistics on
-stat_dat$stat <- true_m10_residuals # resid(model_10n) # This column will become the MSE once it is calculated
+stat_dat <- test_dat.rounded # datframe to calc statistics on
+stat_dat$stat <- residuals(model_10n) # deviance residuals # resid(model_10n) # This column will become the MSE once it is calculated
 # Calculate MSE per county
 RMSE_data <- aggregate(stat ~ State_Name + County + COUNTYFP, data = stat_dat, FUN = RMSE_m10)
 
@@ -409,8 +451,8 @@ m10_rmse <- ggplot(data = m10_data) +
   geom_sf(data = cntys, fill = "white")+
   scale_x_continuous(breaks = c(-80, -75, -68)) +
   scale_y_continuous(breaks = c(41, 44, 47)) +
-  geom_sf(aes(fill=RMSE))+
-  scale_fill_viridis_c(name = "Root Mean Square Error", labels = comma, trans = "log10") +
+  geom_sf(aes(fill=(RMSE)))+
+  scale_fill_viridis_c(name = "Percent Deviance", labels = comma, trans = "log10") +
   theme_tufte(base_size = 12) +
   theme(plot.margin = margin(0.1, 0.1, 0.1, 0.1, "in"),
         legend.justification = "left",
@@ -419,21 +461,23 @@ m10_rmse <- ggplot(data = m10_data) +
   # theme(legend.position = "none") # +
   # theme(axis.text.y=element_blank())
 m10_rmse
-ggsave(filename = "Figures/root_MSE.png", dpi = 500,
-       width = 6, units = "in")
+ggsave(filename = "Figures/percent_deviance.png", dpi = 500,
+width = 6, units = "in")
 ```
 
 ```{r}
 figure <- ggarrange(m10_residuals, m10_rmse, 
                     labels = c("a)", "b)"),
-                    label.x = c(0.19, 0.19),
-                    label.y = c(0.95, 0.95),
+                    label.x = c(0.20, 0.20),
+                    label.y = c(0.96, 0.96),
                     font.label = list(size = 14, color = "black", face = "plain", family = "sans"),
                     nrow = 2,
-                    align = "v") + bgcolor("white")
+                    align = "v") + bgcolor("white") + 
+    annotate("text", x=0.9, y=0.75, label= "Model bias", size = 3.5, fontface = "bold") + 
+    annotate("text", x=0.9, y=0.25, label= "Model \ngoodness-of-fit", size = 3.5, fontface = "bold")
 figure
 ggsave(filename = "Figures/best_model_bias_error.png", dpi = 500,
-       width = 6, units = "in")
+       width = 7, units = "in")
 ```
 
 

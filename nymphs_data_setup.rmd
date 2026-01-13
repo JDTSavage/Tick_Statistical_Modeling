@@ -34,7 +34,8 @@ library(spdep) # Polygon neighbors
 library(car) # partial-residual plots 
 library(visreg) # better partial-residual plots
 library(corrplot) # correlation plots
-library(MuMIn) # glmm r squared
+# library(MuMIn) # glmm r squared
+library(rsq)
 
 # loadedNamespaces() # loaded packages
 
@@ -65,7 +66,6 @@ library(MuMIn) # glmm r squared
 #adults_pathogens <- na.omit(read.csv(file = "data/All_AP.csv"))
 nymphs_density <- na.omit(read.csv(file = "data/All_N.csv")) ### TRUE NYMPHS
 
-# nymphs_density <- na.omit(read.csv(file = "data/All_NP.csv"))
 # colnames(nymphs_density)[colnames(nymphs_density) == 'Bburgdorferi'] <- 'Nymphs_Ha'
 # colnames(nymphs_density)[colnames(nymphs_density) == 'State'] <- 'State_Name'
 
@@ -218,6 +218,21 @@ median_nymph <- model_data %>%
   aggregate(Nymphs_Ha ~ State_Name + County, median)
 colnames(mean_nymph)[colnames(mean_nymph) == 'Nymphs_Ha'] <- 'mean_nymphs'
 colnames(median_nymph)[colnames(median_nymph) == 'Nymphs_Ha'] <- 'median_nymphs'
+
+# # mean env vars
+# mean_CDD <- model_data %>%
+#   aggregate(CDD_2 ~ State_Name + County, mean)
+# colnames(mean_CDD)[colnames(mean_CDD) == 'CDD_2'] <- 'mean_CDD_2'
+# 
+# mean_VPD <- model_data %>%
+#   aggregate(VPD_2 ~ State_Name + County, mean)
+# colnames(mean_VPD)[colnames(mean_VPD) == 'VPD_2'] <- 'mean_VPD_2'
+# 
+# test_dat <- merge(x = test_dat, y = mean_CDD, by = c("State_Name", "County"), all.x=TRUE)
+# test_dat <- merge(x = test_dat, y = mean_VPD, by = c("State_Name", "County"), all.x=TRUE)
+
+#####
+
 
 test_dat <- merge(x = test_dat, y = mean_nymph, by = c("State_Name", "County"), all.x=TRUE)
 test_dat <- merge(x = test_dat, y = median_nymph, by = c("State_Name", "County"), all.x=TRUE)
