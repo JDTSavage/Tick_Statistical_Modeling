@@ -328,7 +328,7 @@ AIC(fit.nb)
 ```
 # QQ plot figure
 ```{r}
-png(filename = "Figures/QQ-distributions.png", bg = "white",  res = 300, width = 8, height = 16, units = "in")
+pdf(file = "Figures/QQ-distributions.pdf", bg = "white", width = 8, height = 16)
 par(pty="s", mfrow = c(2, 1), mar = c(0, 5, 1, 2) + 0.2,
     cex.lab = 1.8,
     cex.axis = 1.5) # set plots to square, and make a two-row figure

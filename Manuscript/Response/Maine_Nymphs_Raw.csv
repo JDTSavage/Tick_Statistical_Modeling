@@ -1,0 +1,912 @@
+season,county,town,SpecificSite,year,ndays,samples,minutesflagged,Nymphs,nymperhr
+2_Nymph_J/J,Androscoggin,Durham,Runaround Pond,2021,1,1,45,5,6.7
+2_Nymph_J/J,Androscoggin,Lisbon,Beaver Park,2020,1,1,90,0,0
+2_Nymph_J/J,Androscoggin,Poland,Range Pond State Park,2013,1,8,85,4,2.8
+2_Nymph_J/J,Androscoggin,Poland,Range Pond State Park,2019,1,2,50,3,3.6
+2_Nymph_J/J,Androscoggin,Poland,Range Pond State Park,2020,5,5,345,2,0.3
+2_Nymph_J/J,Androscoggin,Poland,Range Pond State Park,2021,5,5,225,12,3.2
+2_Nymph_J/J,Androscoggin,Turner,Androscoggin Riverlands State Park,2019,1,3,120,7,3.5
+2_Nymph_J/J,Androscoggin,Turner,Androscoggin Riverlands State Park,2020,3,3,180,0,0
+2_Nymph_J/J,Androscoggin,Turner,Androscoggin Riverlands State Park,2021,1,1,30,0,0
+2_Nymph_J/J,Androscoggin,Turner,Hinckley Hill Trail,2019,1,5,135,24,10.7
+2_Nymph_J/J,Androscoggin,Turner,Hinckley Hill Trail,2020,1,1,15,0,0
+2_Nymph_J/J,Aroostook,Caribou,Belanger Road,2019,1,2,28,0,0
+2_Nymph_J/J,Aroostook,Madawaska,Courtyard field,2011,2,2,219,0,0
+2_Nymph_J/J,Aroostook,Madawaska,Rail Trail,2011,1,1,105,0,0
+2_Nymph_J/J,Aroostook,Wallagrass,Lower Wallagrass Stream,2017,1,1,180,0,0
+2_Nymph_J/J,Aroostook,Wallagrass,Upper Wallagrass Stream,2017,1,1,180,0,0
+2_Nymph_J/J,Aroostook,Winterville Plt,Cedar Lane,2012,1,1,45,0,0
+2_Nymph_J/J,Aroostook,Winterville Plt,North Shore Road,2012,1,1,60,0,0
+2_Nymph_J/J,Cumberland,Bridgton,Church Street,2007,1,1,60,0,0
+2_Nymph_J/J,Cumberland,Bridgton,Deciduous Forest off Rt 117,2007,1,1,60,0,0
+2_Nymph_J/J,Cumberland,Bridgton,Shawnee Peak,2016,1,1,40,0,0
+2_Nymph_J/J,Cumberland,Cape Elizabeth,1222 Shore Road,1999,1,22,44,4,5.5
+2_Nymph_J/J,Cumberland,Cape Elizabeth,1222 Shore Road,2009,1,2,30,18,36
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Cape Elizabeth Land Trust,1996,1,2,152,2,0.8
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Cape Elizabeth Land Trust,2009,5,54,783,51,3.9
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Cape Elizabeth Land Trust,2011,1,1,30,0,0
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Cape Elizabeth Land Trust,2012,1,3,135,8,3.6
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Cell Tower,2020,4,6,405,11,1.6
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Cell Tower,2021,4,62,33.5,15,26.9
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Cell Tower,2022,1,1,45,0,0
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Crescent Beach State Park,1999,1,22,44,1,1.4
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Crescent Beach State Park,2009,2,6,210,47,13.4
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Crescent Beach State Park,2010,1,2,120,1,0.5
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Crescent Beach State Park,2011,1,2,60,1,1
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Crescent Beach State Park,2015,1,4,100,46,27.6
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Crescent Beach State Park,2016,2,6,270,40,8.9
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid A,2001,1,49,49,53,64.9
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid A,2002,1,49,49,30,36.7
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid A,2003,1,49,49,17,20.8
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid B,2001,1,49,49,3,3.7
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid B,2002,1,50,50,5,6
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid B,2003,1,49,49,4,4.9
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid C,2001,1,49,49,45,55.1
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid C,2002,1,49,49,48,58.8
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Grid C,2003,1,49,49,92,112.7
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Overwintering Site,2020,6,12,615,57,5.6
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Overwintering Site,2021,14,165,3303.5,486,8.8
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Overwintering Site,2022,4,16,570,63,6.6
+2_Nymph_J/J,Cumberland,Cape Elizabeth,REF-1 (Grid 3),2009,4,20,100,65,39
+2_Nymph_J/J,Cumberland,Cape Elizabeth,REF-1 (Grid 3),2010,2,10,50,11,13.2
+2_Nymph_J/J,Cumberland,Cape Elizabeth,REF-2 (Grid 6),2009,4,20,100,79,47.4
+2_Nymph_J/J,Cumberland,Cape Elizabeth,REF-2 (Grid 6),2010,2,10,50,1,1.2
+2_Nymph_J/J,Cumberland,Cape Elizabeth,REF-3 (Grid 9),2009,4,21,105,130,74.3
+2_Nymph_J/J,Cumberland,Cape Elizabeth,REF-3 (Grid 9),2010,2,11,60,3,3
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Runaway Farm,2021,2,4,180,6,2
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Sprague Property,1999,2,47,220,6,1.6
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Sprague Property,2008,3,22,230,79,20.6
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Sprague Property,2011,2,9,510,9,1.1
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Sprague Property,2012,1,4,180,28,9.3
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Sprague Property,2016,6,18,780,81,6.2
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Sprague Property,2018,1,3,90,13,8.7
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Sprague Property,2019,2,34,540,271,30.1
+2_Nymph_J/J,Cumberland,Cape Elizabeth,"Sprague Property, Reference",2008,3,9,115,53,27.7
+2_Nymph_J/J,Cumberland,Cape Elizabeth,"Sprague Property, Reference",2013,3,206,321,65,12.1
+2_Nymph_J/J,Cumberland,Cape Elizabeth,"Sprague Property, Site I",2008,3,15,550,104,11.3
+2_Nymph_J/J,Cumberland,Cape Elizabeth,"Sprague Property, Site II",2008,1,3,30,15,30
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Spurwink Church Cemetery,1996,1,1,68,0,0
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Spurwink Church Cemetery,2010,1,2,80,0,0
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Spurwink Church Cemetery,2012,1,2,60,4,4
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Spurwink Church Cemetery,2017,1,2,30,0,0
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Spurwink Church Cemetery,2021,1,8,330,12,2.2
+2_Nymph_J/J,Cumberland,Cape Elizabeth,Spurwink Church Cemetery,2022,1,1,30,0,0
+2_Nymph_J/J,Cumberland,Long Island,Ballfield,2012,2,5,100,15,9
+2_Nymph_J/J,Cumberland,Long Island,Ballfield,2015,1,3,180,19,6.3
+2_Nymph_J/J,Cumberland,Long Island,Burke Property,1994,1,1,60,0,0
+2_Nymph_J/J,Cumberland,Long Island,Conservation Area,2012,2,3,160,5,1.9
+2_Nymph_J/J,Cumberland,Long Island,Conservation Parcel,2015,1,3,180,12,4
+2_Nymph_J/J,Cumberland,Long Island,Davis Property,1995,1,1,35,3,5.1
+2_Nymph_J/J,Cumberland,Long Island,Ferry Terminal,2015,1,5,300,13,2.6
+2_Nymph_J/J,Cumberland,Long Island,Hoolihan Property,1995,1,1,60,0,0
+2_Nymph_J/J,Cumberland,Long Island,NE Island Avenue,2012,2,5,100,20,12
+2_Nymph_J/J,Cumberland,Long Island,Parker Property,1995,1,1,45,0,0
+2_Nymph_J/J,Cumberland,Long Island,Rat Cove,1995,1,1,41,0,0
+2_Nymph_J/J,Cumberland,Long Island,School,2012,2,3,160,9,3.4
+2_Nymph_J/J,Cumberland,Long Island,School,2015,1,3,180,16,5.3
+2_Nymph_J/J,Cumberland,Long Island,Smith Property,1995,1,1,30,0,0
+2_Nymph_J/J,Cumberland,Long Island,Transfer Station,2015,1,1,60,7,7
+2_Nymph_J/J,Cumberland,Portland,Peaks Island,1997,3,6,463,4,0.5
+2_Nymph_J/J,Cumberland,Portland,Portland Trails,2009,1,35,35,10,17.1
+2_Nymph_J/J,Cumberland,Pownal,Bradbury Mountain State Park,2013,1,2,90,0,0
+2_Nymph_J/J,Cumberland,Pownal,Bradbury Mountain State Park,2019,1,2,480,20,2.5
+2_Nymph_J/J,Cumberland,Pownal,Field,2008,1,1,15,0,0
+2_Nymph_J/J,Cumberland,Pownal,Field,2009,1,1,30,0,0
+2_Nymph_J/J,Cumberland,Pownal,Pasture,2008,1,2,60,0,0
+2_Nymph_J/J,Cumberland,Pownal,Pasture,2009,1,1,30,0,0
+2_Nymph_J/J,Cumberland,Pownal,Pasture,2010,1,1,30,0,0
+2_Nymph_J/J,Cumberland,Pownal,Pond,2009,1,1,30,0,0
+2_Nymph_J/J,Cumberland,Pownal,Road,2010,1,1,50,0,0
+2_Nymph_J/J,Cumberland,Raymond,Hawthorne Road,2020,1,1,70,3,2.6
+2_Nymph_J/J,Cumberland,Raymond,Morgan Meadow Wildlife Management Area,2013,1,8,28,5,10.7
+2_Nymph_J/J,Cumberland,South Portland,South Portland Trails,2009,1,10,10,0,0
+2_Nymph_J/J,Cumberland,Standish,Pond Road,2018,1,1,45,0,0
+2_Nymph_J/J,Cumberland,Standish,Pond Road,2019,1,1,30,0,0
+2_Nymph_J/J,Cumberland,Standish,Portland Water District,2013,1,4,190,1,0.3
+2_Nymph_J/J,Cumberland,Standish,Smith Mill Road,2019,1,2,25,0,0
+2_Nymph_J/J,Cumberland,Standish,Smith Mill Road,2020,2,2,140,4,1.7
+2_Nymph_J/J,Cumberland,Standish,Steep Falls Wildlife Management Area,2016,3,9,460,39,5.1
+2_Nymph_J/J,Cumberland,Standish,Steep Falls Wildlife Management Area,2018,1,3,45,1,1.3
+2_Nymph_J/J,Cumberland,Standish,Steep Falls Wildlife Management Area,2019,1,3,30,0,0
+2_Nymph_J/J,Cumberland,Standish,Steep Falls Wildlife Management Area,2021,3,3,180,30,10
+2_Nymph_J/J,Cumberland,Yarmouth,Lanes Island,2014,1,90,90,38,25.3
+2_Nymph_J/J,Franklin,Chesterville,Chesterville Wildlife Management Area,2019,1,1,45,0,0
+2_Nymph_J/J,Franklin,Farmington,Abbott Park,2019,1,1,30,0,0
+2_Nymph_J/J,Franklin,Farmington,Bonney Woods,2019,1,1,35,0,0
+2_Nymph_J/J,Franklin,Farmington,Flint Woods,2019,1,1,30,0,0
+2_Nymph_J/J,Franklin,Farmington,Titcomb Mountain,2020,1,1,60,0,0
+2_Nymph_J/J,Franklin,Farmington,Titcomb Mountain,2021,1,3,225,7,1.9
+2_Nymph_J/J,Franklin,Temple,Temple Park,2020,1,1,30,0,0
+2_Nymph_J/J,Franklin,Weld,Mount Blue State Park ATV Trail,2020,1,1,30,0,0
+2_Nymph_J/J,Franklin,Weld,Mount Blue State Park Center Hill Rd,2019,1,1,30,0,0
+2_Nymph_J/J,Franklin,Weld,Mount Blue State Park Hardy Center Hill Rd,2019,1,1,30,0,0
+2_Nymph_J/J,Franklin,Weld,Mount Blue State Park Headquarters,2020,2,2,130,0,0
+2_Nymph_J/J,Franklin,Weld,Mount Blue State Park Headquarters,2021,1,3,135,0,0
+2_Nymph_J/J,Franklin,Weld,Tumbledown Mountain,2020,2,2,90,0,0
+2_Nymph_J/J,Franklin,Weld,Tumbledown Mountain,2021,1,3,90,0,0
+2_Nymph_J/J,Franklin,Weld,Webb Beach,2020,1,1,55,0,0
+2_Nymph_J/J,Hancock,Bar Harbor,Compass Harbor,2014,1,20,32,7,13.1
+2_Nymph_J/J,Hancock,Bar Harbor,Indian Point Blagden Preserve,2019,1,3,65,95,87.7
+2_Nymph_J/J,Hancock,Bar Harbor,Indian Point Blagden Preserve,2020,3,3,180,4,1.3
+2_Nymph_J/J,Hancock,Bar Harbor,Indian Point Blagden Preserve,2021,1,1,45,54,72
+2_Nymph_J/J,Hancock,Ellsworth,Stanwood Wildlife Sanctuary,2020,1,1,70,0,0
+2_Nymph_J/J,Hancock,Mount Desert,Alfred Butler Memorial Trail,2017,1,1,35,0,0
+2_Nymph_J/J,Hancock,Mount Desert,Blagdon Preserve,2015,1,1,30,0,0
+2_Nymph_J/J,Hancock,Mount Desert,Compass Harbor,2015,1,1,60,0,0
+2_Nymph_J/J,Hancock,Mount Desert,Compass Harbor,2017,1,1,60,7,7
+2_Nymph_J/J,Hancock,Mount Desert,Indian Point Blagden Preserve,2017,2,2,120,12,6
+2_Nymph_J/J,Hancock,Mount Desert,Lakewood Trail,2015,1,1,45,0,0
+2_Nymph_J/J,Hancock,Mount Desert,MDI High School,2015,1,1,60,0,0
+2_Nymph_J/J,Hancock,Mount Desert,MDI High School,2017,1,1,45,3,4
+2_Nymph_J/J,Hancock,Mount Desert,Owen Property,2015,1,1,30,0,0
+2_Nymph_J/J,Hancock,Mount Desert,Pooler Farm,2017,1,2,80,4,3
+2_Nymph_J/J,Hancock,Mount Desert,Seawall Campground,2015,1,1,60,0,0
+2_Nymph_J/J,Hancock,Mount Desert,Somes-Meynell Wildlife Sanctuary,2017,1,1,65,11,10.2
+2_Nymph_J/J,Hancock,Mount Desert,Somes-Meynell Wildlife Sanctuary,2019,1,2,60,20,20
+2_Nymph_J/J,Hancock,Mount Desert,Somes-Meynell Wildlife Sanctuary,2020,3,3,180,12,4
+2_Nymph_J/J,Hancock,Mount Desert,Somes-Meynell Wildlife Sanctuary,2021,1,1,60,24,24
+2_Nymph_J/J,Hancock,Orland,Great Pond Mountain Wildlands,2021,2,2,150,15,6
+2_Nymph_J/J,Hancock,Swans Island,15 Beale Point Road,2017,1,1,60,4,4
+2_Nymph_J/J,Hancock,Swans Island,15 Beale Point Road,2020,1,2,120,14,7
+2_Nymph_J/J,Hancock,Swans Island,Atlantic Avenue,2018,2,4,165,9,3.3
+2_Nymph_J/J,Hancock,Swans Island,Atlantic Cemetery,2018,3,6,180,8,2.7
+2_Nymph_J/J,Hancock,Swans Island,Bailey Property,2018,1,3,50,9,10.8
+2_Nymph_J/J,Hancock,Swans Island,Black  Property,1997,1,1,85,0,0
+2_Nymph_J/J,Hancock,Swans Island,Bryan Property Property,1997,1,1,87,0,0
+2_Nymph_J/J,Hancock,Swans Island,Buckle Harbor,2017,1,1,60,9,9
+2_Nymph_J/J,Hancock,Swans Island,Buckle Harbor,2018,2,6,235,16,4.1
+2_Nymph_J/J,Hancock,Swans Island,Buckle Harbor,2020,1,1,30,2,4
+2_Nymph_J/J,Hancock,Swans Island,Burnt Coat Harbor Lighthouse,2019,1,2,60,28,28
+2_Nymph_J/J,Hancock,Swans Island,Cabot  Property,2003,1,1,30,3,6
+2_Nymph_J/J,Hancock,Swans Island,Cabot Property,2003,1,1,30,0,0
+2_Nymph_J/J,Hancock,Swans Island,Cabot Property,2005,1,3,165,6,2.2
+2_Nymph_J/J,Hancock,Swans Island,East Point,2018,1,1,30,1,2
+2_Nymph_J/J,Hancock,Swans Island,Ferry Terminal,2003,1,1,30,1,2
+2_Nymph_J/J,Hancock,Swans Island,Ferry Terminal,2017,1,1,60,2,2
+2_Nymph_J/J,Hancock,Swans Island,Ferry Terminal,2018,1,2,60,6,6
+2_Nymph_J/J,Hancock,Swans Island,Ferry Terminal,2019,1,4,50,25,30
+2_Nymph_J/J,Hancock,Swans Island,Ferry Terminal,2020,1,2,85,2,1.4
+2_Nymph_J/J,Hancock,Swans Island,Fine Sand Beach,2018,1,3,90,1,0.7
+2_Nymph_J/J,Hancock,Swans Island,Goose Pond,1997,1,1,61,0,0
+2_Nymph_J/J,Hancock,Swans Island,Joyce Beach (Atlantic) (Atlantic),2018,3,7,330,65,11.8
+2_Nymph_J/J,Hancock,Swans Island,Joyce Beach (Atlantic) (Atlantic),2019,1,2,75,73,58.4
+2_Nymph_J/J,Hancock,Swans Island,Keene  Property,1997,1,1,100,0,0
+2_Nymph_J/J,Hancock,Swans Island,Lewis  Property,1997,1,1,95,0,0
+2_Nymph_J/J,Hancock,Swans Island,Lighthouse,2018,4,10,403,6,0.9
+2_Nymph_J/J,Hancock,Swans Island,Lighthouse,2020,1,1,30,1,2
+2_Nymph_J/J,Hancock,Swans Island,Lily Pond,1997,1,1,104,0,0
+2_Nymph_J/J,Hancock,Swans Island,Loehr Property,2003,1,1,30,1,2
+2_Nymph_J/J,Hancock,Swans Island,Loehr Property,2005,1,2,120,6,3
+2_Nymph_J/J,Hancock,Swans Island,Phinney Point,2020,1,2,60,4,4
+2_Nymph_J/J,Hancock,Swans Island,Quarry Trail (Swan's Island),2018,1,3,160,1,0.4
+2_Nymph_J/J,Hancock,Swans Island,Quarry Trail (Swan's Island),2019,1,2,75,1,0.8
+2_Nymph_J/J,Hancock,Swans Island,Red Point,1995,1,1,33,0,0
+2_Nymph_J/J,Hancock,Swans Island,Red Point,1997,1,1,32,0,0
+2_Nymph_J/J,Hancock,Swans Island,Red Point,2018,2,6,230,4,1
+2_Nymph_J/J,Hancock,Swans Island,School,2018,2,4,120,13,6.5
+2_Nymph_J/J,Hancock,Swans Island,Simpson Property,1997,1,1,135,1,0.4
+2_Nymph_J/J,Hancock,Swans Island,Simpson Property,2003,1,1,30,1,2
+2_Nymph_J/J,Hancock,Swans Island,Simpson Property,2005,1,1,45,0,0
+2_Nymph_J/J,Hancock,Swans Island,Simpson Property,2018,2,4,105,20,11.4
+2_Nymph_J/J,Hancock,Swans Island,Stockbridge Hill,2018,1,3,60,3,3
+2_Nymph_J/J,Hancock,Swans Island,Toothacher Cove,1997,1,1,50,1,1.2
+2_Nymph_J/J,Hancock,Swans Island,Town Park,2017,1,1,60,4,4
+2_Nymph_J/J,Hancock,Swans Island,Town Pond,1995,1,1,43,0,0
+2_Nymph_J/J,Kennebec,Albion,Abbott Road,2007,1,2,120,1,0.5
+2_Nymph_J/J,Kennebec,Albion,Bessey Ridge Road,2007,1,2,90,0,0
+2_Nymph_J/J,Kennebec,Augusta,Kennebec Valley Land Trust,2018,5,11,660,8,0.7
+2_Nymph_J/J,Kennebec,Augusta,Savage Park,2016,1,2,90,6,4
+2_Nymph_J/J,Kennebec,Augusta,Savage Park,2019,1,1,60,18,18
+2_Nymph_J/J,Kennebec,Augusta,Savage Park,2020,1,1,60,2,2
+2_Nymph_J/J,Kennebec,Augusta,Savage Park,2021,2,2,80,7,5.3
+2_Nymph_J/J,Kennebec,Augusta,Sportsman's Alliance of Maine,2021,3,4,115,19,9.9
+2_Nymph_J/J,Kennebec,Augusta,Tyler Pond,2021,1,1,45,1,1.3
+2_Nymph_J/J,Kennebec,China,3 Mile Pond Rest Area Rte 3,2007,1,1,30,0,0
+2_Nymph_J/J,Kennebec,Clinton,Hillcrest Drive,2019,1,1,60,29,29
+2_Nymph_J/J,Kennebec,Hallowell,Stevens Commons,2021,5,5,205,21,6.1
+2_Nymph_J/J,Kennebec,Randolph,Narrow Gauge Trail,2016,1,1,30,0,0
+2_Nymph_J/J,Kennebec,Sidney,Davidson Preserve,2012,1,1,31,2,3.9
+2_Nymph_J/J,Kennebec,Sidney,Land Trust,2011,1,3,180,20,6.7
+2_Nymph_J/J,Kennebec,Sidney,Reynolds Forest,2007,1,1,60,7,7
+2_Nymph_J/J,Kennebec,Sidney,Reynolds Forest,2011,1,2,450,6,0.8
+2_Nymph_J/J,Kennebec,Sidney,Reynolds Forest,2012,1,3,225,11,2.9
+2_Nymph_J/J,Kennebec,Sidney,Reynolds Forest,2013,1,1,80,2,1.5
+2_Nymph_J/J,Kennebec,Sidney,Reynolds Forest,2016,1,1,35,6,10.3
+2_Nymph_J/J,Kennebec,Sidney,Reynolds Forest,2019,1,1,60,33,33
+2_Nymph_J/J,Kennebec,Sidney,Reynolds Forest,2020,1,1,45,1,1.3
+2_Nymph_J/J,Kennebec,Sidney,Reynolds Forest,2021,3,3,125,32,15.4
+2_Nymph_J/J,Kennebec,Sidney,Savage Park,2012,1,2,65,4,3.7
+2_Nymph_J/J,Kennebec,Sidney,Sidney Trails,2011,1,6,120,5,2.5
+2_Nymph_J/J,Kennebec,Vassalboro,411 Tabor Hill Road,2011,1,1,120,0,0
+2_Nymph_J/J,Kennebec,Vassalboro,Davidson Nature Preserve,2011,1,2,105,0,0
+2_Nymph_J/J,Kennebec,Vassalboro,Davidson Nature Preserve,2016,1,4,150,5,2
+2_Nymph_J/J,Kennebec,Vassalboro,Davidson Nature Preserve,2021,1,1,35,0,0
+2_Nymph_J/J,Kennebec,Vassalboro,Davidson Preserve,2012,1,3,90,9,6
+2_Nymph_J/J,Kennebec,Vassalboro,Davidson Preserve,2013,1,2,210,6,1.7
+2_Nymph_J/J,Kennebec,Vassalboro,Davidson Property,2010,1,7,525,1,0.1
+2_Nymph_J/J,Kennebec,Vassalboro,Land trust,2011,1,1,120,1,0.5
+2_Nymph_J/J,Kennebec,Waterville,Smiley Avenue,2011,1,2,180,0,0
+2_Nymph_J/J,Kennebec,Wayne,Dean Property,1995,1,1,60,0,0
+2_Nymph_J/J,Kennebec,Wayne,Reiter Property,1995,2,2,75,0,0
+2_Nymph_J/J,Knox,Isle Au Haut,Boom Beach,1991,2,3,216,2,0.6
+2_Nymph_J/J,Knox,Isle Au Haut,Boom Beach,1996,1,1,82,13,9.5
+2_Nymph_J/J,Knox,Isle Au Haut,Boom Beach,2020,2,9,480,5,0.6
+2_Nymph_J/J,Knox,Isle Au Haut,Boom Beach,2021,1,4,420,37,5.3
+2_Nymph_J/J,Knox,Isle Au Haut,Cell Tower,2020,1,4,240,2,0.5
+2_Nymph_J/J,Knox,Isle Au Haut,Cell Tower,2021,1,4,120,9,4.5
+2_Nymph_J/J,Knox,Isle Au Haut,Dennis Homestead,2020,1,1,60,0,0
+2_Nymph_J/J,Knox,Isle Au Haut,Duck Harbor,2020,1,3,180,0,0
+2_Nymph_J/J,Knox,Isle Au Haut,Duck Harbor,2021,1,5,300,5,1
+2_Nymph_J/J,Knox,Isle Au Haut,Grid,1991,2,2,144,0,0
+2_Nymph_J/J,Knox,Isle Au Haut,Head Harbor,2020,1,2,60,2,2
+2_Nymph_J/J,Knox,Isle Au Haut,Head Harbor,2021,1,4,240,6,1.5
+2_Nymph_J/J,Knox,Isle Au Haut,Long Pond,1996,1,1,61,0,0
+2_Nymph_J/J,Knox,Isle Au Haut,Moore's Harbor,2020,1,4,240,2,0.5
+2_Nymph_J/J,Knox,Isle Au Haut,Moore's Harbor,2021,1,5,300,8,1.6
+2_Nymph_J/J,Knox,Matinicus Isle Plt,Matinicus Rock Boathouse,2007,2,18,885,0,0
+2_Nymph_J/J,Knox,Owls Head,Birch Point State Park,2017,1,1,38,0,0
+2_Nymph_J/J,Knox,Owls Head,Turkey Cove,2017,1,1,15,0,0
+2_Nymph_J/J,Knox,Owls Head,Waldo Tyler Wildlife Management,2017,1,1,38,5,7.9
+2_Nymph_J/J,Knox,Rockland,Benner Hill,2011,1,2,140,1,0.4
+2_Nymph_J/J,Knox,Rockland,Bog Road,2012,1,6,180,19,6.3
+2_Nymph_J/J,Knox,Rockland,Cell Tower,2012,1,4,120,40,20
+2_Nymph_J/J,Knox,Rockland,Oyster River Bog,2011,1,2,80,4,3
+2_Nymph_J/J,Knox,Rockland,Oyster River Bog,2013,1,144,144,11,4.6
+2_Nymph_J/J,Knox,Rockland,Oyster River Bog,2016,1,6,330,18,3.3
+2_Nymph_J/J,Knox,Rockland,Oyster River Bog,2017,2,3,195,0,0
+2_Nymph_J/J,Knox,Rockland,Oyster River Bog,2018,2,5,180,4,1.3
+2_Nymph_J/J,Knox,Rockland,Oyster River Bog,2019,2,9,290,66,13.7
+2_Nymph_J/J,Knox,Rockland,Oyster River Bog,2020,1,2,120,3,1.5
+2_Nymph_J/J,Knox,Rockland,Oyster River Bog,2022,1,2,60,1,1
+2_Nymph_J/J,Knox,Rockland,Payson Park,2012,1,1,30,0,0
+2_Nymph_J/J,Knox,Rockland,Steel Woods,2012,1,4,120,10,5
+2_Nymph_J/J,Knox,Rockland,Thomaston Cemetery,2016,1,3,135,4,1.8
+2_Nymph_J/J,Knox,Saint George,Kinney Woods Road,2017,1,1,26,1,2.3
+2_Nymph_J/J,Knox,Saint George,Saint George Town Forest,2020,1,1,90,0,0
+2_Nymph_J/J,Knox,Saint George,Town Park,2016,1,6,285,27,5.7
+2_Nymph_J/J,Knox,South Thomaston,Anderson Cemetery,2020,1,1,120,0,0
+2_Nymph_J/J,Knox,South Thomaston,Waldo Tyler Wildlife Management,2017,1,1,40,15,22.5
+2_Nymph_J/J,Knox,Thomaston,Cemetery,2018,1,2,30,5,10
+2_Nymph_J/J,Knox,Thomaston,Georges Highland Path/Water Tower,2020,1,1,15,0,0
+2_Nymph_J/J,Knox,Thomaston,Georges Highland Path/Water Tower,2021,1,1,60,0,0
+2_Nymph_J/J,Knox,Thomaston,Georges Highland Path/Water Tower,2022,1,2,60,0,0
+2_Nymph_J/J,Knox,Thomaston,Oyster River Bog,2009,1,24,24,0,0
+2_Nymph_J/J,Knox,Thomaston,Thomaston Cemetery,2016,1,2,60,5,5
+2_Nymph_J/J,Knox,Thomaston,Thomaston Town Forest,2009,1,17,17,0,0
+2_Nymph_J/J,Knox,Thomaston,Water Tower,2016,1,1,30,3,6
+2_Nymph_J/J,Knox,Thomaston,Water Tower,2017,1,2,90,0,0
+2_Nymph_J/J,Knox,Thomaston,Water Tower,2018,1,2,60,3,3
+2_Nymph_J/J,Knox,Thomaston,Water Tower,2019,2,5,210,30,8.6
+2_Nymph_J/J,Knox,Vinalhaven,Armbrust Hill Wildlife Preserve,2017,1,1,70,3,2.6
+2_Nymph_J/J,Knox,Vinalhaven,Campbell Preserve,2017,1,1,40,3,4.5
+2_Nymph_J/J,Knox,Vinalhaven,Campbell Preserve,2019,1,2,20,6,18
+2_Nymph_J/J,Knox,Vinalhaven,Campbell Preserve,2021,1,4,180,51,17
+2_Nymph_J/J,Knox,Vinalhaven,Carrying Place,2017,1,2,60,4,4
+2_Nymph_J/J,Knox,Vinalhaven,Fox Rocks,2019,1,2,35,34,58.3
+2_Nymph_J/J,Knox,Vinalhaven,Huber Preserve,2015,1,1,30,0,0
+2_Nymph_J/J,Knox,Vinalhaven,Lanes Island,1993,1,1,60,0,0
+2_Nymph_J/J,Knox,Vinalhaven,Lanes Island,2015,1,3,120,0,0
+2_Nymph_J/J,Knox,Vinalhaven,Lanes Island,2019,1,2,60,0,0
+2_Nymph_J/J,Knox,Vinalhaven,Middle Mountain Town Park,2015,1,3,90,13,8.7
+2_Nymph_J/J,Knox,Vinalhaven,Middle Mountain Town Park,2017,1,3,185,45,14.6
+2_Nymph_J/J,Knox,Vinalhaven,Middle Mountain Town Park,2019,1,2,90,33,22
+2_Nymph_J/J,Knox,Vinalhaven,Middle Mountain Town Park,2021,1,4,240,47,11.8
+2_Nymph_J/J,Knox,Vinalhaven,Moody Place,1994,1,2,60,0,0
+2_Nymph_J/J,Knox,Vinalhaven,Perry Creek,2017,1,4,150,36,14.4
+2_Nymph_J/J,Knox,Vinalhaven,Poor Farm,1993,1,1,60,0,0
+2_Nymph_J/J,Knox,Vinalhaven,Poor Farm,2015,1,2,60,1,1
+2_Nymph_J/J,Knox,Vinalhaven,Whitmore,2021,1,2,60,2,2
+2_Nymph_J/J,Knox,Warren,Trolley Marsh Preserve,2020,1,1,30,0,0
+2_Nymph_J/J,Knox,Warren,Trolley Marsh Preserve,2022,1,2,45,0,0
+2_Nymph_J/J,Lincoln,Alna,Sheepscot Valley Conservation Association,2009,2,30,30,2,4
+2_Nymph_J/J,Lincoln,Damariscotta,Sherman Marsh,2011,1,1,30,0,0
+2_Nymph_J/J,Lincoln,Damariscotta,Steel Woods,2011,1,1,30,2,4
+2_Nymph_J/J,Lincoln,Edgecomb,Schmid Preserve,2019,1,2,120,6,3
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Alder Trail,1991,2,2,120,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Alder Trail,1992,2,2,135,9,4
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Alder Trail,1997,2,2,179,12,4
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Alder Trail,1998,1,1,120,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Alder Trail,2000,1,1,75,2,1.6
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Alder Trail,2001,1,1,67,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Alder Trail,2002,2,2,80,2,1.5
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Alder Trail,2003,1,1,45,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Ballfield,1999,1,1,102,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Ballfield,2001,1,1,60,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Ballfield,2002,1,1,45,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Black Head Trail,1997,1,1,75,1,0.8
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Black Head Trail,2000,1,1,60,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Burnt Head Trail,1993,1,1,150,3,1.2
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Burnt Head Trail,1997,1,1,129,21,9.8
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Burnt Head Trail,1998,1,1,111,5,2.7
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Evergreen Trail,1997,1,1,120,6,3
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Green Point Trail,1998,1,2,120,2,1
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Green Point Trail,1999,1,1,110,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Green Point Trail,2000,1,1,30,6,12
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Green Point Trail,2002,1,1,45,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Gull Cove,1996,1,1,97,2,1.2
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Ice Pond,2001,1,1,30,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Ice Pond,2002,1,1,30,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lighthouse,1991,2,3,480,57,7.1
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lighthouse,1995,1,1,30,5,10
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lighthouse,1996,1,1,96,13,8.1
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lighthouse,1997,2,2,201,5,1.5
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lighthouse,1998,1,1,120,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lighthouse,1999,1,2,120,1,0.5
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lighthouse,2001,2,2,110,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lighthouse,2003,1,1,45,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lobster Cove,1993,1,2,60,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lobster Cove,1998,1,1,90,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Lobster Cove,2002,1,1,30,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Manana Island,1997,1,1,170,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Maple Trail,2001,1,1,30,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Pebbly Beach Trail,1997,1,2,230,13,3.4
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Pumphouse,1992,1,1,75,1,0.8
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Swim Beach,1997,1,1,62,2,1.9
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 1,2000,1,1,30,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 1,2002,1,2,90,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 14,1997,1,1,130,10,4.6
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 14,1998,1,1,127,13,6.1
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 14,1999,1,3,360,2,0.3
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 14,2001,1,1,60,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 14,2002,1,1,45,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 14,2003,1,1,60,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 15,1998,1,1,120,12,6
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 15,1999,1,1,114,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 15,2000,1,1,60,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 15,2001,1,1,75,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 15,2002,1,1,60,1,1
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 15,2003,1,1,45,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 5,1999,1,2,172,1,0.3
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 5,2001,1,1,75,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail 5,2003,1,1,60,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Trail F,1997,1,1,165,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Underhill Trail,1997,1,1,62,1,1
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Underhill Trail,1998,1,1,140,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Underhill Trail,2002,1,1,35,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,Water Tower,1993,1,1,65,3,2.8
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,White Head Trail,1997,1,1,68,1,0.9
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,White Head Trail,1998,2,2,180,1,0.3
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,White Head Trail,1999,1,1,120,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,White Head Trail,2000,1,3,163,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,White Head Trail,2001,1,1,60,0,0
+2_Nymph_J/J,Lincoln,Monhegan Island Plt,White Head Trail,2003,1,1,90,0,0
+2_Nymph_J/J,Lincoln,Newcastle,Marsh River Bog,2018,1,2,60,0,0
+2_Nymph_J/J,Lincoln,Newcastle,Marsh River Bog,2019,3,5,300,57,11.4
+2_Nymph_J/J,Lincoln,Newcastle,Marsh River Bog,2020,1,1,60,0,0
+2_Nymph_J/J,Oxford,Bethel,Chadborne Tree Farm,2007,1,1,45,0,0
+2_Nymph_J/J,Oxford,Bethel,Evans Notch Ranger Station,2007,1,1,60,0,0
+2_Nymph_J/J,Oxford,Bethel,Lond Tree Farm,2007,1,1,60,0,0
+2_Nymph_J/J,Oxford,Bethel,Wooded Wetland owned by the Academy,2007,1,1,45,0,0
+2_Nymph_J/J,Oxford,Brownfield,Brownfield Wildlife Management Area,2016,1,2,60,0,0
+2_Nymph_J/J,Oxford,Brownfield,Brownfield Wildlife Management Area,2019,1,2,30,1,2
+2_Nymph_J/J,Oxford,Brownfield,Brownfield Wildlife Management Area,2020,1,1,70,0,0
+2_Nymph_J/J,Oxford,Fryeburg,Brownfield Wildlife Management Area,2016,1,3,90,0,0
+2_Nymph_J/J,Oxford,Fryeburg,Cornshod Road,2007,1,1,45,0,0
+2_Nymph_J/J,Oxford,Fryeburg,Fryeburg Road Woodland,2007,1,1,60,0,0
+2_Nymph_J/J,Oxford,Fryeburg,Main Street,2007,1,1,45,0,0
+2_Nymph_J/J,Oxford,Fryeburg,Mountain Trail,2016,1,1,40,0,0
+2_Nymph_J/J,Oxford,Fryeburg,Sabattus Road,2007,1,1,90,0,0
+2_Nymph_J/J,Oxford,Fryeburg,Saco River West Bank Trail,2007,1,1,90,0,0
+2_Nymph_J/J,Oxford,Hiram,Mount Cutler,2019,1,1,65,5,4.6
+2_Nymph_J/J,Oxford,Hiram,Mount Cutler,2021,1,1,20,0,0
+2_Nymph_J/J,Oxford,Lovell,Sabattus Road,2007,1,1,45,0,0
+2_Nymph_J/J,Oxford,Norway,Roberts Farm Preserve,2020,2,2,150,0,0
+2_Nymph_J/J,Oxford,Norway,Roberts Farm Preserve,2021,2,2,120,4,2
+2_Nymph_J/J,Oxford,Waterford,Hawk Mountain,2021,2,2,75,1,0.8
+2_Nymph_J/J,Oxford,Woodstock,Bucks and Lapham Ledges Hiking Trail,2020,1,1,45,0,0
+2_Nymph_J/J,Penobscot,Bangor,Bangor City Forest,2019,2,6,255,0,0
+2_Nymph_J/J,Penobscot,Bangor,Bangor City Forest,2020,4,4,95,0,0
+2_Nymph_J/J,Penobscot,Bangor,Brown Woods,2019,1,1,60,0,0
+2_Nymph_J/J,Penobscot,Bangor,Brown Woods,2020,4,4,84,0,0
+2_Nymph_J/J,Penobscot,Corinna,Bailey,2011,1,1,45,0,0
+2_Nymph_J/J,Penobscot,Garland,Jones,2011,1,1,30,0,0
+2_Nymph_J/J,Penobscot,Garland,Sherman,2011,1,1,60,0,0
+2_Nymph_J/J,Penobscot,Garland,Whiting Road,2020,1,1,55,0,0
+2_Nymph_J/J,Penobscot,Orono,Demeritt Forest,2019,2,2,150,3,1.2
+2_Nymph_J/J,Penobscot,Orono,Demeritt Forest,2020,4,4,90,0,0
+2_Nymph_J/J,Piscataquis,Atkinson,Atkinson Road,2019,1,1,60,0,0
+2_Nymph_J/J,Piscataquis,Atkinson,Dyer Road,2020,1,1,35,0,0
+2_Nymph_J/J,Piscataquis,Beaver Cove,B-52 Crash Site Trail,2021,1,1,90,0,0
+2_Nymph_J/J,Piscataquis,Beaver Cove,Lily Bay State Park,2020,1,1,50,0,0
+2_Nymph_J/J,Piscataquis,Beaver Cove,Lily Bay State Park,2021,1,1,50,0,0
+2_Nymph_J/J,Piscataquis,Blanchard Twp,Abbot,2011,1,1,60,0,0
+2_Nymph_J/J,Piscataquis,Dover-Foxcroft,Evon,2011,1,1,60,0,0
+2_Nymph_J/J,Piscataquis,Dover-Foxcroft,Flanders Hill,2011,1,1,50,0,0
+2_Nymph_J/J,Piscataquis,Dover-Foxcroft,Fletcher Road,2019,1,1,60,0,0
+2_Nymph_J/J,Piscataquis,Dover-Foxcroft,Peaks-Kenney State Park,2020,1,1,60,0,0
+2_Nymph_J/J,Piscataquis,Dover-Foxcroft,Weymouth,2011,1,1,10,0,0
+2_Nymph_J/J,Piscataquis,Greenville,Little Moose Maine Public Reserve Land,2021,1,1,45,0,0
+2_Nymph_J/J,Piscataquis,Guilford,Borestone Mountain Trail,2021,1,1,45,0,0
+2_Nymph_J/J,Piscataquis,Guilford,Guilford Memorial River Walk,2019,1,1,60,0,0
+2_Nymph_J/J,Piscataquis,Monson,Monson Appalachian Trail,2020,1,1,30,0,0
+2_Nymph_J/J,Piscataquis,Monson,Monson Appalachian Trail,2021,1,1,60,0,0
+2_Nymph_J/J,Piscataquis,Parkman,Kafka,2011,1,1,60,0,0
+2_Nymph_J/J,Piscataquis,Parkman,Raymond,2011,1,1,45,0,0
+2_Nymph_J/J,Piscataquis,Sangerville,Flanders Hill,2011,1,1,30,0,0
+2_Nymph_J/J,Piscataquis,Sangerville,Townhouse Road,2011,1,1,30,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Bald Head,1997,1,1,140,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Bald Head,2019,1,1,25,11,26.4
+2_Nymph_J/J,Sagadahoc,Arrowsic,Georgetown Audubon Sanctuary,1997,1,1,37,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Griffith Head,1994,2,2,75,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Holt Research Forest,1993,3,3,165,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Holt Research Forest,1994,1,1,30,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Holt Research Forest,2005,1,10,100,2,1.2
+2_Nymph_J/J,Sagadahoc,Arrowsic,Holt Research Forest,2006,1,3,30,3,6
+2_Nymph_J/J,Sagadahoc,Arrowsic,Holt Research Forest,2019,3,3,245,81,19.8
+2_Nymph_J/J,Sagadahoc,Arrowsic,Holt Research Forest,2020,3,3,185,20,6.5
+2_Nymph_J/J,Sagadahoc,Arrowsic,Holt Research Forest,2021,1,1,90,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Josephine Newman Audubon Sanctuary,1994,1,1,30,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Lyons Property,1997,1,1,64,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Minot Circle,1997,1,1,89,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Todds Head Marsh,1994,1,1,30,0,0
+2_Nymph_J/J,Sagadahoc,Arrowsic,Trap Site C,1997,1,1,74,0,0
+2_Nymph_J/J,Sagadahoc,Georgetown,Flying Point Preserve,2019,1,1,70,51,43.7
+2_Nymph_J/J,Sagadahoc,Georgetown,Flying Point Preserve,2020,1,2,105,7,4
+2_Nymph_J/J,Sagadahoc,Georgetown,Josephine Newman Audubon Sanctuary,2020,2,2,110,42,22.9
+2_Nymph_J/J,Sagadahoc,Georgetown,Josephine Newman Audubon Sanctuary,2021,1,1,60,0,0
+2_Nymph_J/J,Sagadahoc,Richmond,Bowdoinham WMA,2020,1,1,60,1,1
+2_Nymph_J/J,Somerset,Caratunk,Caratunk Appalacian Trail,2020,2,2,100,0,0
+2_Nymph_J/J,Somerset,Caratunk,Caratunk Appalacian Trail,2021,1,1,40,0,0
+2_Nymph_J/J,Somerset,Caratunk,Caratunk Cemetery,2019,3,4,195,1,0.3
+2_Nymph_J/J,Somerset,Caratunk,Caratunk Cemetery,2020,2,2,125,0,0
+2_Nymph_J/J,Somerset,Caratunk,Caratunk Cemetery,2021,1,2,70,0,0
+2_Nymph_J/J,Somerset,Fairfield,Bear Mountain ATV,2020,1,1,60,0,0
+2_Nymph_J/J,Somerset,Fairfield,Bevier Property,2007,1,2,300,8,1.6
+2_Nymph_J/J,Somerset,Fairfield,East Pond,2007,1,1,120,0,0
+2_Nymph_J/J,Somerset,Fairfield,Martin Stream,2019,1,2,45,0,0
+2_Nymph_J/J,Somerset,Madison,Robbins Hill Recreation Area,2019,2,2,120,1,0.5
+2_Nymph_J/J,Somerset,Mercer,Mercer ATV,2020,1,1,60,0,0
+2_Nymph_J/J,Somerset,Saint Albans,Saint Albans Wildlife Management Area,2019,1,1,60,8,8
+2_Nymph_J/J,Somerset,Solon,Rabbit Road,2019,1,1,90,0,0
+2_Nymph_J/J,Somerset,Solon,Robbins Hill Recreation Area,2019,1,5,240,2,0.5
+2_Nymph_J/J,Somerset,Solon,Robbins Hill Recreation Area,2020,2,2,130,0,0
+2_Nymph_J/J,Somerset,Solon,Robbins Hill Recreation Area,2021,1,3,150,1,0.4
+2_Nymph_J/J,Somerset,West Forks Plt,Moxie Falls,2019,1,2,120,0,0
+2_Nymph_J/J,Somerset,West Forks Plt,Moxie Falls,2020,2,2,135,0,0
+2_Nymph_J/J,Somerset,West Forks Plt,Moxie Falls,2021,1,1,55,0,0
+2_Nymph_J/J,Waldo,Belfast,Cell Tower,2011,1,2,60,1,1
+2_Nymph_J/J,Waldo,Belfast,Little River Trail,2021,2,2,90,5,3.3
+2_Nymph_J/J,Waldo,Belfast,Pulic Reserve Land,2011,1,1,30,2,4
+2_Nymph_J/J,Waldo,Burnham,North Horseback Road,2019,2,2,90,5,3.3
+2_Nymph_J/J,Waldo,Islesboro,Airport,2019,1,2,40,62,93
+2_Nymph_J/J,Waldo,Islesboro,Airport,2020,1,2,40,2,3
+2_Nymph_J/J,Waldo,Islesboro,Airport,2021,3,3,180,74,24.7
+2_Nymph_J/J,Waldo,Islesboro,Big Tree Beach,2018,1,4,60,17,17
+2_Nymph_J/J,Waldo,Islesboro,Bonnet Property,1994,2,2,105,0,0
+2_Nymph_J/J,Waldo,Islesboro,Bonnet Property,1997,1,1,155,1,0.4
+2_Nymph_J/J,Waldo,Islesboro,Bonnet Property,2010,1,4,200,4,1.2
+2_Nymph_J/J,Waldo,Islesboro,Broad Cove Preserve,2015,1,2,60,4,4
+2_Nymph_J/J,Waldo,Islesboro,Broad Point Preserve,2017,1,1,45,1,1.3
+2_Nymph_J/J,Waldo,Islesboro,Broad Point Preserve,2018,1,2,20,0,0
+2_Nymph_J/J,Waldo,Islesboro,Broad Point Preserve,2021,2,2,60,7,7
+2_Nymph_J/J,Waldo,Islesboro,Cregar Center,2015,1,3,90,16,10.7
+2_Nymph_J/J,Waldo,Islesboro,Cregar Center,2016,2,4,175,23,7.9
+2_Nymph_J/J,Waldo,Islesboro,Cregar Center,2018,1,1,15,9,36
+2_Nymph_J/J,Waldo,Islesboro,East Shore Road,2011,1,2,90,15,10
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,1997,1,1,55,0,0
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,2010,1,3,75,1,0.8
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,2011,1,3,55,28,30.5
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,2012,1,6,180,35,11.7
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,2013,1,3,30,8,16
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,2015,2,4,55,12,13.1
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,2016,1,2,90,8,5.3
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,2018,1,1,5,1,12
+2_Nymph_J/J,Waldo,Islesboro,Ferry Terminal,2021,1,1,30,7,14
+2_Nymph_J/J,Waldo,Islesboro,Golf Course,2013,1,3,89,21,14.2
+2_Nymph_J/J,Waldo,Islesboro,Gray Poperty,1997,1,1,40,0,0
+2_Nymph_J/J,Waldo,Islesboro,Gregar Property,2018,1,2,30,13,26
+2_Nymph_J/J,Waldo,Islesboro,Hayground,2010,1,1,30,0,0
+2_Nymph_J/J,Waldo,Islesboro,Herbert Preserve,2017,1,2,105,9,5.1
+2_Nymph_J/J,Waldo,Islesboro,Herbert Preserve,2018,1,3,40,10,15
+2_Nymph_J/J,Waldo,Islesboro,Herbert Preserve,2019,1,2,30,5,10
+2_Nymph_J/J,Waldo,Islesboro,Hutchins Island,1994,1,1,40,0,0
+2_Nymph_J/J,Waldo,Islesboro,Keller Point,2011,1,2,100,11,6.6
+2_Nymph_J/J,Waldo,Islesboro,Keller Point,2012,1,4,120,8,4
+2_Nymph_J/J,Waldo,Islesboro,Keller Point,2015,2,7,120,40,20
+2_Nymph_J/J,Waldo,Islesboro,Main Road,2010,1,1,30,0,0
+2_Nymph_J/J,Waldo,Islesboro,McCaw Property,2011,1,4,180,29,9.7
+2_Nymph_J/J,Waldo,Islesboro,McCaw Property,2012,1,5,150,5,2
+2_Nymph_J/J,Waldo,Islesboro,McCaw Property,2013,1,3,105,46,26.3
+2_Nymph_J/J,Waldo,Islesboro,McCaw Property,2016,1,6,360,40,6.7
+2_Nymph_J/J,Waldo,Islesboro,McCaw Property,2018,1,2,30,30,60
+2_Nymph_J/J,Waldo,Islesboro,Mellencamp Property,1994,1,1,35,0,0
+2_Nymph_J/J,Waldo,Islesboro,Mundo Property,1997,1,1,123,0,0
+2_Nymph_J/J,Waldo,Islesboro,Pendelton Point Town Park,2018,1,1,30,4,8
+2_Nymph_J/J,Waldo,Islesboro,Pendleton Point Town Park,1997,1,1,100,3,1.8
+2_Nymph_J/J,Waldo,Islesboro,Pendleton Point Town Park,2017,1,2,105,4,2.3
+2_Nymph_J/J,Waldo,Islesboro,Pendleton Point Town Park,2018,2,5,130,23,10.6
+2_Nymph_J/J,Waldo,Islesboro,Pendleton Point Town Park,2019,1,2,40,12,18
+2_Nymph_J/J,Waldo,Islesboro,Pendleton Point Town Park,2020,1,1,30,0,0
+2_Nymph_J/J,Waldo,Islesboro,Pendleton Point Town Park,2021,3,3,105,44,25.1
+2_Nymph_J/J,Waldo,Islesboro,Playground,2010,1,2,60,0,0
+2_Nymph_J/J,Waldo,Islesboro,Pripet,2011,1,3,60,27,27
+2_Nymph_J/J,Waldo,Islesboro,Pripet,2012,1,6,180,50,16.7
+2_Nymph_J/J,Waldo,Islesboro,Public Beach,1994,1,1,25,0,0
+2_Nymph_J/J,Waldo,Islesboro,School,1997,1,2,78,0,0
+2_Nymph_J/J,Waldo,Islesboro,Snow Property,1994,1,1,40,0,0
+2_Nymph_J/J,Waldo,Islesboro,The Narrows Preserve,2018,1,4,80,20,15
+2_Nymph_J/J,Waldo,Islesboro,The Narrows Preserve,2019,1,2,30,12,24
+2_Nymph_J/J,Waldo,Islesboro,The Narrows Preserve,2020,1,1,20,0,0
+2_Nymph_J/J,Waldo,Islesboro,Town Park,2015,2,2,40,5,7.5
+2_Nymph_J/J,Waldo,Islesboro,Town Park,2016,1,2,60,10,10
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2010,1,2,80,3,2.3
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2011,1,5,285,29,6.1
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2012,1,6,180,9,3
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2013,1,3,111,9,4.9
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2015,2,6,240,14,3.5
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2016,1,4,225,33,8.8
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2017,1,2,180,4,1.3
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2018,1,3,165,37,13.5
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2019,1,2,70,60,51.4
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2020,1,2,120,6,3
+2_Nymph_J/J,Waldo,Islesboro,Turtle Head,2021,3,3,160,46,17.3
+2_Nymph_J/J,Waldo,Islesboro,Utgoff Property,2013,1,3,86,53,37
+2_Nymph_J/J,Waldo,Islesboro,Utgoff Property,2015,2,4,120,16,8
+2_Nymph_J/J,Waldo,Islesboro,Utgoff Property,2016,1,6,285,53,11.2
+2_Nymph_J/J,Waldo,Islesboro,Utgoff Property,2017,1,1,25,0,0
+2_Nymph_J/J,Waldo,Islesboro,Utgoff Property,2018,1,6,190,115,36.3
+2_Nymph_J/J,Waldo,Lincolnville,Murray Preserve,2020,1,1,30,0,0
+2_Nymph_J/J,Waldo,Montville,Ruffington Meadow,2011,1,2,60,12,12
+2_Nymph_J/J,Waldo,Northport,Ducktrap River Wildlife Management Area,2019,1,2,150,45,18
+2_Nymph_J/J,Waldo,Stockton Springs,Sandy Point Game Management Area,2021,2,2,90,13,8.7
+2_Nymph_J/J,Waldo,Unity,Connor Mill Trail,2021,1,3,165,3,1.1
+2_Nymph_J/J,Waldo,Unity,Connor Mill Trail,2022,2,4,140,0,0
+2_Nymph_J/J,Waldo,Unity,Kanokolus Bog Preserve,2022,1,2,100,1,0.6
+2_Nymph_J/J,Waldo,Unity,Rines Preserve,2022,2,5,180,3,1
+2_Nymph_J/J,Waldo,Unity,Unity College,2022,2,5,165,6,2.2
+2_Nymph_J/J,Waldo,Unity,Unity Pond Boat Launch,2021,1,2,90,0,0
+2_Nymph_J/J,Waldo,Unity,Wesley Road Wetlands Preserve,2021,1,2,90,0,0
+2_Nymph_J/J,Washington,Columbia Falls,Pleasant River Community Forest,2021,1,1,70,0,0
+2_Nymph_J/J,Washington,Cutler,Cutler Coast Public Reserve Land,2019,1,1,60,1,1
+2_Nymph_J/J,Washington,Cutler,Maine Public Reserve,2011,1,1,60,0,0
+2_Nymph_J/J,Washington,Dennysville,Cobscook Bay State Park,2020,1,1,45,0,0
+2_Nymph_J/J,Washington,Dennysville,Cobscook Bay State Park,2021,1,1,60,0,0
+2_Nymph_J/J,Washington,East Machias,Haynes Road,2020,1,1,30,0,0
+2_Nymph_J/J,Washington,Eastport,Cobscook Bay State Park,2019,1,1,30,0,0
+2_Nymph_J/J,Washington,Edmunds Twp,Albert Plantation,2011,1,1,115,0,0
+2_Nymph_J/J,Washington,Edmunds Twp,Buggy Brook,2011,2,2,105,0,0
+2_Nymph_J/J,Washington,Ellsworth,Stanwood Wildlife Sanctuary,2020,1,1,70,0,0
+2_Nymph_J/J,Washington,Grand Lake Stream Plt,Little River,2011,1,1,60,0,0
+2_Nymph_J/J,Washington,Grand Lake Stream Plt,Pine Point,2011,1,1,60,0,0
+2_Nymph_J/J,Washington,Grand Lake Stream Plt,South Mountain,2011,1,1,60,0,0
+2_Nymph_J/J,Washington,Lubec,Bog Brook Preserve at Moose Cove,2019,1,1,30,0,0
+2_Nymph_J/J,Washington,Lubec,Bog Brook Preserve at Moose Cove,2021,1,1,30,0,0
+2_Nymph_J/J,Washington,Lubec,Dennison Point,2020,1,1,50,0,0
+2_Nymph_J/J,Washington,Machias,UMaine Machias,2019,1,1,60,95,95
+2_Nymph_J/J,Washington,Machias,UMaine Machias,2020,2,2,125,7,3.4
+2_Nymph_J/J,Washington,Machias,UMaine Machias,2021,2,2,155,50,19.4
+2_Nymph_J/J,Washington,Machiasport,Long Point Preserve,2021,1,1,65,0,0
+2_Nymph_J/J,Washington,Marshfield,Diamond Match Road,2020,1,1,55,0,0
+2_Nymph_J/J,Washington,Steuben,Big Pond Trail,2011,1,1,150,3,1.2
+2_Nymph_J/J,Washington,Steuben,Hollingsworth Trail,2011,1,1,60,1,1
+2_Nymph_J/J,Washington,Steuben,Petit Manan,1997,2,6,471,2,0.3
+2_Nymph_J/J,Washington,Whiting,Dennison Point,2021,2,3,180,0,0
+2_Nymph_J/J,Washington,Whiting,Moosehorn National Wildlife Refuge,2019,1,1,50,0,0
+2_Nymph_J/J,Washington,Whiting,Orange River WMA,2020,1,1,45,0,0
+2_Nymph_J/J,York,Alfred,Swett Trail,2021,1,2,90,3,2
+2_Nymph_J/J,York,Arundel,APS,2012,5,92,460,34,4.4
+2_Nymph_J/J,York,Berwick,Card Hill,2019,1,2,120,12,6
+2_Nymph_J/J,York,Berwick,North Berwick Recreation Area,2019,1,2,120,19,9.5
+2_Nymph_J/J,York,Berwick,Powerline,2019,1,1,10,0,0
+2_Nymph_J/J,York,Berwick,Recreation Center,2019,1,6,120,35,17.5
+2_Nymph_J/J,York,Biddeford,University of New England,2019,1,1,75,0,0
+2_Nymph_J/J,York,Kennebunk,Kennebunk Plains,2009,1,1,60,0,0
+2_Nymph_J/J,York,Kennebunk,Kennebunk Plains,2013,1,9,750,0,0
+2_Nymph_J/J,York,Kennebunk,Kennebunk Plains,2019,2,2,135,0,0
+2_Nymph_J/J,York,Kennebunkport,Kennebunkport Conservation Trust,2009,1,30,30,1,2
+2_Nymph_J/J,York,Kittery,Appledore Island,1991,2,2,210,0,0
+2_Nymph_J/J,York,Kittery,Bartlett Road,2022,1,1,90,18,12
+2_Nymph_J/J,York,Kittery,Cutts Island,2015,1,1,180,16,5.3
+2_Nymph_J/J,York,Kittery,Cutts Island,2022,1,1,40,0,0
+2_Nymph_J/J,York,Kittery,Grid A,2002,1,49,49,45,55.1
+2_Nymph_J/J,York,Kittery,Grid A,2003,1,49,49,17,20.8
+2_Nymph_J/J,York,Kittery,Grid B,2002,1,49,49,15,18.4
+2_Nymph_J/J,York,Kittery,Grid B,2003,1,49,49,5,6.1
+2_Nymph_J/J,York,Kittery,Grid C,2002,1,49,49,62,75.9
+2_Nymph_J/J,York,Kittery,Grid C,2003,1,49,49,47,57.6
+2_Nymph_J/J,York,Kittery,Kittery Town Forest,2011,2,5,270,29,6.4
+2_Nymph_J/J,York,Kittery,Kittery Town Forest,2021,1,1,45,5,6.7
+2_Nymph_J/J,York,Kittery,Kittery Town Forest,2022,3,8,545,44,4.8
+2_Nymph_J/J,York,Kittery,Kittery Visitor Information Center,2021,1,1,45,0,0
+2_Nymph_J/J,York,Kittery,Kittery Visitor Information Center,2022,1,1,35,0,0
+2_Nymph_J/J,York,Kittery,Rachel Carson National Wildlife Refuge,2011,1,3,60,1,1
+2_Nymph_J/J,York,Kittery,Rachel Carson National Wildlife Refuge,2022,1,2,80,1,0.8
+2_Nymph_J/J,York,Limington,Francis Small Heritage Trust,2009,3,90,90,2,1.3
+2_Nymph_J/J,York,North Berwick,Negutaquet Conservation Area,2021,1,2,60,0,0
+2_Nymph_J/J,York,Parsonsfield,189 Hussey Road,2011,1,12,280,0,0
+2_Nymph_J/J,York,Saco,Heath Preserve,2019,1,5,600,23,2.3
+2_Nymph_J/J,York,Wells,Farley Trail,2011,1,4,120,20,10
+2_Nymph_J/J,York,Wells,Fenderson,2013,1,8,78,12,9.2
+2_Nymph_J/J,York,Wells,Grid A,2001,1,49,49,28,34.3
+2_Nymph_J/J,York,Wells,Grid A,2002,1,49,49,26,31.8
+2_Nymph_J/J,York,Wells,Grid A,2003,1,49,49,45,55.1
+2_Nymph_J/J,York,Wells,Grid A,2004,1,49,49,32,39.2
+2_Nymph_J/J,York,Wells,Grid A,2013,1,7,59,2,2
+2_Nymph_J/J,York,Wells,Grid B,2001,1,49,49,133,162.9
+2_Nymph_J/J,York,Wells,Grid B,2002,1,49,49,70,85.7
+2_Nymph_J/J,York,Wells,Grid B,2003,1,49,49,85,104.1
+2_Nymph_J/J,York,Wells,Grid B,2004,1,49,49,62,75.9
+2_Nymph_J/J,York,Wells,Grid B,2013,1,7,78,6,4.6
+2_Nymph_J/J,York,Wells,Grid C,2001,1,48,48,18,22.5
+2_Nymph_J/J,York,Wells,Grid C,2002,1,49,49,28,34.3
+2_Nymph_J/J,York,Wells,Grid C,2003,1,49,49,28,34.3
+2_Nymph_J/J,York,Wells,Grid C,2004,1,54,54,68,75.6
+2_Nymph_J/J,York,Wells,Grid C,2013,1,7,56,1,1.1
+2_Nymph_J/J,York,Wells,Grid D,2001,1,49,49,35,42.9
+2_Nymph_J/J,York,Wells,Grid D,2002,1,49,49,39,47.8
+2_Nymph_J/J,York,Wells,Grid D,2003,1,49,49,39,47.8
+2_Nymph_J/J,York,Wells,Grid D,2004,1,51,51,71,83.5
+2_Nymph_J/J,York,Wells,Laird Norton Trail,2011,1,3,45,8,10.7
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,1991,2,3,300,10,2
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,1992,2,2,300,11,2.2
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,1993,3,3,240,0,0
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,1994,1,6,60,24,24
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,1996,1,1,92,21,13.7
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,1997,1,1,30,21,42
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2000,1,2,300,95,19
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2007,1,1,20,12,36
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2010,2,8,150,20,8
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2012,1,2,90,51,34
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2013,2,261,300,88,17.6
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2014,1,180,180,0,0
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2015,5,245,915,64,4.2
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2016,1,5,240,76,19
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2018,14,1208,654.5,185,17
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2019,14,1134,754.5,676,53.8
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2020,19,1719,859.5,83,5.8
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2021,11,905,1146.5,145,7.6
+2_Nymph_J/J,York,Wells,Laudholm Farm/WNERR,2022,17,94,2312.4,443,11.5
+2_Nymph_J/J,York,Wells,Muskie Trail,2011,1,2,60,1,1
+2_Nymph_J/J,York,Wells,Rachel Carson National Wildlife Refuge,2015,1,1,30,1,2
+2_Nymph_J/J,York,Wells,Saw Whet Trail,2011,1,1,60,0,0
+2_Nymph_J/J,York,Wells,Tilton Homestead Wildlife Commons,2021,1,1,50,0,0
+2_Nymph_J/J,York,York,Highland Farms,2020,2,2,330,4,0.7
+2_Nymph_J/J,York,York,Highland Farms,2021,1,1,180,0,0
+,Kennebec,-69.706382,44.137562,2020,,,60,48,
+,Knox,-69.263333,44.210556,2020,,,60,36,
+,Knox,-69.05,44.233333,2020,,,60,27,
+,York,-70.533522,43.55692,2020,,,60,27,
+,Cumberland,-70.344518,43.762465,2020,,,60,22,
+,Sagadahoc,-69.887824,44.010012,2020,,,60,20,
+,Waldo,-69.391134,44.437568,2020,,,60,20,
+,York,-70.533522,43.55692,2020,,,60,20,
+,Sagadahoc,-69.815408,44.06861,2020,,,60,19,
+,Kennebec,-69.67827,44.164175,2020,,,60,16,
+,Knox,-69.09942,44.205639,2020,,,60,13,
+,Kennebec,-69.505783,44.69835,2020,,,60,11,
+,Kennebec,-69.741171,44.375915,2020,,,60,10,
+,Knox,-69.27565,44.1355,2020,,,60,10,
+,York,-70.752925,43.145246,2020,,,60,10,
+,Cumberland,-70.494736,43.747116,2020,,,60,9,
+,Knox,-69.29237,44.045998,2020,,,60,8,
+,Waldo,-69.3004,44.5826,2020,,,60,8,
+,Knox,-69.199685,44.052951,2020,,,60,7,
+,Knox,-69.234608,44.232207,2020,,,60,7,
+,Sagadahoc,-69.771591,43.858063,2020,,,60,7,
+,Hancock,-68.434768,44.499316,2020,,,60,6,
+,Androscoggin,-70.3794,44.0149,2020,,,60,5,
+,Lincoln,-69.610349,44.162657,2020,,,60,5,
+,Waldo,-69.243972,44.680552,2020,,,60,5,
+,York,-70.604333,43.630333,2020,,,60,5,
+,Waldo,-69.118611,44.606667,2020,,,60,5,
+,Waldo,-69.39172,44.42921,2020,,,60,4,
+,Knox,-69.3775,44.216667,2020,,,60,4,
+,Kennebec,-69.774841,44.207772,2020,,,60,4,
+,Androscoggin,-70.1376,43.9822,2020,,,60,4,
+,Hancock,-68.300647,44.40791,2020,,,60,3,
+,Waldo,-68.876216,44.48203,2020,,,60,3,
+,Kennebec,-69.8675,44.47645,2020,,,60,3,
+,Cumberland,-69.969247,43.826193,2020,,,60,3,
+,Kennebec,-70.064722,44.280556,2020,,,60,3,
+,Lincoln,-69.368889,44.144722,2020,,,60,2,
+,Lincoln,-69.613487,44.068133,2020,,,60,2,
+,Knox,-69.235667,44.226472,2020,,,60,2,
+,Lincoln,-69.648644,44.232115,2020,,,60,2,
+,Hancock,-68.017545,44.45334,2020,,,60,2,
+,Hancock,-68.659892,44.378337,2020,,,60,2,
+,Cumberland,-69.961736,43.875134,2020,,,60,2,
+,Lincoln,-69.624977,44.145305,2020,,,60,2,
+,Knox,-69.106964,44.175252,2020,,,60,2,
+,Sagadahoc,,,2020,,,60,2,
+,Sagadahoc,-69.801341,44.135804,2020,,,60,2,
+,Hancock,-68.685813,44.472836,2020,,,60,1,
+,Kennebec,-69.77993,44.548689,2020,,,60,1,
+,Kennebec,-69.79,44.43,2020,,,60,1,
+,Sagadahoc,-69.8172,43.8181,2020,,,60,1,
+,Kennebec,-70.077356,44.386858,2020,,,60,1,
+,Sagadahoc,-69.962692,44.057719,2020,,,60,1,
+,Hancock,-68.428075,44.570239,2020,,,60,1,
+,Androscoggin,-70.31182,44.112519,2020,,,60,1,
+,Waldo,-68.876624,44.605134,2020,,,60,1,
+,Knox,-69.259319,44.127022,2020,,,60,1,
+,Kennebec,-69.5304,44.425,2020,,,60,1,
+,Androscoggin,-70.225691,44.236295,2020,,,60,1,
+,York,-70.78152,43.33081,2020,,,60,1,
+,Lincoln,-69.412644,44.026742,2020,,,60,1,
+,Hancock,-68.736832,44.552689,2020,,,60,1,
+,Androscoggin,-70.305278,44.134444,2020,,,60,1,
+,Cumberland,-70.058365,43.902445,2020,,,60,1,
+,Kennebec,-69.856111,44.444722,2020,,,60,0,
+,Waldo,-69.387505,44.46226,2020,,,60,0,
+,York,-70.547048,43.640897,2020,,,60,0,
+,Hancock,-68.724446,44.399569,2020,,,60,0,
+,Sagadahoc,-69.879167,44.036111,2020,,,60,0,
+,Lincoln,-69.506942,44.190932,2020,,,60,0,
+,Hancock,-68.681882,44.578821,2020,,,60,0,
+,Kennebec,-70.109081,44.367539,2020,,,60,0,
+,Waldo,-69.444424,44.342378,2020,,,60,0,
+,Kennebec,-70.013611,44.326667,2020,,,60,0,
+,Waldo,-69.042898,44.461489,2020,,,60,0,
+,Oxford,-70.845529,44.034466,2020,,,60,0,
+,Hancock,-68.012146,44.611389,2020,,,60,0,
+,Sagadahoc,-69.8675,43.878056,2020,,,60,0,
+,York,-70.95,43.4255,2020,,,60,0,
+,Knox,-69.285482,44.275949,2020,,,60,0,
+,Waldo,-68.969345,44.619068,2020,,,60,0,
+,Hancock,-68.59989,44.405553,2020,,,60,0,
+,Hancock,-68.416996,44.47539,2020,,,60,0,
+,Sagadahoc,,,2020,,,60,0,
+,Sagadahoc,-69.825375,43.816797,2020,,,60,0,
+,Cumberland,-70.734722,43.889444,2020,,,60,0,
+,Kennebec,-70.006389,44.473611,2020,,,60,0,
+,Waldo,-69.00083,44.65653,2020,,,60,0,
+,Waldo,-69.00083,44.65653,2020,,,60,0,
+,York,-70.731833,43.719913,2020,,,60,0,
+,Androscoggin,-70.130556,44.374904,2020,,,60,0,
+,Lincoln,-69.72238,44.032902,2020,,,60,0,
+,Androscoggin,-70.077248,44.010247,2020,,,60,0,
+,Sagadahoc,-69.8398,44.1038,2020,,,60,0,
+,Sagadahoc,-69.922355,44.102807,2020,,,60,0,
+,Cumberland,-70.278296,43.736423,2020,,,60,0,
+,Cumberland,-70.384511,43.871868,2020,,,60,0,
+,Waldo,-68.864,44.667,2020,,,60,0,
+,Cumberland,-70.235293,43.879541,2020,,,60,0,
+,Knox,-69.091282,44.233212,2020,,,60,0,
+,Knox,-69.091282,44.233212,2020,,,60,0,
+,Androscoggin,-70.123611,44.226667,2020,,,60,0,
+,Waldo,-68.87172,44.692083,2020,,,60,0,
+,Sagadahoc,-69.978994,44.064564,2020,,,60,0,
+,Cumberland,-70.334507,43.657795,2020,,,60,0,
+,Kennebec,-69.969,44.306,2020,,,60,0,
+,Cumberland,-70.631,44.01886,2020,,,60,0,
+,Knox,-69.234608,44.232207,2021,,,60,123,
+,Waldo,-69.28749,44.359841,2021,,,60,116,
+,Knox,-69.215744,43.957658,2021,,,60,98,
+,Sagadahoc,-69.815408,44.06861,2021,,,60,81,
+,Knox,-69.308495,44.198648,2021,,,60,81,
+,Waldo,-69.391134,44.437568,2021,,,60,81,
+,Knox,-69.235667,44.226472,2021,,,60,68,
+,Hancock,-68.758056,44.429306,2021,,,60,66,
+,Sagadahoc,-69.771591,43.858063,2021,,,60,66,
+,Sagadahoc,-69.8172,43.8181,2021,,,60,65,
+,Kennebec,-69.845577,44.207186,2021,,,60,63,
+,Knox,-69.210751,43.971028,2021,,,60,54,
+,Lincoln,-69.631785,44.118834,2021,,,60,52,
+,Waldo,-69.189534,44.501863,2021,,,60,51,
+,Cumberland,-70.412833,43.642425,2021,,,60,48,
+,Penobscot,-69.007567,44.995702,2021,,,60,46,
+,Cumberland,-70.157486,43.897975,2021,,,60,44,
+,York,-70.917503,43.46158,2021,,,60,41,
+,Waldo,-69.26245,44.394524,2021,,,60,39,
+,Knox,-69.259319,44.127022,2021,,,60,38,
+,Kennebec,-69.602451,44.533076,2021,,,60,35,
+,Knox,-69.3775,44.216667,2021,,,60,34,
+,Androscoggin,-70.225691,44.236295,2021,,,60,32,
+,Cumberland,-70.034469,43.905712,2021,,,60,29,
+,Cumberland,-69.861949,43.945218,2021,,,60,29,
+,Cumberland,-69.930106,43.845915,2021,,,60,26,
+,Hancock,-68.261777,44.598157,2021,,,60,25,
+,Somerset,-69.863965,44.695505,2021,,,60,22,
+,Sagadahoc,-69.892217,44.016208,2021,,,60,22,
+,Kennebec,-69.903376,44.410798,2021,,,60,21,
+,Kennebec,-69.897859,44.141309,2021,,,60,20,
+,Hancock,-68.685813,44.472836,2021,,,60,20,
+,Sagadahoc,-69.755074,44.002907,2021,,,60,20,
+,Waldo,-68.876216,44.48203,2021,,,60,19,
+,Sagadahoc,-69.826948,44.081978,2021,,,60,18,
+,Hancock,-68.661959,44.375537,2021,,,60,17,
+,Kennebec,-69.936391,44.393565,2021,,,60,16,
+,Lincoln,-69.43,43.996,2021,,,60,16,
+,Cumberland,-70.058365,43.902445,2021,,,60,15,
+,Sagadahoc,-69.869574,43.900899,2021,,,60,15,
+,Lincoln,-69.563056,44.094167,2021,,,60,15,
+,Kennebec,-69.600573,44.533864,2021,,,60,14,
+,Waldo,-69.196237,44.600261,2021,,,60,14,
+,Androscoggin,-70.131276,44.096261,2021,,,60,13,
+,Cumberland,-70.1,43.84,2021,,,60,12,
+,Hancock,-68.034528,44.472662,2021,,,60,12,
+,Waldo,-68.976556,44.380161,2021,,,60,11,
+,York,-70.537016,43.546906,2021,,,60,11,
+,Cumberland,-70.154322,43.905465,2021,,,60,10,
+,Waldo,-68.83225,44.687417,2021,,,60,10,
+,Cumberland,-70.355,43.914167,2021,,,60,10,
+,Waldo,-69.076351,44.327701,2021,,,60,10,
+,Sagadahoc,-69.99277,44.09549,2021,,,60,9,
+,Cumberland,-70.235293,43.879541,2021,,,60,9,
+,Waldo,-68.971736,44.480134,2021,,,60,8,
+,Kennebec,-70.014083,44.463636,2021,,,60,8,
+,Androscoggin,-70.19902,43.96793,2021,,,60,8,
+,Cumberland,-70.380228,43.646825,2021,,,60,8,
+,Kennebec,-69.71809,44.5384,2021,,,60,7,
+,Lincoln,-69.454,44.096,2021,,,60,6,
+,Waldo,-69.302077,44.587047,2021,,,60,6,
+,Sagadahoc,-69.962692,44.057719,2021,,,60,6,
+,York,-70.700535,43.277885,2021,,,60,6,
+,Lincoln,-69.72238,44.032902,2021,,,60,6,
+,Sagadahoc,,,2021,,,60,6,
+,Waldo,-69.031849,44.534266,2021,,,60,5,
+,York,-70.752925,43.145246,2021,,,60,5,
+,Cumberland,-69.961736,43.875134,2021,,,60,5,
+,Kennebec,-70.063056,44.396944,2021,,,60,5,
+,Lincoln,-69.63246,44.25565,2021,,,60,4,
+,Kennebec,-69.77993,44.548689,2021,,,60,4,
+,Kennebec,-69.668056,44.50558,2021,,,60,4,
+,York,-70.74341,43.479393,2021,,,60,4,
+,Kennebec,-69.685704,44.312774,2021,,,60,4,
+,Hancock,,,2021,,,60,4,
+,Kennebec,-70.109081,44.367539,2021,,,60,3,
+,Kennebec,-69.79,44.43,2021,,,60,3,
+,Androscoggin,-70.134346,44.03545,2021,,,60,3,
+,Sagadahoc,-69.922355,44.102807,2021,,,60,3,
+,York,-70.549659,43.538557,2021,,,60,3,
+,Cumberland,-70.510187,43.912224,2021,,,60,2,
+,Cumberland,-70.639924,43.92209,2021,,,60,2,
+,Waldo,-69.29108,44.402089,2021,,,60,2,
+,Hancock,-68.428075,44.570239,2021,,,60,2,
+,Waldo,-69.00083,44.65653,2021,,,60,2,
+,York,-70.955296,43.500573,2021,,,60,2,
+,Androscoggin,-70.238339,44.343529,2021,,,60,2,
+,Waldo,-68.967926,44.662099,2021,,,60,1,
+,York,-70.412222,43.423056,2021,,,60,1,
+,York,-70.547048,43.640897,2021,,,60,1,
+,York,-70.741215,43.126462,2021,,,60,1,
+,Waldo,-68.911916,44.680245,2021,,,60,1,
+,York,-70.688611,43.716944,2021,,,60,1,
+,Hancock,-68.816556,44.649194,2021,,,60,1,
+,Hancock,-68.396625,44.768593,2021,,,60,1,
+,York,-70.646147,43.214077,2021,,,60,1,
+,Hancock,-68.711,44.687,2021,,,60,1,
+,York,-70.78152,43.33081,2021,,,60,1,
+,Lincoln,-69.632747,44.10117,2021,,,60,0,
+,Knox,-69.066686,44.215387,2021,,,60,0,
+,Waldo,-69.106542,44.317097,2021,,,60,0,
+,Waldo,-69.387505,44.46226,2021,,,60,0,
+,Penobscot,-68.960957,45.117454,2021,,,60,0,
+,Kennebec,-69.660592,44.297243,2021,,,60,0,
+,Kennebec,-69.765923,44.300349,2021,,,60,0,
+,York,-70.694167,43.688333,2021,,,60,0,
+,Sagadahoc,-69.879167,44.036111,2021,,,60,0,
+,York,-70.738119,43.13279,2021,,,60,0,
+,Cumberland,-70.280533,43.610983,2021,,,60,0,
+,York,-70.704046,43.142305,2021,,,60,0,
+,Waldo,-69.444424,44.342378,2021,,,60,0,
+,Hancock,,,2021,,,60,0,
+,York,-70.83587,43.516492,2021,,,60,0,
+,Androscoggin,-70.108761,44.103273,2021,,,60,0,
+,York,-70.919801,43.626036,2021,,,60,0,
+,Waldo,-69.042898,44.461489,2021,,,60,0,
+,Lincoln,-69.473686,44.055661,2021,,,60,0,
+,Hancock,-68.012146,44.611389,2021,,,60,0,
+,Sagadahoc,-69.8675,43.878056,2021,,,60,0,
+,Kennebec,-69.717576,44.383338,2021,,,60,0,
+,York,-70.484038,43.564986,2021,,,60,0,
+,Androscoggin,-70.108563,44.351343,2021,,,60,0,
+,York,-70.680829,43.501285,2021,,,60,0,
+,York,-70.553183,43.576967,2021,,,60,0,
+,Cumberland,-70.734722,43.889444,2021,,,60,0,
+,Knox,-69.348959,44.255272,2021,,,60,0,
+,Sagadahoc,,,2021,,,60,0,
+,Sagadahoc,-69.883386,44.011981,2021,,,60,0,
+,York,-70.453009,43.404186,2021,,,60,0,
+,Androscoggin,-70.113824,43.936623,2021,,,60,0,
+,Androscoggin,-70.078236,44.014819,2021,,,60,0,
+,Sagadahoc,-69.8398,44.1038,2021,,,60,0,
+,Waldo,,,2021,,,60,0,
+,Kennebec,-70.058089,44.207087,2021,,,60,0,
+,York,-70.917503,43.46158,2021,,,60,0,
+,York,-70.959571,43.699663,2021,,,60,0,
+,York,-70.96211,43.69961,2021,,,60,0,
+,Cumberland,-70.275111,43.798222,2021,,,60,0,
+,Androscoggin,-70.200254,44.284607,2021,,,60,0,
+,Androscoggin,-70.450667,44.014675,2021,,,60,0,
+,Androscoggin,-70.305278,44.134444,2021,,,60,0,

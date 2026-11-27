@@ -16,8 +16,8 @@ nymphs_1_zero <- model_data$nymphs_lag_1
 nymphs_zero <- model_data$Nymphs_Ha
 nymphs_2_zero <- model_data$nymphs_lag_2
 
-png(file = "Figures/nymph_densd.png", 
-    res = 300, width = 8, height = 16, units = "in")
+pdf(file = "Figures/nymph_densd.pdf",
+width = 8, height = 16)
 
 par(pty="s", mfrow = c(2, 1), mar = c(0, 5, 1, 2) + 0.2) # set plots to square, and make a two-row figure
 
@@ -35,12 +35,12 @@ legend(x = 0, y = 9.2, legend = c("Nymph abundance in year t-1", "Nymph abundanc
        lwd = 2, col = c("orange", "blue"),
        cex = 1.3)
 text(x = -0.05, y = 9.5, "a)", xpd = NA, cex = 1.8, col = "black")
-text(x = -1.3, y = -0.8, "ln(Nymph Abundance per Hectare + 1)", xpd = NA, cex = 1.5, col = "black", srt = 90) # ylabel
+text(x = -1.3, y = -0.8, expression('ln(Nymph Abundance Ha'^-1*')'), xpd = NA, cex = 1.5, col = "black", srt = 90) # ylabel
 
 # Plot 2
 par(mar = c(5, 5, 0, 2) + 0.2) # set margins
 plot(log(nymphs_zero + 1) ~ log(nymphs_2_zero + 1), 
-     xlab = "ln(Nymph Abundance per Hectare + 1)", ylab = "",
+     xlab = expression('ln(Prior Nymph Abundance Ha'^-1*')'), ylab = "",
      xlim = c(0, 9), ylim = c(0, 9.5),
      cex = 1.5,
      cex.lab = 1.5,
@@ -366,7 +366,7 @@ wnlse <- wnlse[-which(is.na(wnlse))]
 ```{r}
 palette = palette.colors()
 
-png(filename = "Figures/nymph_regional_ts.png", bg = "white",  res = 300, width = 300*8, height = 300*5)
+pdf(file = "Figures/nymph_regional_ts.pdf", bg = "white", width = 8, height = 5)
 
 
 plot(mx, my, type = "o", ylim = c(0, 1000),
@@ -438,7 +438,7 @@ legend(x = 2001, y = 1000,
        lty = c(1, 1, 1, 1, 1, 1, 1), 
        col = c(palette[2], palette[8], palette[3], palette[4], palette[7], palette[5], palette[6]),
        lwd = 2,
-       cex = 0.75 # legend scaling
+       cex = 1 # legend scaling
        )
 dev.off()
 ```
@@ -1140,28 +1140,30 @@ arrows(nx,
 ```{r, warning=F}
 corr.data <- model_data
 
-colnames(corr.data)[colnames(corr.data) == "Nymphs_Ha"] <- "nymphs"
+colnames(corr.data)[colnames(corr.data) == "Nymphs_Ha"] <- ':nymphs[t]'
 colnames(corr.data)[colnames(corr.data) == "mean_nymphs"] <- "mean_nymphs"
-colnames(corr.data)[colnames(corr.data) == "nymphs_lag_2"] <- "nymphs_2"
-colnames(corr.data)[colnames(corr.data) == "nymphs_lag_1"] <- "nymphs_1"
-colnames(corr.data)[colnames(corr.data) == "CDD_obs"] <- "DD"
-colnames(corr.data)[colnames(corr.data) == "CDD_1"] <- "DD_1"
-colnames(corr.data)[colnames(corr.data) == "CDD_2"] <- "DD_2"
-colnames(corr.data)[colnames(corr.data) == "tmin_winter"] <- "min_temps"
-colnames(corr.data)[colnames(corr.data) == "edge_density"] <- "ed"
-colnames(corr.data)[colnames(corr.data) == "pct_deciduous"] <- "pc"
+colnames(corr.data)[colnames(corr.data) == "nymphs_lag_2"] <- ':nymphs[t-2]'
+colnames(corr.data)[colnames(corr.data) == "nymphs_lag_1"] <- ':nymphs[t-1]'
+colnames(corr.data)[colnames(corr.data) == "CDD_obs"] <- ':CDD[t]'
+colnames(corr.data)[colnames(corr.data) == "CDD_1"] <- ':CDD[t-1]'
+colnames(corr.data)[colnames(corr.data) == "CDD_2"] <- ':CDD[t-2]'
+colnames(corr.data)[colnames(corr.data) == "tmin_winter"] <- "MST"
+colnames(corr.data)[colnames(corr.data) == "edge_density"] <- "ED"
+colnames(corr.data)[colnames(corr.data) == "pct_deciduous"] <- "PC"
 # colnames(test_dat)[colnames(test_dat) == "pct_forest"] <- "pf"
-colnames(corr.data)[colnames(corr.data) == "VPD_days"] <- "VPDef"
-colnames(corr.data)[colnames(corr.data) == "VPD_1"] <- "VPDef_1"
-colnames(corr.data)[colnames(corr.data) == "VPD_2"] <- "VPDef_2"
+colnames(corr.data)[colnames(corr.data) == "VPD_days"] <- ':VPD[t]'
+colnames(corr.data)[colnames(corr.data) == "VPD_1"] <- ':VPD[t-1]'
+colnames(corr.data)[colnames(corr.data) == "VPD_2"] <- ':VPD[t-2]'
 
-png(filename = "Figures/correlation_plot.png", bg = "white",  res = 200, width = 8, height = 8, units = "in")
-cor.mat <- cor(corr.data[, c("nymphs", "nymphs_1", "nymphs_2",
-                             "DD", "DD_1", "DD_2",
-                             "VPDef", "VPDef_1", "VPDef_2",
-                             "min_temps",
-                             "ed", "pc"
-                        )], use = "complete.obs")
+corr.data <- subset(corr.data, select = -c(1, 2, 3, 4, 8, 14, 15, 20))
+
+corr.data <- corr.data[, c(":nymphs[t]", ":nymphs[t-2]", 
+                           ":CDD[t]", ":CDD[t-1]", ":CDD[t-2]", 
+                           ":VPD[t]", ":VPD[t-1]", ":VPD[t-2]",
+                           "MST", "ED", "PC")]
+
+png(filename = "Figures/correlation_plot.png", bg = "white",  width = 8, height = 8, units = "in", res = 400)
+cor.mat <- cor(corr.data, use = "complete.obs")
 corrplot(cor.mat, method = "color", type = "upper", diag = F, 
          addCoef.col = 'grey50')
 dev.off()

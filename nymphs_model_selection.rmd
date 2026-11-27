@@ -15,7 +15,7 @@ test_dat.rounded <- test_dat %>%
   mutate(nymphs_1 = round(nymphs_1)) %>%
   mutate(nymphs_2 = round(nymphs_2)) %>%
   mutate(mean_nymphs = round(mean_nymphs)) %>%
-  mutate(median_nymphs = round(median_nymphs)) 
+  mutate(median_nymphs = round(median_nymphs))
 
 # standardize variables
 # %>%
@@ -107,13 +107,13 @@ model_full <- glm.nb(observed_nymphs ~
 nb_models <- list(model_0n, model_1n, model_1n.2, model_2n, model_3n, model_4n,
                model_5n, model_6n, model_7n, model_8n, 
                model_9n, model_10n, model_11n, model_12n, 
-               model_13n, model_14n) #, model_no_time)
+               model_13n, model_14n, model_full) #, model_no_time)
 #specify model names
 nb_mod.names <- c("model_0n", "model_1n", "model_1n.2", "model_2n", 
                   "model_3n", "model_4n",
                   "model_5n", "model_6n", "model_7n", "model_8n",
                   "model_9n", "model_10n", "model_11n", "model_12n",
-                  "model_13n", "model_14n") #, "model_no_time")
+                  "model_13n", "model_14n", "model_full") #, "model_no_time")
 
 #calculate AIC of each model
 AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names, sort = T) # sort for not sorting for manuscript table
@@ -123,61 +123,66 @@ AIC_c
 # fit candidate models with random effects
 
 ```{r}
-model_0n <- glmer.nb(observed_nymphs ~ 1 +
-                    (1|State_Name/County),
+
+## JDTS: October 27, 2026 -- removed (1|State_Name/County), did not converge with nested counties
+# Reviewer 3 suggests just state names, and comparing all with above models w/out random effects. 
+# (1|State_Name/County)
+
+rmodel_0n <- glmer.nb(observed_nymphs ~ 1 +
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_1n <- glmer.nb(observed_nymphs ~ median_nymphs +
-                    (1|State_Name/County),
+rmodel_1n <- glmer.nb(observed_nymphs ~ median_nymphs +
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_1n.2 <- glmer.nb(observed_nymphs ~ mean_nymphs +
-                    (1|State_Name/County),
+rmodel_1n.2 <- glmer.nb(observed_nymphs ~ mean_nymphs +
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_2n <- glmer.nb(observed_nymphs ~ nymphs_2 +
-                    (1|State_Name/County),
+rmodel_2n <- glmer.nb(observed_nymphs ~ nymphs_2 +
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_3n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
-                    (1|State_Name/County),
+rmodel_3n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
+                    (1|State_Name),
                     data = test_dat.rounded) 
 
-model_4n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+rmodel_4n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
                 DD_2 +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_5n <- glmer.nb(observed_nymphs ~ ed + pc +
-                    (1|State_Name/County),
+rmodel_5n <- glmer.nb(observed_nymphs ~ ed + pc +
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_6n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+rmodel_6n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
                 DD_1 + VPDef_1 + min_temps +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_7n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+rmodel_7n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
                 DD + VPDef +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_8n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+rmodel_8n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
                 DD_2 +
                 VPDef + VPDef_1 + VPDef_2 +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_9n <- glmer.nb(observed_nymphs ~
+rmodel_9n <- glmer.nb(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD_2 + 
                     min_temps + VPDef + VPDef_1 + VPDef_2 +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_10n <- glmer.nb(observed_nymphs ~
+rmodel_10n <- glmer.nb(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD_2 + 
                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
 # model_10n.2 <- glmer.nb(observed_nymphs ~
@@ -187,63 +192,105 @@ model_10n <- glmer.nb(observed_nymphs ~
 #                     data = test_dat.rounded,
 #                     control = glmerControl(optimizer = "nloptwrap", optCtrl = list(maxfun = 100000)))
 
-model_11n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
+rmodel_11n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
                 DD_2 + VPDef_2 + min_temps +
-                    (1|State_Name/County),
+                    (1|State_Name),
                 data = test_dat.rounded)
 
-model_12n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
+rmodel_12n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
                 DD_1 + VPDef_1 + min_temps + ed + pc +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_13n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
+rmodel_13n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 +
                 DD_2 + VPDef_2 +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded) 
 
-model_14n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
+rmodel_14n <- glmer.nb(observed_nymphs ~ nymphs_1 + nymphs_2 + 
                 DD_2 + VPDef_2 + ed + pc +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
-model_full <- glmer.nb(observed_nymphs ~
+rmodel_full <- glmer.nb(observed_nymphs ~
                     nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + 
                     min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
-                    (1|State_Name/County),
+                    (1|State_Name),
                     data = test_dat.rounded)
 
 #define list of models
-nb_models <- list(model_0n, model_1n, model_1n.2, model_2n, model_3n, model_4n,
-               model_5n, model_6n, model_7n, model_8n, 
-               model_9n, model_10n, model_11n, model_12n, 
-               model_13n, model_14n)
+nb_models <- list(rmodel_0n, rmodel_1n, rmodel_1n.2, rmodel_2n, rmodel_3n, rmodel_4n,
+               rmodel_5n, rmodel_6n, rmodel_7n, rmodel_8n, 
+               rmodel_9n, rmodel_10n, rmodel_11n, rmodel_12n, 
+               rmodel_13n, rmodel_14n, rmodel_full)
 #specify model names
-nb_mod.names <- c("model_0n", "model_1n", "model_1n.2", "model_2n", 
-                  "model_3n", "model_4n",
-                  "model_5n", "model_6n", "model_7n", "model_8n",
-                  "model_9n", "model_10n", "model_11n", "model_12n",
-                  "model_13n", "model_14n")
+nb_mod.names <- c("rmodel_0n", "rmodel_1n", "rmodel_1n.2", "rmodel_2n", 
+                  "rmodel_3n", "rmodel_4n",
+                  "rmodel_5n", "rmodel_6n", "rmodel_7n", "rmodel_8n",
+                  "rmodel_9n", "rmodel_10n", "rmodel_11n", "rmodel_12n",
+                  "rmodel_13n", "rmodel_14n", "rmodel_full")
 
 #calculate AIC of each model
 AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names, sort = T) # sort for not sorting for manuscript table
 AIC_c
 ```
+## JDTS: October 27th, 2026 -- Analyze all models together (incl. random effects)
+
+```{r}
+
+# can't combine model classes :(
+
+#define list of models
+nb_models <- list(model_0n, model_1n, model_1n.2, model_2n, model_3n, model_4n,
+               model_5n, model_6n, model_7n, model_8n, 
+               model_9n, model_10n, model_11n, model_12n, 
+               model_13n, model_14n,
+               rmodel_0n, rmodel_1n, rmodel_1n.2, rmodel_2n, rmodel_3n, rmodel_4n,
+               rmodel_5n, rmodel_6n, rmodel_7n, rmodel_8n, 
+               rmodel_9n, rmodel_10n, rmodel_11n, rmodel_12n, 
+               rmodel_13n, rmodel_14n, rmodel_full)
+#specify model names
+nb_mod.names <- c("model_0n", "model_1n", "model_1n.2", "model_2n", 
+                  "model_3n", "model_4n",
+                  "model_5n", "model_6n", "model_7n", "model_8n",
+                  "model_9n", "model_10n", "model_11n", "model_12n",
+                  "model_13n", "model_14n",
+                  "rmodel_0n", "rmodel_1n", "rmodel_1n.2", "rmodel_2n", 
+                  "rmodel_3n", "rmodel_4n",
+                  "rmodel_5n", "rmodel_6n", "rmodel_7n", "rmodel_8n",
+                  "rmodel_9n", "rmodel_10n", "rmodel_11n", "rmodel_12n",
+                  "rmodel_13n", "rmodel_14n", "rmodel_full")
+
+#calculate AIC of each model
+AIC_c <- aictab(cand.set = nb_models, modnames = nb_mod.names, sort = T) # sort for not sorting for manuscript table
+AIC_c
+
+
+```
+
 
 
 # summarize the selected model
 ```{r}
 options(scipen = 999)
-summary(model_10n) # model summary
-confint(model_10n)
-vif(model_10n) # variance inflation factors
-vif(model_full)
+summary(rmodel_10n) # model summary
+confint(rmodel_10n)
+vif(rmodel_10n) # variance inflation factors
+vif(rmodel_full)
 
 with(summary(model_10n), 1 - deviance/null.deviance) # cohen R squared R2l
 rsq.kl(model_10n)
 vars <- rsq.partial(model_10n, type = "kl")$variable
 partial_rsq <- rsq.partial(model_10n, type = "kl")$partial.rsq
 options(scipen = 0)
+
+# Run a Hausman test to see if we have evidence to support RE vs FE model. 
+# I think for our case, a hausman model is a good decision tool. 
+# Here is a summary + some good stats sources: https://stats.stackexchange.com/questions/502811/should-a-hausman-test-be-used-to-decide-between-fixed-vs-random-effects
+
+library(mlmhelpr)
+hausman(rmodel_10n)
+
 ```
 
 # Analyze selected model

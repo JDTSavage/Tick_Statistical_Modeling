@@ -1,0 +1,99 @@
+---
+title: "Nymph model selection"
+author: "Joseph Savage"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r}
+library(AICcmodavg) # AIC table with different candidate models
+```
+
+
+# Below are how models are fit
+# Basically, you fit and name the different candidate models you want to include
+# "aictab()" is the function that will calculate AIC scores and sort the different
+# tested candidate models. If the delta AIC scores between the "best" model
+# are less than 2, they are basically equivalent models. 
+
+### AIC test 
+
+
+```{r}
+model_1 <- lm(observed_nymphs ~ 1) # Null model of the mean
+
+model_2 <- lm(observed_nymphs ~ nymphs_2) # Generational density dependence
+
+model_3 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2) # Density dependence from prev. year and generation
+
+model_4 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density depe. + degree days all years
+                DD + DD_1 + DD_2)
+
+model_5 <- lm(observed_nymphs ~ 1 + ed + pc)          # Just mean and landscape variables
+
+model_6 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 1 variables
+                DD_1 + VPDef_1 + min_temps)
+
+model_7 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # Density dep. and year 0 variables
+                DD + VPDef)
+  
+model_8 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 + # density dep, degree days, and vapor pressure. 
+                DD + DD_1 + DD_2 +
+                VPDef + VPDef_1 + VPDef_2)
+
+# maybe cut current VPD from these? and current DD
+model_9 <- lm(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # density dep. and all climate variables.
+                    min_temps + VPDef + VPDef_1 + VPDef_2,
+                    na.action = "na.fail", data = test_dat)
+
+model_10 <- lm(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # Density dep, climate, and landscape. 
+                    min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc,
+                    na.action = "na.fail", data = test_dat)
+
+model_11 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # Density dep, year 1 variables, and edge density
+                DD_1 + VPDef_1 + min_temps + ed)
+
+model_12 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + percent coverage.
+                DD_1 + VPDef_1 + min_temps + ed + pc)
+
+model_13 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # "" + interactions with landscape and vp/dd
+                DD_1 + VPDef_1 + min_temps + ed + pc + ed:pc + VPDef_1:DD_1)
+
+model_14 <- lm(observed_nymphs ~ 1 + ed + pc + ed:pc)        # landscape + interactions
+
+model_15 <- lm(observed_nymphs ~
+                 nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 +   # All variables, interactions with vpd/dd and land
+                 min_temps + VPDef + VPDef_1 + VPDef_2 + ed + pc +
+                 ed:pc + VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2,
+                    na.action = "na.fail", data = test_dat)
+
+model_16 <- lm(observed_nymphs ~
+                    nymphs_2 + nymphs_1 + DD + DD_1 + DD_2 + # all variables minus landscape. Interactions
+                    min_temps + VPDef + VPDef_1 + VPDef_2 +
+                    VPDef_1:DD_1 + VPDef:DD + VPDef_2:DD_2,
+                    na.action = "na.fail", data = test_dat)
+
+model_17 <- lm(observed_nymphs ~ nymphs_1 + nymphs_2 +       # lag 2 variables
+                DD_2 + VPDef_2) # Lag two variables
+
+# could do lag 2 variables
+
+#define list of models
+models <- list(model_1, model_2, model_3, model_4, model_5, model_6,
+               model_7, model_8, model_9, model_10, model_11,
+               model_12, model_13, model_14, model_15, model_16, model_17)
+
+#specify model names
+mod.names <- c("model_1", "model_2", "model_3", "model_4", "model_5", "model_6",
+               "model_7", "model_8", "model_9", "model_10", "model_11",
+               "model_12", "model_13", "model_14", "model_15", "model_16", "model_17")
+
+#calculate AIC of each model
+AIC_c <- aictab(cand.set = models, modnames = mod.names)
+AIC_c
+
+```
+
+
